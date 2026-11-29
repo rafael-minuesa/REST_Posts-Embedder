@@ -15,23 +15,40 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-$rpe_image = '';
-if ('' !== $card['image_src']) {
-    $rpe_image = '<a href="' . $card['link'] . '"' . $card['link_target'] . '><img src="' . $card['image_src'] . '"'
-        . ('' !== $card['image_srcset'] ? ' srcset="' . $card['image_srcset'] . '" sizes="' . $card['image_sizes'] . '"' : '')
-        . ' alt="' . $card['image_alt'] . '" loading="lazy" /></a>';
-}
+// The card fields arrive escaped from prepare_card(). They are escaped again
+// here, where they are printed, so the template is safe on its own.
+$rpe_new_tab = '' !== $card['link_target'];
 
 echo '<article class="embed-posts">
-                    <a href="' . $card['link'] . '"' . $card['link_target'] . '>
-                        <h3>' . $card['title'] . '</h3>
+                    <a href="' . esc_url($card['link']) . '"';
+if ($rpe_new_tab) {
+    echo ' target="_blank" rel="noopener noreferrer"';
+}
+echo '>
+                        <h3>' . esc_html($card['title']) . '</h3>
                     </a>
-                    <small>' . $card['byline'] . '</small>
+                    <small>' . wp_kses_post($card['byline']) . '</small>
                     <div class="embed-post-content">
-                        ' . $rpe_image . '
-                        ' . $card['excerpt'] . '
-                        <a href="' . $card['link'] . '"' . $card['link_target'] . ' class="read-more">
-                            <b>' . $card['read_more'] . '</b>
+                        ';
+if ('' !== $card['image_src']) {
+    echo '<a href="' . esc_url($card['link']) . '"';
+    if ($rpe_new_tab) {
+        echo ' target="_blank" rel="noopener noreferrer"';
+    }
+    echo '><img src="' . esc_url($card['image_src']) . '"';
+    if ('' !== $card['image_srcset']) {
+        echo ' srcset="' . esc_attr($card['image_srcset']) . '" sizes="' . esc_attr($card['image_sizes']) . '"';
+    }
+    echo ' alt="' . esc_attr($card['image_alt']) . '" loading="lazy" /></a>';
+}
+echo '
+                        ' . wp_kses_post($card['excerpt']) . '
+                        <a href="' . esc_url($card['link']) . '"';
+if ($rpe_new_tab) {
+    echo ' target="_blank" rel="noopener noreferrer"';
+}
+echo ' class="read-more">
+                            <b>' . esc_html($card['read_more']) . '</b>
                         </a>
                     </div>
                 </article>';
