@@ -7,7 +7,7 @@
  * rest_posts_embedder_layouts filter. Every feed resolves its layout from the
  * shortcode attribute, then its source, then the site setting.
  *
- * @package restpostsembedder
+ * @package rest-posts-embedder
  * @since 3.10.0
  */
 

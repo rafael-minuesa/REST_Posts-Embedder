@@ -5,7 +5,7 @@
  * The markup is the one every release before 3.10.0 printed, kept exactly so
  * existing custom CSS and rest_posts_embedder_post_html filters still match.
  *
- * @package restpostsembedder
+ * @package rest-posts-embedder
  * @since 3.10.0
  *
  * @var array $card Card data, see RestPostsEmbedder\Shortcodes\prepare_card().

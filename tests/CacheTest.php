@@ -137,7 +137,7 @@ class CacheTest extends WP_UnitTestCase {
     }
 
     public function test_saving_a_blank_custom_duration_stores_one_hour() {
-        \RestPostsEmbedder\Admin\embed_posts_cache_init();
+        \RestPostsEmbedder\Admin\cache_init();
         update_option('rest_posts_embedder_cache_custom_hours', '');
         $this->assertSame(1, (int) get_option('rest_posts_embedder_cache_custom_hours'));
         update_option('rest_posts_embedder_cache_custom_hours', '900');

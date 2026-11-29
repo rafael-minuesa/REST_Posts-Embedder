@@ -6,7 +6,7 @@
  * above the title. Styles are in assets/css/custom.css under
  * .embed-posts-card.
  *
- * @package restpostsembedder
+ * @package rest-posts-embedder
  * @since 3.10.0
  *
  * @var array $card Card data, see RestPostsEmbedder\Shortcodes\prepare_card().

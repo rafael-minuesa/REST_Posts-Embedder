@@ -128,7 +128,7 @@ class ShortcodeTest extends WP_UnitTestCase {
     }
 
     public function test_unknown_and_disabled_sources_do_not_fetch() {
-        $this->assertStringContainsString('Feed source "missing" not found.', do_shortcode('[posts_embedder source="MISSING!"]'));
+        $this->assertStringContainsString('Feed source &quot;missing&quot; not found.', do_shortcode('[posts_embedder source="MISSING!"]'));
         update_option('rest_posts_embedder_sources', array('disabled' => array(
             'name' => '<script>alert(1)</script>', 'enabled' => false,
         )));

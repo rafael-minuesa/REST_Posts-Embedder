@@ -2,7 +2,7 @@
 /**
  * Admin functions for REST Posts Embedder.
  *
- * @package restpostsembedder
+ * @package rest-posts-embedder
  * @since 1.0.0
  */
 
@@ -18,16 +18,16 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @since 1.0.0
  * @return void
  */
-function embed_posts_settings_page() {
+function settings_page() {
 	add_options_page(
 		__( 'REST Posts Embedder Settings', 'rest-posts-embedder' ),
 		__( 'REST Posts Embedder', 'rest-posts-embedder' ),
 		'manage_options',
 		'rest-posts-embedder-settings',
-		'RestPostsEmbedder\\Admin\\embed_posts_settings_page_html'
+		'RestPostsEmbedder\\Admin\\settings_page_html'
 	);
 }
-add_action( 'admin_menu', 'RestPostsEmbedder\\Admin\\embed_posts_settings_page' );
+add_action( 'admin_menu', 'RestPostsEmbedder\\Admin\\settings_page' );
 
 /**
  * Load the settings page script.
@@ -230,7 +230,7 @@ function handle_cache_clear() {
  * @since 1.0.0
  * @return void
  */
-function embed_posts_settings_page_html() {
+function settings_page_html() {
 	// Check user capabilities
 	if ( ! current_user_can( 'manage_options' ) ) {
 		return;
@@ -438,7 +438,7 @@ function render_sources_list() {
 									<?php wp_nonce_field( 'rest_posts_embedder_manage_source', 'source_nonce' ); ?>
 									<input type="hidden" name="source_id" value="<?php echo esc_attr( $source['id'] ); ?>">
 									<button type="submit" name="delete_source" class="button button-small button-link-delete"
-											onclick="return confirm('<?php esc_attr_e( 'Are you sure you want to delete this source?', 'rest-posts-embedder' ); ?>');">
+											onclick="return confirm('<?php echo esc_js( __( 'Are you sure you want to delete this source?', 'rest-posts-embedder' ) ); ?>');">
 										<?php esc_html_e( 'Delete', 'rest-posts-embedder' ); ?>
 									</button>
 								</form>
@@ -740,7 +740,7 @@ function render_styling_settings() {
 				</tr>
 				<tr valign="top">
 					<th scope="row">
-						<label for="embed_posts_show_images"><?php esc_html_e( 'Show Featured Images', 'rest-posts-embedder' ); ?></label>
+						<label><?php esc_html_e( 'Show Featured Images', 'rest-posts-embedder' ); ?></label>
 					</th>
 					<td>
 						<label>
@@ -866,7 +866,7 @@ function render_cache_management() {
  * @since 1.0.0
  * @return void
  */
-function embed_posts_settings_init() {
+function settings_init() {
 	register_setting(
 		'rest_posts_embedder_settings_group',
 		'rest_posts_embedder_endpoint',
@@ -887,7 +887,7 @@ function embed_posts_settings_init() {
 		)
 	);
 }
-add_action( 'admin_init', 'RestPostsEmbedder\\Admin\\embed_posts_settings_init' );
+add_action( 'admin_init', 'RestPostsEmbedder\\Admin\\settings_init' );
 
 /**
  * Register styling settings.
@@ -895,7 +895,7 @@ add_action( 'admin_init', 'RestPostsEmbedder\\Admin\\embed_posts_settings_init' 
  * @since 3.0.1
  * @return void
  */
-function embed_posts_styling_init() {
+function styling_init() {
 	register_setting(
 		'rest_posts_embedder_styling_group',
 		'rest_posts_embedder_count',
@@ -976,7 +976,7 @@ function embed_posts_styling_init() {
 		)
 	);
 }
-add_action( 'admin_init', 'RestPostsEmbedder\\Admin\\embed_posts_styling_init' );
+add_action( 'admin_init', 'RestPostsEmbedder\\Admin\\styling_init' );
 
 /**
  * Register cache settings.
@@ -984,7 +984,7 @@ add_action( 'admin_init', 'RestPostsEmbedder\\Admin\\embed_posts_styling_init' )
  * @since 3.0.1
  * @return void
  */
-function embed_posts_cache_init() {
+function cache_init() {
 	register_setting(
 		'rest_posts_embedder_cache_group',
 		'rest_posts_embedder_cache_expiration',
@@ -1005,7 +1005,7 @@ function embed_posts_cache_init() {
 		)
 	);
 }
-add_action( 'admin_init', 'RestPostsEmbedder\\Admin\\embed_posts_cache_init' );
+add_action( 'admin_init', 'RestPostsEmbedder\\Admin\\cache_init' );
 
 /**
  * Sanitize the site's layout setting: a registered layout, or Classic.

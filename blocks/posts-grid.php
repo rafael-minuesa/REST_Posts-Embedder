@@ -6,7 +6,7 @@
  * [posts_embedder] shortcode, so it has every layout, source and Load More.
  * The editor script is plain JavaScript with no build step.
  *
- * @package restpostsembedder
+ * @package rest-posts-embedder
  * @since 3.10.0
  */
 
