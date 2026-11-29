@@ -32,7 +32,7 @@ REMOTE_DIR="/srv/plugin-updates/rpe-updates"
 PUBLIC_BASE="https://prowoos.com/wp-content/uploads/rpe-updates"
 MANIFEST_NAME="${PLUGIN_SLUG}.json"
 
-VERSION=$(grep -oP "define\('REST_POSTS_EMBEDDER_VERSION', '\K[0-9]+\.[0-9]+\.[0-9]+" "$PLUGIN_DIR/restpostsembedder.php")
+VERSION=$(grep -oP "define\( 'REST_POSTS_EMBEDDER_VERSION', '\K[0-9]+\.[0-9]+\.[0-9]+" "$PLUGIN_DIR/restpostsembedder.php")
 [[ -z "$VERSION" ]] && { echo "Error: could not read version" >&2; exit 1; }
 
 ZIP_LOCAL="/tmp/${PLUGIN_SLUG}-${VERSION}.zip"
