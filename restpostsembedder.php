@@ -101,7 +101,7 @@ function migrate_legacy_options() {
 	$missing = new \stdClass();
 	foreach ( legacy_option_names() as $old => $new ) {
 		$value = get_option( $old, $missing );
-		if ( $missing !== $value && $missing === get_option( $new, $missing ) ) {
+		if ( $value !== $missing && get_option( $new, $missing ) === $missing ) {
 			add_option( $new, $value );
 		}
 	}

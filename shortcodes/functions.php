@@ -8,6 +8,10 @@
 
 namespace RestPostsEmbedder\Shortcodes;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * Resolve the effective excerpt length for a feed.
  *
@@ -591,7 +595,7 @@ function fetch_posts_page( $endpoint, $count, $page ) {
 
 	$response_code    = wp_remote_retrieve_response_code( $response );
 	$result['status'] = (int) $response_code;
-	if ( $response_code !== 200 ) {
+	if ( 200 !== $response_code ) {
 		// A request past the last page returns 400 with code
 		// rest_post_invalid_page_number. That is the normal end of a feed that
 		// shrank, not a fault, and anyone can trigger it, so it is not logged.
@@ -1148,7 +1152,7 @@ function resolve_load_more_locale( $requested ) {
  * @return mixed The callback's return value.
  */
 function with_locale( $locale, $callback ) {
-	$switched = ( $locale !== determine_locale() ) && switch_to_locale( $locale );
+	$switched = ( determine_locale() !== $locale ) && switch_to_locale( $locale );
 	try {
 		return $callback();
 	} finally {
