@@ -125,7 +125,7 @@ class BlockTest extends WP_UnitTestCase {
         // wp i18n make-pot only extracts calls whose text domain is a literal.
         $js = file_get_contents(dirname(__DIR__) . '/assets/js/block-editor.js');
         $calls = preg_match_all('/\b__\(/', $js);
-        $literal = preg_match_all("/\\b__\\(\\s*'(?:[^'\\\\]|\\\\.)*'\\s*,\\s*'restpostsembedder'\\s*\\)/", $js);
+        $literal = preg_match_all("/\\b__\\(\\s*'(?:[^'\\\\]|\\\\.)*'\\s*,\\s*'rest-posts-embedder'\\s*\\)/", $js);
         $this->assertGreaterThan(30, $calls);
         $this->assertSame($calls, $literal);
     }

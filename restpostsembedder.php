@@ -9,7 +9,7 @@
  * Requires at least: 5.3
  * Requires PHP: 7.4
  * Update URI:  https://prowoos.com/wp-content/uploads/rpe-updates/restpostsembedder.json
- * Text Domain: restpostsembedder
+ * Text Domain: rest-posts-embedder
  * License:     GPL v2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.txt
  *
@@ -71,7 +71,7 @@ if ( ! defined( 'REST_POSTS_EMBEDDER_MAX_EXCERPT_LENGTH' ) ) {
  * @return void
  */
 function rest_posts_embedder_load_textdomain() {
-	load_plugin_textdomain( 'restpostsembedder', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
+	load_plugin_textdomain( 'rest-posts-embedder', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
 }
 add_action( 'plugins_loaded', 'RestPostsEmbedder\\rest_posts_embedder_load_textdomain' );
 
@@ -91,7 +91,7 @@ function default_sources() {
 	return array(
 		'default' => array(
 			'id'             => 'default',
-			'name'           => $is_migration ? __( 'Default Source', 'restpostsembedder' ) : __( 'ProWoos Demo Feed', 'restpostsembedder' ),
+			'name'           => $is_migration ? __( 'Default Source', 'rest-posts-embedder' ) : __( 'ProWoos Demo Feed', 'rest-posts-embedder' ),
 			'endpoint'       => $is_migration ? $old_endpoint : REST_POSTS_EMBEDDER_DEFAULT_ENDPOINT,
 			'count'          => $is_migration ? get_option( 'embed_posts_count', REST_POSTS_EMBEDDER_DEFAULT_COUNT ) : REST_POSTS_EMBEDDER_DEFAULT_COUNT,
 			'excerpt_length' => REST_POSTS_EMBEDDER_DEFAULT_EXCERPT_LENGTH,
@@ -187,7 +187,7 @@ register_deactivation_hook( __FILE__, 'RestPostsEmbedder\\rest_posts_embedder_de
  * @return array Modified plugin action links.
  */
 function rest_posts_embedder_settings_link( $links ) {
-	$settings_link = '<a href="' . admin_url( 'options-general.php?page=embed-posts-settings' ) . '">' . __( 'Settings', 'restpostsembedder' ) . '</a>';
+	$settings_link = '<a href="' . admin_url( 'options-general.php?page=embed-posts-settings' ) . '">' . __( 'Settings', 'rest-posts-embedder' ) . '</a>';
 	array_unshift( $links, $settings_link );
 	return $links;
 }

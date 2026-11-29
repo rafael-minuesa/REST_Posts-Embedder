@@ -5,15 +5,20 @@
 #   ./build-zip.sh           self-hosted build, with the prowoos.com update checker
 #                            → /tmp/restpostsembedder-X.Y.Z.zip
 #   ./build-zip.sh --wporg   wordpress.org build, without the update checker
-#                            → /tmp/restpostsembedder-X.Y.Z-wporg.zip
+#                            → /tmp/rest-posts-embedder-X.Y.Z-wporg.zip
 #
-# Both have restpostsembedder/ as the root folder and no development files.
+# The self-hosted zip keeps restpostsembedder/restpostsembedder.php, the folder
+# and main file of the sites that update from prowoos.com: a different name
+# would deactivate the plugin there. The wordpress.org zip uses the
+# wordpress.org slug, rest-posts-embedder/rest-posts-embedder.php. The text
+# domain is rest-posts-embedder in both. Neither has development files.
 # OUT_DIR=/some/dir changes where the zip is written.
 #
 set -euo pipefail
 
 PLUGIN_DIR="$(cd "$(dirname "$0")" && pwd)"
 PLUGIN_SLUG="restpostsembedder"
+WPORG_SLUG="rest-posts-embedder"
 OUT_DIR="${OUT_DIR:-/tmp}"
 
 FLAVOR="selfhosted"
@@ -30,13 +35,15 @@ if [[ -z "$VERSION" ]]; then
 fi
 
 if [[ "$FLAVOR" == "wporg" ]]; then
-    OUTPUT="$OUT_DIR/$PLUGIN_SLUG-$VERSION-wporg.zip"
+    ZIP_SLUG="$WPORG_SLUG"
+    OUTPUT="$OUT_DIR/$ZIP_SLUG-$VERSION-wporg.zip"
 else
-    OUTPUT="$OUT_DIR/$PLUGIN_SLUG-$VERSION.zip"
+    ZIP_SLUG="$PLUGIN_SLUG"
+    OUTPUT="$OUT_DIR/$ZIP_SLUG-$VERSION.zip"
 fi
 STAGING=$(mktemp -d "${TMPDIR:-/tmp}/$PLUGIN_SLUG-build.XXXXXX")
 trap 'rm -rf "$STAGING"' EXIT
-STAGED="$STAGING/$PLUGIN_SLUG"
+STAGED="$STAGING/$ZIP_SLUG"
 
 echo "Building REST Posts Embedder v$VERSION ($FLAVOR build)..."
 mkdir -p "$STAGED"
@@ -65,6 +72,8 @@ if [[ "$FLAVOR" == "wporg" ]]; then
     rm "$STAGED/includes/class-update-checker.php"
     rmdir "$STAGED/includes" 2>/dev/null || true
     sed -i '/^ \* Update URI: /d' "$STAGED/restpostsembedder.php"
+    # wordpress.org expects the main file to carry the name of the folder.
+    mv "$STAGED/restpostsembedder.php" "$STAGED/$WPORG_SLUG.php"
     while IFS= read -r -d '' f; do
         STARTS=$(grep -c 'self-hosted-build-only:start' "$f" || true)
         ENDS=$(grep -c 'self-hosted-build-only:end' "$f" || true)
@@ -92,7 +101,7 @@ while IFS= read -r -d '' f; do
 done < <(find "$STAGED" -name '*.php' -print0)
 
 rm -f "$OUTPUT"
-(cd "$STAGING" && zip -rq "$OUTPUT" "$PLUGIN_SLUG/")
+(cd "$STAGING" && zip -rq "$OUTPUT" "$ZIP_SLUG/")
 
 echo "Built: $OUTPUT"
 ls -lh "$OUTPUT"
