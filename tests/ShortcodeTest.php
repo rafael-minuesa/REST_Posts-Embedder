@@ -14,9 +14,9 @@ class ShortcodeTest extends WP_UnitTestCase {
         parent::set_up();
         $this->requests = array();
         $this->response = $this->response_for(array($this->post()));
-        update_option('embed_posts_endpoint', self::ENDPOINT);
-        update_option('embed_posts_count', 5);
-        update_option('embed_posts_excerpt_length', 200);
+        update_option('rest_posts_embedder_endpoint', self::ENDPOINT);
+        update_option('rest_posts_embedder_count', 5);
+        update_option('rest_posts_embedder_excerpt_length', 200);
         // Do not let a persistent object cache hide requests between test cases.
         update_option('rest_posts_embedder_cache_generation', wp_generate_uuid4());
         wp_set_current_user(0);

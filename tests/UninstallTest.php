@@ -4,6 +4,20 @@
 class UninstallTest extends WP_UnitTestCase {
     private const OWNED_OPTIONS = array(
         'rest_posts_embedder_sources',
+        'rest_posts_embedder_endpoint',
+        'rest_posts_embedder_count',
+        'rest_posts_embedder_layout',
+        'rest_posts_embedder_excerpt_length',
+        'rest_posts_embedder_columns_desktop',
+        'rest_posts_embedder_columns_mobile',
+        'rest_posts_embedder_show_images_desktop',
+        'rest_posts_embedder_show_images_mobile',
+        'rest_posts_embedder_custom_css',
+        'rest_posts_embedder_cache_expiration',
+        'rest_posts_embedder_cache_custom_hours',
+        'rest_posts_embedder_cache_generation',
+        'rest_posts_embedder_options_version',
+        // Names before 3.11.0, left in place by the update.
         'embed_posts_endpoint',
         'embed_posts_count',
         'embed_posts_layout',
@@ -15,7 +29,6 @@ class UninstallTest extends WP_UnitTestCase {
         'embed_posts_custom_css',
         'embed_posts_cache_expiration',
         'embed_posts_cache_custom_hours',
-        'rest_posts_embedder_cache_generation',
         'rest_posts_embedder_lm_0123456789abcdef0123456789abcdef',
         'rest_posts_embedder_lm_fedcba9876543210fedcba9876543210',
     );
@@ -66,7 +79,7 @@ class UninstallTest extends WP_UnitTestCase {
         \RestPostsEmbedder\Admin\embed_posts_cache_init();
         $registered = array();
         foreach ($wp_registered_settings as $name => $setting) {
-            if (0 === strpos($setting['group'], 'embed_posts')) {
+            if (0 === strpos($setting['group'], 'rest_posts_embedder_')) {
                 $registered[] = $name;
             }
         }
@@ -91,12 +104,12 @@ class UninstallTest extends WP_UnitTestCase {
 
     public function test_reinstalling_after_uninstall_starts_without_a_source() {
         update_option('rest_posts_embedder_sources', array('old' => array('id' => 'old', 'name' => 'Old', 'endpoint' => 'https://93.184.216.34/old', 'count' => 3, 'enabled' => true)));
-        update_option('embed_posts_endpoint', 'https://93.184.216.34/old');
+        update_option('rest_posts_embedder_endpoint', 'https://93.184.216.34/old');
         $this->uninstall();
         wp_cache_flush();
         \RestPostsEmbedder\rest_posts_embedder_activate();
         $this->assertSame(array(), get_option('rest_posts_embedder_sources'));
-        $this->assertFalse(get_option('embed_posts_endpoint'));
+        $this->assertFalse(get_option('rest_posts_embedder_endpoint'));
     }
 
     public function test_uninstall_cleans_every_site_of_a_network() {

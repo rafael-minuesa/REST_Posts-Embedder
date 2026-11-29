@@ -57,8 +57,8 @@ class SiteDefaultsTest extends WP_UnitTestCase {
     /** As on a network site the activation hook never ran for. */
     private function forget_stored_defaults() {
         delete_option('rest_posts_embedder_sources');
-        delete_option('embed_posts_endpoint');
-        delete_option('embed_posts_count');
+        delete_option('rest_posts_embedder_endpoint');
+        delete_option('rest_posts_embedder_count');
     }
 
     private function assert_demo_defaults() {
@@ -76,7 +76,7 @@ class SiteDefaultsTest extends WP_UnitTestCase {
         $this->assertSame(array(), get_sources());
         // Reading the defaults does not store them.
         $this->assertFalse(get_option('rest_posts_embedder_sources'));
-        $this->assertFalse(get_option('embed_posts_endpoint'));
+        $this->assertFalse(get_option('rest_posts_embedder_endpoint'));
     }
 
     public function test_site_without_a_source_contacts_no_other_site() {
@@ -87,7 +87,7 @@ class SiteDefaultsTest extends WP_UnitTestCase {
         wp_set_current_user(self::factory()->user->create(array('role' => 'administrator')));
         $html = do_shortcode('[posts_embedder]');
         $this->assertStringContainsString('No feed source yet.', $html);
-        $this->assertStringContainsString('options-general.php?page=embed-posts-settings', $html);
+        $this->assertStringContainsString('options-general.php?page=rest-posts-embedder-settings', $html);
 
         $this->assertSame(array(), $this->filtered);
         $this->assertCount(0, $this->requests);
@@ -98,7 +98,7 @@ class SiteDefaultsTest extends WP_UnitTestCase {
         add_demo_feed();
         $this->assert_demo_defaults();
         $this->assertSame('ProWoos Demo Feed', get_sources()['default']['name']);
-        $this->assertSame(REST_POSTS_EMBEDDER_DEFAULT_ENDPOINT, get_option('embed_posts_endpoint'));
+        $this->assertSame(REST_POSTS_EMBEDDER_DEFAULT_ENDPOINT, get_option('rest_posts_embedder_endpoint'));
 
         // A second click changes nothing.
         $stored = get_option('rest_posts_embedder_sources');
@@ -109,7 +109,7 @@ class SiteDefaultsTest extends WP_UnitTestCase {
     public function test_adding_the_demo_feed_keeps_the_site_own_sources_and_endpoint() {
         $own = array('id' => 'default', 'name' => 'Mine', 'endpoint' => self::ENDPOINT, 'count' => 3, 'enabled' => true);
         update_option('rest_posts_embedder_sources', array('default' => $own));
-        update_option('embed_posts_endpoint', self::ENDPOINT);
+        update_option('rest_posts_embedder_endpoint', self::ENDPOINT);
         add_demo_feed();
         $sources = get_sources();
         $this->assertSame(array('default', 'demo-2'), array_keys($sources));
@@ -140,14 +140,14 @@ class SiteDefaultsTest extends WP_UnitTestCase {
         rest_posts_embedder_activate();
         $this->assertSame(array(), $lazy);
         $this->assertSame($lazy, get_option('rest_posts_embedder_sources'));
-        $this->assertFalse(get_option('embed_posts_endpoint'), 'Activation stores no demo endpoint.');
+        $this->assertFalse(get_option('rest_posts_embedder_endpoint'), 'Activation stores no demo endpoint.');
         $this->assertSame($lazy, get_sources());
     }
 
     public function test_endpoint_from_before_multiple_sources_becomes_the_default_source() {
         $this->forget_stored_defaults();
-        update_option('embed_posts_endpoint', self::ENDPOINT);
-        update_option('embed_posts_count', 7);
+        update_option('rest_posts_embedder_endpoint', self::ENDPOINT);
+        update_option('rest_posts_embedder_count', 7);
         $source = default_sources()['default'];
         $this->assertSame(self::ENDPOINT, $source['endpoint']);
         $this->assertEquals(7, $source['count']);

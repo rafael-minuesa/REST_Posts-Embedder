@@ -218,7 +218,7 @@ function editor_data() {
 		'maxCount'    => REST_POSTS_EMBEDDER_MAX_COUNT,
 		'maxColumns'  => REST_POSTS_EMBEDDER_MAX_COLUMNS,
 		'maxOffset'   => Shortcodes\LOCAL_MAX_OFFSET,
-		'settingsUrl' => current_user_can( 'manage_options' ) ? admin_url( 'options-general.php?page=embed-posts-settings&tab=sources' ) : '',
+		'settingsUrl' => current_user_can( 'manage_options' ) ? admin_url( 'options-general.php?page=rest-posts-embedder-settings&tab=sources' ) : '',
 	);
 }
 
@@ -233,7 +233,7 @@ function enqueue_editor_styles() {
 	if ( ! is_admin() ) {
 		return; // The front end loads them on wp_enqueue_scripts.
 	}
-	wp_enqueue_style( 'display-posts-style', plugin_dir_url( __DIR__ ) . 'assets/css/custom.css', array(), REST_POSTS_EMBEDDER_VERSION );
-	wp_add_inline_style( 'display-posts-style', Shortcodes\build_inline_css() );
+	wp_enqueue_style( 'rest-posts-embedder-style', plugin_dir_url( __DIR__ ) . 'assets/css/custom.css', array(), REST_POSTS_EMBEDDER_VERSION );
+	wp_add_inline_style( 'rest-posts-embedder-style', Shortcodes\build_inline_css() );
 }
 add_action( 'enqueue_block_assets', __NAMESPACE__ . '\\enqueue_editor_styles' );

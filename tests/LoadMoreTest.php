@@ -27,9 +27,9 @@ class LoadMoreTest extends WP_Ajax_UnitTestCase {
         $this->requests = array();
         $this->total_pages = 3;
         $this->failure = null;
-        update_option('embed_posts_endpoint', self::ENDPOINT);
-        update_option('embed_posts_count', 2);
-        update_option('embed_posts_excerpt_length', 200);
+        update_option('rest_posts_embedder_endpoint', self::ENDPOINT);
+        update_option('rest_posts_embedder_count', 2);
+        update_option('rest_posts_embedder_excerpt_length', 200);
         // Do not let a persistent object cache hide requests between test cases.
         update_option('rest_posts_embedder_cache_generation', wp_generate_uuid4());
         wp_set_current_user(0);
@@ -416,7 +416,7 @@ class LoadMoreTest extends WP_Ajax_UnitTestCase {
         // A site with nothing stored whose administrator added the demo feed.
         // Its hostname would need DNS, so the feed is sent to the fixture.
         delete_option('rest_posts_embedder_sources');
-        delete_option('embed_posts_endpoint');
+        delete_option('rest_posts_embedder_endpoint');
         \RestPostsEmbedder\add_demo_feed();
         add_filter('rest_posts_embedder_endpoint', function ($endpoint) {
             return REST_POSTS_EMBEDDER_DEFAULT_ENDPOINT === $endpoint ? self::ENDPOINT : $endpoint;
@@ -437,7 +437,7 @@ class LoadMoreTest extends WP_Ajax_UnitTestCase {
 
     /** @dataProvider logged_failures */
     public function test_failed_requests_do_not_log_the_query_string($failure) {
-        update_option('embed_posts_endpoint', self::ENDPOINT . '?api_key=SECRET-KEY&signature=SECRET-SIG');
+        update_option('rest_posts_embedder_endpoint', self::ENDPOINT . '?api_key=SECRET-KEY&signature=SECRET-SIG');
         $log = $this->capture_error_log();
         $this->failure = $failure;
         $html = do_shortcode('[posts_embedder]');

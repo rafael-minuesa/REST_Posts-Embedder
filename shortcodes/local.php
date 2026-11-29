@@ -232,7 +232,7 @@ function prepare_local_card( $local_post, $excerpt_length, $excerpt_words = 0 ) 
 			$image_srcset = $srcset ? esc_attr( $srcset ) : '';
 		}
 	}
-	$columns_desktop = max( 1, absint( get_option( 'embed_posts_columns_desktop', 2 ) ) );
+	$columns_desktop = max( 1, absint( get_option( 'rest_posts_embedder_columns_desktop', 2 ) ) );
 	$image_sizes     = '(max-width: 768px) 100vw, ' . round( 100 / $columns_desktop ) . 'vw';
 
 	$author_name = get_the_author_meta( 'display_name', $local_post->post_author );

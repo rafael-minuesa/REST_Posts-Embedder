@@ -98,7 +98,7 @@ function sanitize_layout( $value ) {
  * @return string
  */
 function get_default_layout() {
-	$layout = sanitize_layout( get_option( 'embed_posts_layout', DEFAULT_LAYOUT ) );
+	$layout = sanitize_layout( get_option( 'rest_posts_embedder_layout', DEFAULT_LAYOUT ) );
 	return '' !== $layout ? $layout : DEFAULT_LAYOUT;
 }
 

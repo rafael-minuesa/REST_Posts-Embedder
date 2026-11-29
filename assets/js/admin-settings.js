@@ -6,7 +6,7 @@
 ( function () {
 	'use strict';
 
-	var select = document.getElementById( 'embed_posts_cache_expiration' );
+	var select = document.getElementById( 'rest_posts_embedder_cache_expiration' );
 	var customRow = document.getElementById( 'custom_cache_hours_row' );
 
 	if ( ! select || ! customRow ) {

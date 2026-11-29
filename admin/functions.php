@@ -19,7 +19,7 @@ function embed_posts_settings_page() {
 		__( 'REST Posts Embedder Settings', 'rest-posts-embedder' ),
 		__( 'REST Posts Embedder', 'rest-posts-embedder' ),
 		'manage_options',
-		'embed-posts-settings',
+		'rest-posts-embedder-settings',
 		'RestPostsEmbedder\\Admin\\embed_posts_settings_page_html'
 	);
 }
@@ -33,7 +33,7 @@ add_action( 'admin_menu', 'RestPostsEmbedder\\Admin\\embed_posts_settings_page' 
  * @return void
  */
 function enqueue_settings_script( $hook_suffix ) {
-	if ( 'settings_page_embed-posts-settings' !== $hook_suffix ) {
+	if ( 'settings_page_rest-posts-embedder-settings' !== $hook_suffix ) {
 		return;
 	}
 	wp_enqueue_script(
@@ -104,7 +104,7 @@ function handle_source_actions() {
 
 	// Handle delete source
 	if ( isset( $_POST['delete_source'] ) && isset( $_POST['source_id'] ) ) {
-		if ( ! isset( $_POST['source_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['source_nonce'] ) ), 'manage_rest_embedder_source' ) ) {
+		if ( ! isset( $_POST['source_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['source_nonce'] ) ), 'rest_posts_embedder_manage_source' ) ) {
 			return;
 		}
 
@@ -123,7 +123,7 @@ function handle_source_actions() {
 
 	// Handle add/edit source
 	if ( isset( $_POST['save_source'] ) ) {
-		if ( ! isset( $_POST['source_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['source_nonce'] ) ), 'manage_rest_embedder_source' ) ) {
+		if ( ! isset( $_POST['source_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['source_nonce'] ) ), 'rest_posts_embedder_manage_source' ) ) {
 			return;
 		}
 
@@ -187,7 +187,7 @@ function handle_source_actions() {
  * @return void
  */
 function handle_cache_clear() {
-	if ( ! isset( $_POST['clear_cache_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['clear_cache_nonce'] ) ), 'clear_rest_embedder_cache' ) ) {
+	if ( ! isset( $_POST['clear_cache_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['clear_cache_nonce'] ) ), 'rest_posts_embedder_clear_cache' ) ) {
 		return;
 	}
 
@@ -254,13 +254,13 @@ function embed_posts_settings_page_html() {
 		<?php settings_errors( 'rest_posts_embedder_messages' ); ?>
 
 		<h2 class="nav-tab-wrapper">
-			<a href="?page=embed-posts-settings&tab=sources" class="nav-tab <?php echo $current_tab === 'sources' ? 'nav-tab-active' : ''; ?>">
+			<a href="?page=rest-posts-embedder-settings&tab=sources" class="nav-tab <?php echo $current_tab === 'sources' ? 'nav-tab-active' : ''; ?>">
 				<?php esc_html_e( 'Feed Sources', 'rest-posts-embedder' ); ?>
 			</a>
-			<a href="?page=embed-posts-settings&tab=styling" class="nav-tab <?php echo $current_tab === 'styling' ? 'nav-tab-active' : ''; ?>">
+			<a href="?page=rest-posts-embedder-settings&tab=styling" class="nav-tab <?php echo $current_tab === 'styling' ? 'nav-tab-active' : ''; ?>">
 				<?php esc_html_e( 'Styling', 'rest-posts-embedder' ); ?>
 			</a>
-			<a href="?page=embed-posts-settings&tab=cache" class="nav-tab <?php echo $current_tab === 'cache' ? 'nav-tab-active' : ''; ?>">
+			<a href="?page=rest-posts-embedder-settings&tab=cache" class="nav-tab <?php echo $current_tab === 'cache' ? 'nav-tab-active' : ''; ?>">
 				<?php esc_html_e( 'Cache Management', 'rest-posts-embedder' ); ?>
 			</a>
 		</h2>
@@ -302,7 +302,7 @@ function render_sources_list() {
 	?>
 	<div class="wrap">
 		<h2><?php esc_html_e( 'Manage Feed Sources', 'rest-posts-embedder' ); ?>
-			<a href="?page=embed-posts-settings&tab=sources&edit=new" class="page-title-action">
+			<a href="?page=rest-posts-embedder-settings&tab=sources&edit=new" class="page-title-action">
 				<?php esc_html_e( 'Add New Source', 'rest-posts-embedder' ); ?>
 			</a>
 		</h2>
@@ -406,7 +406,7 @@ function render_sources_list() {
 							<td><?php echo esc_html( $source['count'] ); ?></td>
 							<td>
 								<?php
-								$src_excerpt = isset( $source['excerpt_length'] ) ? (int) $source['excerpt_length'] : (int) get_option( 'embed_posts_excerpt_length', REST_POSTS_EMBEDDER_DEFAULT_EXCERPT_LENGTH );
+								$src_excerpt = isset( $source['excerpt_length'] ) ? (int) $source['excerpt_length'] : (int) get_option( 'rest_posts_embedder_excerpt_length', REST_POSTS_EMBEDDER_DEFAULT_EXCERPT_LENGTH );
 								echo $src_excerpt > 0
 									? esc_html( sprintf( __( '%d chars', 'rest-posts-embedder' ), $src_excerpt ) )
 									: esc_html__( 'Full', 'rest-posts-embedder' );
@@ -420,11 +420,11 @@ function render_sources_list() {
 								<?php endif; ?>
 							</td>
 							<td>
-								<a href="?page=embed-posts-settings&tab=sources&edit=<?php echo esc_attr( rawurlencode( $source['id'] ) ); ?>" class="button button-small">
+								<a href="?page=rest-posts-embedder-settings&tab=sources&edit=<?php echo esc_attr( rawurlencode( $source['id'] ) ); ?>" class="button button-small">
 									<?php esc_html_e( 'Edit', 'rest-posts-embedder' ); ?>
 								</a>
 								<form method="post" style="display: inline;">
-									<?php wp_nonce_field( 'manage_rest_embedder_source', 'source_nonce' ); ?>
+									<?php wp_nonce_field( 'rest_posts_embedder_manage_source', 'source_nonce' ); ?>
 									<input type="hidden" name="source_id" value="<?php echo esc_attr( $source['id'] ); ?>">
 									<button type="submit" name="delete_source" class="button button-small button-link-delete"
 											onclick="return confirm('<?php esc_attr_e( 'Are you sure you want to delete this source?', 'rest-posts-embedder' ); ?>');">
@@ -456,7 +456,7 @@ function render_source_form( $source_id ) {
 		'name'           => '',
 		'endpoint'       => '',
 		'count'          => REST_POSTS_EMBEDDER_DEFAULT_COUNT,
-		'excerpt_length' => (int) get_option( 'embed_posts_excerpt_length', REST_POSTS_EMBEDDER_DEFAULT_EXCERPT_LENGTH ),
+		'excerpt_length' => (int) get_option( 'rest_posts_embedder_excerpt_length', REST_POSTS_EMBEDDER_DEFAULT_EXCERPT_LENGTH ),
 		'layout'         => '',
 		'enabled'        => true,
 	) : ( isset( $sources[ $source_id ] ) ? $sources[ $source_id ] : null );
@@ -464,7 +464,7 @@ function render_source_form( $source_id ) {
 	// Sources saved before per-feed excerpts existed have no excerpt_length;
 	// fall back to the global default for the form.
 	if ( is_array( $source ) && ! isset( $source['excerpt_length'] ) ) {
-		$source['excerpt_length'] = (int) get_option( 'embed_posts_excerpt_length', REST_POSTS_EMBEDDER_DEFAULT_EXCERPT_LENGTH );
+		$source['excerpt_length'] = (int) get_option( 'rest_posts_embedder_excerpt_length', REST_POSTS_EMBEDDER_DEFAULT_EXCERPT_LENGTH );
 	}
 
 	if ( ! $source && ! $is_new ) {
@@ -474,12 +474,12 @@ function render_source_form( $source_id ) {
 	?>
 	<div class="wrap">
 		<h2>
-			<a href="?page=embed-posts-settings&tab=sources">&larr; <?php esc_html_e( 'Back to Sources', 'rest-posts-embedder' ); ?></a>
+			<a href="?page=rest-posts-embedder-settings&tab=sources">&larr; <?php esc_html_e( 'Back to Sources', 'rest-posts-embedder' ); ?></a>
 		</h2>
 		<h2><?php echo $is_new ? esc_html__( 'Add New Source', 'rest-posts-embedder' ) : esc_html__( 'Edit Source', 'rest-posts-embedder' ); ?></h2>
 
-		<form method="post" action="?page=embed-posts-settings&tab=sources">
-			<?php wp_nonce_field( 'manage_rest_embedder_source', 'source_nonce' ); ?>
+		<form method="post" action="?page=rest-posts-embedder-settings&tab=sources">
+			<?php wp_nonce_field( 'rest_posts_embedder_manage_source', 'source_nonce' ); ?>
 			<?php if ( ! $is_new ) : ?>
 				<input type="hidden" name="source_id" value="<?php echo esc_attr( $source['id'] ); ?>">
 			<?php endif; ?>
@@ -585,7 +585,7 @@ function render_source_form( $source_id ) {
 				<button type="submit" name="save_source" class="button button-primary">
 					<?php echo $is_new ? esc_html__( 'Add Source', 'rest-posts-embedder' ) : esc_html__( 'Update Source', 'rest-posts-embedder' ); ?>
 				</button>
-				<a href="?page=embed-posts-settings&tab=sources" class="button">
+				<a href="?page=rest-posts-embedder-settings&tab=sources" class="button">
 					<?php esc_html_e( 'Cancel', 'rest-posts-embedder' ); ?>
 				</a>
 			</p>
@@ -608,17 +608,17 @@ function render_styling_settings() {
 
 		<form method="post" action="options.php">
 			<?php
-			settings_fields( 'embed_posts_styling' );
-			do_settings_sections( 'embed_posts_styling' );
+			settings_fields( 'rest_posts_embedder_styling_group' );
+			do_settings_sections( 'rest_posts_embedder_styling_group' );
 			?>
 			<table class="form-table">
 				<tr valign="top">
 					<th scope="row">
-						<label for="embed_posts_layout"><?php esc_html_e( 'Layout', 'rest-posts-embedder' ); ?></label>
+						<label for="rest_posts_embedder_layout"><?php esc_html_e( 'Layout', 'rest-posts-embedder' ); ?></label>
 					</th>
 					<td>
 						<?php $default_layout = \RestPostsEmbedder\Shortcodes\get_default_layout(); ?>
-						<select id="embed_posts_layout" name="embed_posts_layout">
+						<select id="rest_posts_embedder_layout" name="rest_posts_embedder_layout">
 							<?php foreach ( \RestPostsEmbedder\Shortcodes\get_layouts() as $layout_id => $layout ) : ?>
 								<option value="<?php echo esc_attr( $layout_id ); ?>" <?php selected( $default_layout, $layout_id ); ?>><?php echo esc_html( $layout['label'] ); ?></option>
 							<?php endforeach; ?>
@@ -634,13 +634,13 @@ function render_styling_settings() {
 				</tr>
 				<tr valign="top">
 					<th scope="row">
-						<label for="embed_posts_count"><?php esc_html_e( 'Number of Posts', 'rest-posts-embedder' ); ?></label>
+						<label for="rest_posts_embedder_count"><?php esc_html_e( 'Number of Posts', 'rest-posts-embedder' ); ?></label>
 					</th>
 					<td>
 						<input type="number"
-							   id="embed_posts_count"
-							   name="embed_posts_count"
-							   value="<?php echo esc_attr( get_option( 'embed_posts_count', REST_POSTS_EMBEDDER_DEFAULT_COUNT ) ); ?>"
+							   id="rest_posts_embedder_count"
+							   name="rest_posts_embedder_count"
+							   value="<?php echo esc_attr( get_option( 'rest_posts_embedder_count', REST_POSTS_EMBEDDER_DEFAULT_COUNT ) ); ?>"
 							   min="<?php echo esc_attr( REST_POSTS_EMBEDDER_MIN_COUNT ); ?>"
 							   max="<?php echo esc_attr( REST_POSTS_EMBEDDER_MAX_COUNT ); ?>"
 							   class="small-text"
@@ -656,13 +656,13 @@ function render_styling_settings() {
 				</tr>
 				<tr valign="top">
 					<th scope="row">
-						<label for="embed_posts_excerpt_length"><?php esc_html_e( 'Default Excerpt Length', 'rest-posts-embedder' ); ?></label>
+						<label for="rest_posts_embedder_excerpt_length"><?php esc_html_e( 'Default Excerpt Length', 'rest-posts-embedder' ); ?></label>
 					</th>
 					<td>
 						<input type="number"
-							   id="embed_posts_excerpt_length"
-							   name="embed_posts_excerpt_length"
-							   value="<?php echo esc_attr( get_option( 'embed_posts_excerpt_length', REST_POSTS_EMBEDDER_DEFAULT_EXCERPT_LENGTH ) ); ?>"
+							   id="rest_posts_embedder_excerpt_length"
+							   name="rest_posts_embedder_excerpt_length"
+							   value="<?php echo esc_attr( get_option( 'rest_posts_embedder_excerpt_length', REST_POSTS_EMBEDDER_DEFAULT_EXCERPT_LENGTH ) ); ?>"
 							   min="0"
 							   max="<?php echo (int) REST_POSTS_EMBEDDER_MAX_EXCERPT_LENGTH; ?>"
 							   step="10"
@@ -679,13 +679,13 @@ function render_styling_settings() {
 				</tr>
 				<tr valign="top">
 					<th scope="row">
-						<label for="embed_posts_columns_desktop"><?php esc_html_e( 'Number of Columns (Desktop)', 'rest-posts-embedder' ); ?></label>
+						<label for="rest_posts_embedder_columns_desktop"><?php esc_html_e( 'Number of Columns (Desktop)', 'rest-posts-embedder' ); ?></label>
 					</th>
 					<td>
 						<input type="number"
-							   id="embed_posts_columns_desktop"
-							   name="embed_posts_columns_desktop"
-							   value="<?php echo esc_attr( get_option( 'embed_posts_columns_desktop', 2 ) ); ?>"
+							   id="rest_posts_embedder_columns_desktop"
+							   name="rest_posts_embedder_columns_desktop"
+							   value="<?php echo esc_attr( get_option( 'rest_posts_embedder_columns_desktop', 2 ) ); ?>"
 							   min="1"
 							   max="5"
 							   class="small-text"
@@ -697,13 +697,13 @@ function render_styling_settings() {
 				</tr>
 				<tr valign="top">
 					<th scope="row">
-						<label for="embed_posts_columns_mobile"><?php esc_html_e( 'Number of Columns (Mobile)', 'rest-posts-embedder' ); ?></label>
+						<label for="rest_posts_embedder_columns_mobile"><?php esc_html_e( 'Number of Columns (Mobile)', 'rest-posts-embedder' ); ?></label>
 					</th>
 					<td>
 						<input type="number"
-							   id="embed_posts_columns_mobile"
-							   name="embed_posts_columns_mobile"
-							   value="<?php echo esc_attr( get_option( 'embed_posts_columns_mobile', 1 ) ); ?>"
+							   id="rest_posts_embedder_columns_mobile"
+							   name="rest_posts_embedder_columns_mobile"
+							   value="<?php echo esc_attr( get_option( 'rest_posts_embedder_columns_mobile', 1 ) ); ?>"
 							   min="1"
 							   max="3"
 							   class="small-text"
@@ -719,14 +719,14 @@ function render_styling_settings() {
 					</th>
 					<td>
 						<label>
-							<input type="checkbox" id="embed_posts_show_images_desktop" name="embed_posts_show_images_desktop" value="1"
-								   <?php checked( get_option( 'embed_posts_show_images_desktop', 1 ), 1 ); ?>>
+							<input type="checkbox" id="rest_posts_embedder_show_images_desktop" name="rest_posts_embedder_show_images_desktop" value="1"
+								   <?php checked( get_option( 'rest_posts_embedder_show_images_desktop', 1 ), 1 ); ?>>
 							<?php esc_html_e( 'Show on Desktop', 'rest-posts-embedder' ); ?>
 						</label>
 						<br>
 						<label>
-							<input type="checkbox" id="embed_posts_show_images_mobile" name="embed_posts_show_images_mobile" value="1"
-								   <?php checked( get_option( 'embed_posts_show_images_mobile', 1 ), 1 ); ?>>
+							<input type="checkbox" id="rest_posts_embedder_show_images_mobile" name="rest_posts_embedder_show_images_mobile" value="1"
+								   <?php checked( get_option( 'rest_posts_embedder_show_images_mobile', 1 ), 1 ); ?>>
 							<?php esc_html_e( 'Show on Mobile', 'rest-posts-embedder' ); ?>
 						</label>
 						<p class="description">
@@ -736,13 +736,13 @@ function render_styling_settings() {
 				</tr>
 				<tr valign="top">
 					<th scope="row">
-						<label for="embed_posts_custom_css"><?php esc_html_e( 'Custom CSS', 'rest-posts-embedder' ); ?></label>
+						<label for="rest_posts_embedder_custom_css"><?php esc_html_e( 'Custom CSS', 'rest-posts-embedder' ); ?></label>
 					</th>
 					<td>
-						<textarea id="embed_posts_custom_css"
-								  name="embed_posts_custom_css"
+						<textarea id="rest_posts_embedder_custom_css"
+								  name="rest_posts_embedder_custom_css"
 								  rows="10"
-								  class="large-text code"><?php echo esc_textarea( get_option( 'embed_posts_custom_css', '' ) ); ?></textarea>
+								  class="large-text code"><?php echo esc_textarea( get_option( 'rest_posts_embedder_custom_css', '' ) ); ?></textarea>
 						<p class="description">
 							<?php esc_html_e( 'Add your custom CSS here. It will be applied to all embedded posts. Do not include <style> tags.', 'rest-posts-embedder' ); ?>
 						</p>
@@ -773,8 +773,8 @@ function render_cache_management() {
 
 		<h3><?php esc_html_e( 'Clear Cache', 'rest-posts-embedder' ); ?></h3>
 		<p><?php esc_html_e( 'Clear all cached REST API responses. This will force the plugin to fetch fresh data from the API on the next request.', 'rest-posts-embedder' ); ?></p>
-		<form method="post" action="?page=embed-posts-settings&tab=cache">
-			<?php wp_nonce_field( 'clear_rest_embedder_cache', 'clear_cache_nonce' ); ?>
+		<form method="post" action="?page=rest-posts-embedder-settings&tab=cache">
+			<?php wp_nonce_field( 'rest_posts_embedder_clear_cache', 'clear_cache_nonce' ); ?>
 			<p class="submit">
 				<input type="submit" name="clear_cache" class="button button-secondary" value="<?php esc_attr_e( 'Clear All Cache Now', 'rest-posts-embedder' ); ?>">
 			</p>
@@ -786,17 +786,17 @@ function render_cache_management() {
 		<p><?php esc_html_e( 'Configure how long cached data should be stored before automatically refreshing.', 'rest-posts-embedder' ); ?></p>
 		<form method="post" action="options.php">
 			<?php
-			settings_fields( 'embed_posts_cache' );
-			do_settings_sections( 'embed_posts_cache' );
+			settings_fields( 'rest_posts_embedder_cache_group' );
+			do_settings_sections( 'rest_posts_embedder_cache_group' );
 			?>
 			<table class="form-table">
 				<tr valign="top">
 					<th scope="row">
-						<label for="embed_posts_cache_expiration"><?php esc_html_e( 'Cache Expiration', 'rest-posts-embedder' ); ?></label>
+						<label for="rest_posts_embedder_cache_expiration"><?php esc_html_e( 'Cache Expiration', 'rest-posts-embedder' ); ?></label>
 					</th>
 					<td>
-						<?php $cache_expiration = get_option( 'embed_posts_cache_expiration', 'hour' ); ?>
-						<select id="embed_posts_cache_expiration" name="embed_posts_cache_expiration" class="regular-text">
+						<?php $cache_expiration = get_option( 'rest_posts_embedder_cache_expiration', 'hour' ); ?>
+						<select id="rest_posts_embedder_cache_expiration" name="rest_posts_embedder_cache_expiration" class="regular-text">
 							<option value="hour" <?php selected( $cache_expiration, 'hour' ); ?>><?php esc_html_e( '1 Hour', 'rest-posts-embedder' ); ?></option>
 							<option value="3hours" <?php selected( $cache_expiration, '3hours' ); ?>><?php esc_html_e( '3 Hours', 'rest-posts-embedder' ); ?></option>
 							<option value="6hours" <?php selected( $cache_expiration, '6hours' ); ?>><?php esc_html_e( '6 Hours', 'rest-posts-embedder' ); ?></option>
@@ -811,13 +811,13 @@ function render_cache_management() {
 				</tr>
 				<tr valign="top" id="custom_cache_hours_row" style="display: <?php echo ( $cache_expiration === 'custom' ) ? 'table-row' : 'none'; ?>;">
 					<th scope="row">
-						<label for="embed_posts_cache_custom_hours"><?php esc_html_e( 'Custom Hours', 'rest-posts-embedder' ); ?></label>
+						<label for="rest_posts_embedder_cache_custom_hours"><?php esc_html_e( 'Custom Hours', 'rest-posts-embedder' ); ?></label>
 					</th>
 					<td>
 						<input type="number"
-							   id="embed_posts_cache_custom_hours"
-							   name="embed_posts_cache_custom_hours"
-							   value="<?php echo esc_attr( sanitize_cache_custom_hours( get_option( 'embed_posts_cache_custom_hours', 1 ) ) ); ?>"
+							   id="rest_posts_embedder_cache_custom_hours"
+							   name="rest_posts_embedder_cache_custom_hours"
+							   value="<?php echo esc_attr( sanitize_cache_custom_hours( get_option( 'rest_posts_embedder_cache_custom_hours', 1 ) ) ); ?>"
 							   min="1"
 							   max="168"
 							   class="small-text"
@@ -843,8 +843,8 @@ function render_cache_management() {
  */
 function embed_posts_settings_init() {
 	register_setting(
-		'embed_posts_settings',
-		'embed_posts_endpoint',
+		'rest_posts_embedder_settings_group',
+		'rest_posts_embedder_endpoint',
 		array(
 			'type'              => 'string',
 			'sanitize_callback' => 'RestPostsEmbedder\\Admin\\sanitize_endpoint_url',
@@ -853,8 +853,8 @@ function embed_posts_settings_init() {
 	);
 
 	register_setting(
-		'embed_posts_settings',
-		'embed_posts_count',
+		'rest_posts_embedder_settings_group',
+		'rest_posts_embedder_count',
 		array(
 			'type'              => 'number',
 			'sanitize_callback' => 'RestPostsEmbedder\\Admin\\sanitize_posts_count',
@@ -872,8 +872,8 @@ add_action( 'admin_init', 'RestPostsEmbedder\\Admin\\embed_posts_settings_init' 
  */
 function embed_posts_styling_init() {
 	register_setting(
-		'embed_posts_styling',
-		'embed_posts_count',
+		'rest_posts_embedder_styling_group',
+		'rest_posts_embedder_count',
 		array(
 			'type'              => 'number',
 			'sanitize_callback' => 'RestPostsEmbedder\\Admin\\sanitize_posts_count',
@@ -882,8 +882,8 @@ function embed_posts_styling_init() {
 	);
 
 	register_setting(
-		'embed_posts_styling',
-		'embed_posts_layout',
+		'rest_posts_embedder_styling_group',
+		'rest_posts_embedder_layout',
 		array(
 			'type'              => 'string',
 			'sanitize_callback' => 'RestPostsEmbedder\\Admin\\sanitize_layout_setting',
@@ -892,8 +892,8 @@ function embed_posts_styling_init() {
 	);
 
 	register_setting(
-		'embed_posts_styling',
-		'embed_posts_excerpt_length',
+		'rest_posts_embedder_styling_group',
+		'rest_posts_embedder_excerpt_length',
 		array(
 			'type'              => 'number',
 			'sanitize_callback' => 'RestPostsEmbedder\\Shortcodes\\sanitize_excerpt_length',
@@ -902,8 +902,8 @@ function embed_posts_styling_init() {
 	);
 
 	register_setting(
-		'embed_posts_styling',
-		'embed_posts_columns_desktop',
+		'rest_posts_embedder_styling_group',
+		'rest_posts_embedder_columns_desktop',
 		array(
 			'type'              => 'number',
 			'sanitize_callback' => 'RestPostsEmbedder\\Admin\\sanitize_columns_desktop',
@@ -912,8 +912,8 @@ function embed_posts_styling_init() {
 	);
 
 	register_setting(
-		'embed_posts_styling',
-		'embed_posts_columns_mobile',
+		'rest_posts_embedder_styling_group',
+		'rest_posts_embedder_columns_mobile',
 		array(
 			'type'              => 'number',
 			'sanitize_callback' => 'RestPostsEmbedder\\Admin\\sanitize_columns_mobile',
@@ -922,8 +922,8 @@ function embed_posts_styling_init() {
 	);
 
 	register_setting(
-		'embed_posts_styling',
-		'embed_posts_show_images_desktop',
+		'rest_posts_embedder_styling_group',
+		'rest_posts_embedder_show_images_desktop',
 		array(
 			'type'              => 'boolean',
 			'sanitize_callback' => 'absint',
@@ -932,8 +932,8 @@ function embed_posts_styling_init() {
 	);
 
 	register_setting(
-		'embed_posts_styling',
-		'embed_posts_show_images_mobile',
+		'rest_posts_embedder_styling_group',
+		'rest_posts_embedder_show_images_mobile',
 		array(
 			'type'              => 'boolean',
 			'sanitize_callback' => 'absint',
@@ -942,8 +942,8 @@ function embed_posts_styling_init() {
 	);
 
 	register_setting(
-		'embed_posts_styling',
-		'embed_posts_custom_css',
+		'rest_posts_embedder_styling_group',
+		'rest_posts_embedder_custom_css',
 		array(
 			'type'              => 'string',
 			'sanitize_callback' => 'wp_strip_all_tags',
@@ -961,8 +961,8 @@ add_action( 'admin_init', 'RestPostsEmbedder\\Admin\\embed_posts_styling_init' )
  */
 function embed_posts_cache_init() {
 	register_setting(
-		'embed_posts_cache',
-		'embed_posts_cache_expiration',
+		'rest_posts_embedder_cache_group',
+		'rest_posts_embedder_cache_expiration',
 		array(
 			'type'              => 'string',
 			'sanitize_callback' => 'sanitize_text_field',
@@ -971,8 +971,8 @@ function embed_posts_cache_init() {
 	);
 
 	register_setting(
-		'embed_posts_cache',
-		'embed_posts_cache_custom_hours',
+		'rest_posts_embedder_cache_group',
+		'rest_posts_embedder_cache_custom_hours',
 		array(
 			'type'              => 'number',
 			'sanitize_callback' => 'RestPostsEmbedder\\Admin\\sanitize_cache_custom_hours',
@@ -1020,18 +1020,18 @@ function sanitize_endpoint_url( $value ) {
 
 	if ( empty( $url ) ) {
 		add_settings_error(
-			'embed_posts_endpoint',
+			'rest_posts_embedder_endpoint',
 			'invalid_url',
 			__( 'Error: Please enter a valid URL for the REST API endpoint.', 'rest-posts-embedder' ),
 			'error'
 		);
-		return get_option( 'embed_posts_endpoint', '' );
+		return get_option( 'rest_posts_embedder_endpoint', '' );
 	}
 
 	// Check if URL contains wp-json (WordPress REST API indicator)
 	if ( strpos( $url, 'wp-json' ) === false ) {
 		add_settings_error(
-			'embed_posts_endpoint',
+			'rest_posts_embedder_endpoint',
 			'not_rest_api',
 			__( 'Warning: The URL does not appear to be a WordPress REST API endpoint. Make sure it contains "wp-json" and returns valid JSON data.', 'rest-posts-embedder' ),
 			'warning'
@@ -1052,7 +1052,7 @@ function sanitize_posts_count( $value ) {
 	$count = absint( $value );
 	if ( $count < REST_POSTS_EMBEDDER_MIN_COUNT || $count > REST_POSTS_EMBEDDER_MAX_COUNT ) {
 		add_settings_error(
-			'embed_posts_count',
+			'rest_posts_embedder_count',
 			'invalid_count',
 			sprintf(
 				__( 'Error: Number of posts must be between %d and %d. Value has been reset to default.', 'rest-posts-embedder' ),
@@ -1061,7 +1061,7 @@ function sanitize_posts_count( $value ) {
 			),
 			'error'
 		);
-		return get_option( 'embed_posts_count', REST_POSTS_EMBEDDER_DEFAULT_COUNT );
+		return get_option( 'rest_posts_embedder_count', REST_POSTS_EMBEDDER_DEFAULT_COUNT );
 	}
 	return $count;
 }
@@ -1117,7 +1117,7 @@ function get_cache_generation() {
  * @return int Cache expiration time in seconds.
  */
 function get_cache_expiration() {
-	$expiration_setting = get_option( 'embed_posts_cache_expiration', 'hour' );
+	$expiration_setting = get_option( 'rest_posts_embedder_cache_expiration', 'hour' );
 
 	switch ( $expiration_setting ) {
 		case '3hours':
@@ -1130,7 +1130,7 @@ function get_cache_expiration() {
 			return DAY_IN_SECONDS;
 		case 'custom':
 			// Clamp on read as well: values saved by earlier versions can be 0.
-			$custom_hours = sanitize_cache_custom_hours( get_option( 'embed_posts_cache_custom_hours', 1 ) );
+			$custom_hours = sanitize_cache_custom_hours( get_option( 'rest_posts_embedder_cache_custom_hours', 1 ) );
 			return $custom_hours * HOUR_IN_SECONDS;
 		default: // 'hour'
 			return HOUR_IN_SECONDS;
