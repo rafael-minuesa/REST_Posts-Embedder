@@ -65,7 +65,7 @@ When `source` is set, the source's endpoint and post count are used and the `end
 
 == Installation ==
 
-1. In WordPress, go to Plugins → Add Plugin → Upload Plugin and upload the plugin zip, or extract it to `/wp-content/plugins/restpostsembedder/`.
+1. In WordPress, go to Plugins → Add Plugin → Upload Plugin and upload the plugin zip, or extract it into `/wp-content/plugins/`.
 2. Activate the plugin on the Plugins screen.
 3. Add `[posts_embedder]` to a page to see the demo feed, then follow "Show your own posts" above.
 

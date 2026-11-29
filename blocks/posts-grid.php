@@ -182,7 +182,7 @@ function enqueue_editor_assets() {
 	);
 	wp_add_inline_script( 'rest-posts-embedder-block', 'window.restPostsEmbedderBlock = ' . wp_json_encode( editor_data() ) . ';', 'before' );
 	if ( function_exists( 'wp_set_script_translations' ) ) {
-		wp_set_script_translations( 'rest-posts-embedder-block', 'restpostsembedder', dirname( __DIR__ ) . '/languages' );
+		wp_set_script_translations( 'rest-posts-embedder-block', 'rest-posts-embedder', dirname( __DIR__ ) . '/languages' );
 	}
 }
 add_action( 'enqueue_block_editor_assets', __NAMESPACE__ . '\\enqueue_editor_assets' );

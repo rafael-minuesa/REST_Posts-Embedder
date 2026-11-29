@@ -213,7 +213,7 @@ function prepare_local_card( $local_post, $excerpt_length, $excerpt_words = 0 ) 
 	setup_postdata( $local_post );
 
 	$title = get_the_title( $local_post );
-	$title = '' !== $title ? esc_html( wp_strip_all_tags( $title ) ) : esc_html__( 'Untitled', 'restpostsembedder' );
+	$title = '' !== $title ? esc_html( wp_strip_all_tags( $title ) ) : esc_html__( 'Untitled', 'rest-posts-embedder' );
 	$link  = esc_url( get_permalink( $local_post ) );
 
 	// This site's own date format, as its theme shows the date.
@@ -236,16 +236,16 @@ function prepare_local_card( $local_post, $excerpt_length, $excerpt_words = 0 ) 
 	$image_sizes     = '(max-width: 768px) 100vw, ' . round( 100 / $columns_desktop ) . 'vw';
 
 	$author_name = get_the_author_meta( 'display_name', $local_post->post_author );
-	$author_name = '' !== $author_name ? esc_html( $author_name ) : esc_html__( 'Unknown Author', 'restpostsembedder' );
+	$author_name = '' !== $author_name ? esc_html( $author_name ) : esc_html__( 'Unknown Author', 'rest-posts-embedder' );
 	$author_url  = $local_post->post_author ? esc_url( get_author_posts_url( $local_post->post_author ) ) : '';
 	$author_html = $author_url ? '<a href="' . $author_url . '">' . $author_name . '</a>' : $author_name;
 
 	if ( '' !== $fordate ) {
 		/* translators: 1: date the post was last modified, 2: author name. */
-		$byline = sprintf( __( '%1$s, by %2$s', 'restpostsembedder' ), esc_html( $fordate ), $author_html );
+		$byline = sprintf( __( '%1$s, by %2$s', 'rest-posts-embedder' ), esc_html( $fordate ), $author_html );
 	} else {
 		/* translators: %s: author name. */
-		$byline = sprintf( __( 'by %s', 'restpostsembedder' ), $author_html );
+		$byline = sprintf( __( 'by %s', 'rest-posts-embedder' ), $author_html );
 	}
 
 	// The excerpt as the REST API renders it, then the same truncation as a
@@ -268,7 +268,7 @@ function prepare_local_card( $local_post, $excerpt_length, $excerpt_words = 0 ) 
 		'image_sizes'  => esc_attr( $image_sizes ),
 		'image_alt'    => esc_attr( $title ),
 		'excerpt'      => $excerpt,
-		'read_more'    => esc_html__( 'Read more...', 'restpostsembedder' ),
+		'read_more'    => esc_html__( 'Read more...', 'rest-posts-embedder' ),
 		'post'         => $local_post,
 	);
 }
@@ -290,7 +290,7 @@ function prepare_local_card( $local_post, $excerpt_length, $excerpt_words = 0 ) 
 function render_local_feed( $query, $count, $excerpt_length, $layout, $columns_style, $atts, $excerpt_words = 0, $load_more = true ) {
 	$fetch = fetch_local_posts( $query, $count, 1 );
 	if ( empty( $fetch['posts'] ) ) {
-		return '<p>' . esc_html__( 'No posts found.', 'restpostsembedder' ) . '</p>';
+		return '<p>' . esc_html__( 'No posts found.', 'rest-posts-embedder' ) . '</p>';
 	}
 
 	$html  = '<div class="embed-posts-container embed-posts-layout-' . esc_attr( $layout ) . '">';

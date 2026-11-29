@@ -3,16 +3,16 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: REST Posts Embedder 3.10.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/restpostsembedder\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/rest-posts-embedder\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-27T22:15:39+00:00\n"
+"POT-Creation-Date: 2026-11-29T15:18:16+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
-"X-Domain: restpostsembedder\n"
+"X-Domain: rest-posts-embedder\n"
 
 #. Plugin Name of the plugin
 #: restpostsembedder.php
@@ -44,444 +44,444 @@ msgstr ""
 msgid "REST Posts Embedder Settings"
 msgstr ""
 
-#: admin/functions.php:86
+#: admin/functions.php:107
 msgid "Source deleted successfully!"
 msgstr ""
 
-#: admin/functions.php:120
+#: admin/functions.php:141
 msgid "Error: Source name and endpoint are required."
 msgstr ""
 
-#: admin/functions.php:145
+#: admin/functions.php:166
 msgid "Source saved successfully!"
 msgstr ""
 
-#: admin/functions.php:186
+#: admin/functions.php:207
 msgid "Cache cleared successfully!"
 msgstr ""
 
-#: admin/functions.php:227
+#: admin/functions.php:247
 msgid "Feed Sources"
 msgstr ""
 
-#: admin/functions.php:230
+#: admin/functions.php:250
 msgid "Styling"
 msgstr ""
 
-#: admin/functions.php:233
-#: admin/functions.php:732
+#: admin/functions.php:253
+#: admin/functions.php:752
 msgid "Cache Management"
 msgstr ""
 
-#: admin/functions.php:273
+#: admin/functions.php:293
 msgid "Manage Feed Sources"
 msgstr ""
 
-#: admin/functions.php:275
-#: admin/functions.php:439
+#: admin/functions.php:295
+#: admin/functions.php:459
 msgid "Add New Source"
 msgstr ""
 
-#: admin/functions.php:281
+#: admin/functions.php:301
 msgid "About the Demo Feed"
 msgstr ""
 
-#: admin/functions.php:282
+#: admin/functions.php:302
 msgid "The plugin comes with a demo feed of posts from ProWoos, so you can see how embedded posts look right after activation. It is for demonstration only. Sources that use it are marked \"Demo\" below."
 msgstr ""
 
-#: admin/functions.php:283
+#: admin/functions.php:303
 msgid "To show your own posts:"
 msgstr ""
 
-#: admin/functions.php:285
+#: admin/functions.php:305
 msgid "Click \"Add New Source\", or edit the demo source."
 msgstr ""
 
-#: admin/functions.php:286
+#: admin/functions.php:306
 msgid "Enter the REST API endpoint of the site whose posts you want to show (see the examples on this page) and save."
 msgstr ""
 
 #. translators: %s: example shortcode.
-#: admin/functions.php:290
+#: admin/functions.php:310
 #, php-format
 msgid "Place the shortcode shown for that source on any page, for example %s."
 msgstr ""
 
 #. translators: %s: the shortcode without attributes.
-#: admin/functions.php:299
+#: admin/functions.php:319
 #, php-format
 msgid "The shortcode without a source, %s, always shows the demo feed."
 msgstr ""
 
-#: admin/functions.php:308
+#: admin/functions.php:328
 msgid "How to Get Your REST API Endpoint URL"
 msgstr ""
 
-#: admin/functions.php:309
+#: admin/functions.php:329
 msgid "To get posts from any WordPress site, use this format:"
 msgstr ""
 
-#: admin/functions.php:310
+#: admin/functions.php:330
 msgid "Basic endpoint:"
 msgstr ""
 
-#: admin/functions.php:313
+#: admin/functions.php:333
 msgid "Filter by categories:"
 msgstr ""
 
-#: admin/functions.php:315
+#: admin/functions.php:335
 msgid "Replace \"111\" with your category ID. To find category IDs, go to Posts → Categories in the WordPress admin."
 msgstr ""
 
-#: admin/functions.php:317
+#: admin/functions.php:337
 msgid "Filter by tags:"
 msgstr ""
 
-#: admin/functions.php:319
+#: admin/functions.php:339
 msgid "Replace \"222\" with your tag ID. To find tag IDs, go to Posts → Tags in the WordPress admin."
 msgstr ""
 
-#: admin/functions.php:321
+#: admin/functions.php:341
 msgid "Combine multiple filters:"
 msgstr ""
 
-#: admin/functions.php:323
+#: admin/functions.php:343
 msgid "You can combine categories, tags, and other WordPress REST API parameters."
 msgstr ""
 
-#: admin/functions.php:325
+#: admin/functions.php:345
 msgid "Note:"
 msgstr ""
 
-#: admin/functions.php:326
+#: admin/functions.php:346
 msgid "The ?_embed parameter includes featured images and author information. Always include it for best results."
 msgstr ""
 
-#: admin/functions.php:329
+#: admin/functions.php:349
 msgid "Configure multiple REST API feed sources. Use the source ID in your shortcode to display posts from different sources."
 msgstr ""
 
-#: admin/functions.php:330
-#: admin/functions.php:710
+#: admin/functions.php:350
+#: admin/functions.php:730
 msgid "Example:"
 msgstr ""
 
 #. translators: 1: shortcode for this site's posts, 2: list of attributes.
-#: admin/functions.php:334
+#: admin/functions.php:354
 #, php-format
 msgid "To show posts from this site, no source is needed: use %1$s. It accepts %2$s."
 msgstr ""
 
-#: admin/functions.php:341
+#: admin/functions.php:361
 msgid "No sources configured yet. Click \"Add New Source\" to create your first feed source."
 msgstr ""
 
-#: admin/functions.php:346
+#: admin/functions.php:366
 msgid "Name"
 msgstr ""
 
-#: admin/functions.php:347
+#: admin/functions.php:367
 msgid "Source ID"
 msgstr ""
 
-#: admin/functions.php:348
+#: admin/functions.php:368
 msgid "Endpoint"
 msgstr ""
 
-#: admin/functions.php:349
+#: admin/functions.php:369
 msgid "Post Count"
 msgstr ""
 
-#: admin/functions.php:350
+#: admin/functions.php:370
 msgid "Excerpt"
 msgstr ""
 
-#: admin/functions.php:351
-#: admin/functions.php:526
+#: admin/functions.php:371
+#: admin/functions.php:546
 msgid "Status"
 msgstr ""
 
-#: admin/functions.php:352
+#: admin/functions.php:372
 msgid "Actions"
 msgstr ""
 
-#: admin/functions.php:361
+#: admin/functions.php:381
 msgid "Demo"
 msgstr ""
 
-#: admin/functions.php:371
+#: admin/functions.php:391
 #, php-format
 msgid "%d chars"
 msgstr ""
 
-#: admin/functions.php:372
+#: admin/functions.php:392
 msgid "Full"
 msgstr ""
 
-#: admin/functions.php:377
+#: admin/functions.php:397
 msgid "Enabled"
 msgstr ""
 
-#: admin/functions.php:379
+#: admin/functions.php:399
 msgid "Disabled"
 msgstr ""
 
-#: admin/functions.php:384
+#: admin/functions.php:404
 msgid "Edit"
 msgstr ""
 
-#: admin/functions.php:390
+#: admin/functions.php:410
 msgid "Are you sure you want to delete this source?"
 msgstr ""
 
-#: admin/functions.php:391
+#: admin/functions.php:411
 msgid "Delete"
 msgstr ""
 
-#: admin/functions.php:431
+#: admin/functions.php:451
 msgid "Source not found."
 msgstr ""
 
-#: admin/functions.php:437
+#: admin/functions.php:457
 msgid "Back to Sources"
 msgstr ""
 
-#: admin/functions.php:439
+#: admin/functions.php:459
 msgid "Edit Source"
 msgstr ""
 
-#: admin/functions.php:450
+#: admin/functions.php:470
 msgid "Source Name"
 msgstr ""
 
-#: admin/functions.php:455
+#: admin/functions.php:475
 msgid "A friendly name for this feed source."
 msgstr ""
 
-#: admin/functions.php:460
+#: admin/functions.php:480
 msgid "REST API Endpoint"
 msgstr ""
 
-#: admin/functions.php:465
+#: admin/functions.php:485
 msgid "Full REST API endpoint URL (e.g., https://example.com/wp-json/wp/v2/posts?_embed)"
 msgstr ""
 
-#: admin/functions.php:467
+#: admin/functions.php:487
 msgid "This is the ProWoos demo feed. Replace it with the endpoint of the site whose posts you want to show."
 msgstr ""
 
-#: admin/functions.php:473
-#: admin/functions.php:597
+#: admin/functions.php:493
+#: admin/functions.php:617
 msgid "Number of Posts"
-msgstr ""
-
-#: admin/functions.php:482
-#, php-format
-msgid "Number of posts to load per batch (%d-%d). Each \"Load More\" click loads another batch."
-msgstr ""
-
-#: admin/functions.php:491
-msgid "Excerpt Length"
-msgstr ""
-
-#: admin/functions.php:499
-#: admin/functions.php:630
-msgid "characters"
 msgstr ""
 
 #: admin/functions.php:502
 #, php-format
-msgid "Maximum excerpt length for this feed, in characters (0-%d). Use 0 to show the full excerpt from the source. Default: %d."
+msgid "Number of posts to load per batch (%d-%d). Each \"Load More\" click loads another batch."
 msgstr ""
 
 #: admin/functions.php:511
-#: admin/functions.php:577
+msgid "Excerpt Length"
+msgstr ""
+
+#: admin/functions.php:519
+#: admin/functions.php:650
+msgid "characters"
+msgstr ""
+
+#: admin/functions.php:522
+#, php-format
+msgid "Maximum excerpt length for this feed, in characters (0-%d). Use 0 to show the full excerpt from the source. Default: %d."
+msgstr ""
+
+#: admin/functions.php:531
+#: admin/functions.php:597
 #: assets/js/block-editor.js:132
 msgid "Layout"
 msgstr ""
 
-#: admin/functions.php:516
+#: admin/functions.php:536
 msgid "Site default (Styling tab)"
 msgstr ""
 
-#: admin/functions.php:521
+#: admin/functions.php:541
 msgid "How the posts of this feed are displayed. A layout attribute in the shortcode overrides it."
 msgstr ""
 
-#: admin/functions.php:532
+#: admin/functions.php:552
 msgid "Enable this source"
 msgstr ""
 
-#: admin/functions.php:534
+#: admin/functions.php:554
 msgid "Disabled sources cannot be used in shortcodes."
 msgstr ""
 
-#: admin/functions.php:540
+#: admin/functions.php:560
 msgid "Shortcode:"
 msgstr ""
 
-#: admin/functions.php:546
+#: admin/functions.php:566
 msgid "Add Source"
 msgstr ""
 
-#: admin/functions.php:546
+#: admin/functions.php:566
 msgid "Update Source"
 msgstr ""
 
-#: admin/functions.php:549
+#: admin/functions.php:569
 msgid "Cancel"
 msgstr ""
 
-#: admin/functions.php:566
+#: admin/functions.php:586
 msgid "Styling Settings"
 msgstr ""
 
-#: admin/functions.php:567
+#: admin/functions.php:587
 msgid "Configure the display and appearance of embedded posts."
 msgstr ""
 
 #. translators: %s: example shortcode attribute.
-#: admin/functions.php:589
+#: admin/functions.php:609
 #, php-format
 msgid "How embedded posts are displayed. Each feed source can choose its own, and a shortcode can override both with %s."
 msgstr ""
 
-#: admin/functions.php:610
+#: admin/functions.php:630
 #, php-format
 msgid "Default number of posts to display (%d-%d). Can be overridden in shortcode."
 msgstr ""
 
-#: admin/functions.php:619
+#: admin/functions.php:639
 msgid "Default Excerpt Length"
 msgstr ""
 
-#: admin/functions.php:633
+#: admin/functions.php:653
 #, php-format
 msgid "Default maximum excerpt length, in characters (0-%1$d). Use 0 to show the full excerpt from the source. Default: %2$d. Each feed source can override this."
 msgstr ""
 
-#: admin/functions.php:642
+#: admin/functions.php:662
 msgid "Number of Columns (Desktop)"
 msgstr ""
 
-#: admin/functions.php:654
+#: admin/functions.php:674
 msgid "Number of columns to display on desktop (1-5). Default: 2"
 msgstr ""
 
-#: admin/functions.php:660
+#: admin/functions.php:680
 msgid "Number of Columns (Mobile)"
 msgstr ""
 
-#: admin/functions.php:672
+#: admin/functions.php:692
 msgid "Number of columns to display on mobile devices (1-3). Default: 1"
 msgstr ""
 
-#: admin/functions.php:678
+#: admin/functions.php:698
 msgid "Show Featured Images"
 msgstr ""
 
-#: admin/functions.php:684
+#: admin/functions.php:704
 msgid "Show on Desktop"
 msgstr ""
 
-#: admin/functions.php:690
+#: admin/functions.php:710
 msgid "Show on Mobile"
 msgstr ""
 
-#: admin/functions.php:693
+#: admin/functions.php:713
 msgid "Control whether featured images are displayed on different devices."
 msgstr ""
 
-#: admin/functions.php:699
+#: admin/functions.php:719
 msgid "Custom CSS"
 msgstr ""
 
-#: admin/functions.php:707
+#: admin/functions.php:727
 msgid "Add your custom CSS here. It will be applied to all embedded posts. Do not include <style> tags."
 msgstr ""
 
-#: admin/functions.php:717
+#: admin/functions.php:737
 msgid "Save Styling Settings"
 msgstr ""
 
-#: admin/functions.php:734
+#: admin/functions.php:754
 msgid "Clear Cache"
 msgstr ""
 
-#: admin/functions.php:735
+#: admin/functions.php:755
 msgid "Clear all cached REST API responses. This will force the plugin to fetch fresh data from the API on the next request."
 msgstr ""
 
-#: admin/functions.php:739
+#: admin/functions.php:759
 msgid "Clear All Cache Now"
 msgstr ""
 
-#: admin/functions.php:745
+#: admin/functions.php:765
 msgid "Cache Expiration Settings"
 msgstr ""
 
-#: admin/functions.php:746
+#: admin/functions.php:766
 msgid "Configure how long cached data should be stored before automatically refreshing."
 msgstr ""
 
-#: admin/functions.php:755
+#: admin/functions.php:775
 msgid "Cache Expiration"
 msgstr ""
 
-#: admin/functions.php:760
+#: admin/functions.php:780
 msgid "1 Hour"
 msgstr ""
 
-#: admin/functions.php:761
+#: admin/functions.php:781
 msgid "3 Hours"
 msgstr ""
 
-#: admin/functions.php:762
+#: admin/functions.php:782
 msgid "6 Hours"
 msgstr ""
 
-#: admin/functions.php:763
+#: admin/functions.php:783
 msgid "12 Hours"
 msgstr ""
 
-#: admin/functions.php:764
+#: admin/functions.php:784
 msgid "24 Hours (1 Day)"
 msgstr ""
 
-#: admin/functions.php:765
+#: admin/functions.php:785
 msgid "Custom"
 msgstr ""
 
-#: admin/functions.php:768
+#: admin/functions.php:788
 msgid "How often the cache should expire and fetch fresh data from the REST API."
 msgstr ""
 
-#: admin/functions.php:774
+#: admin/functions.php:794
 msgid "Custom Hours"
 msgstr ""
 
-#: admin/functions.php:784
+#: admin/functions.php:804
 msgid "hours"
 msgstr ""
 
-#: admin/functions.php:786
+#: admin/functions.php:806
 msgid "Enter a custom number of hours (1-168). Max: 1 week."
 msgstr ""
 
-#: admin/functions.php:799
+#: admin/functions.php:812
 msgid "Save Cache Settings"
 msgstr ""
 
-#: admin/functions.php:944
+#: admin/functions.php:1005
 msgid "Error: Please enter a valid URL for the REST API endpoint."
 msgstr ""
 
-#: admin/functions.php:955
+#: admin/functions.php:1016
 msgid "Warning: The URL does not appear to be a WordPress REST API endpoint. Make sure it contains \"wp-json\" and returns valid JSON data."
 msgstr ""
 
-#: admin/functions.php:977
+#: admin/functions.php:1038
 #, php-format
 msgid "Error: Number of posts must be between %d and %d. Value has been reset to default."
 msgstr ""
@@ -498,114 +498,114 @@ msgstr ""
 msgid "Settings"
 msgstr ""
 
-#: shortcodes/functions.php:208
+#: shortcodes/functions.php:211
 msgid "Settings → REST Posts Embedder"
 msgstr ""
 
-#: shortcodes/functions.php:212
+#: shortcodes/functions.php:215
 msgid "Demo feed."
 msgstr ""
 
-#: shortcodes/functions.php:213
+#: shortcodes/functions.php:216
 msgid "These sample posts come from ProWoos and are shown for demonstration only."
 msgstr ""
 
 #. translators: %s: link to the plugin settings page.
-#: shortcodes/functions.php:217
+#: shortcodes/functions.php:220
 #, php-format
 msgid "To show your own posts, add a feed source in %s and use the shortcode shown for it."
 msgstr ""
 
-#: shortcodes/functions.php:220
+#: shortcodes/functions.php:223
 msgid "Only administrators see this notice."
 msgstr ""
 
-#: shortcodes/functions.php:278
+#: shortcodes/functions.php:285
 #, php-format
 msgid "The requested feed source \"%s\" is currently disabled."
 msgstr ""
 
-#: shortcodes/functions.php:297
+#: shortcodes/functions.php:304
 #, php-format
 msgid "Feed source \"%s\" not found. Please check your source ID in the plugin settings."
 msgstr ""
 
-#: shortcodes/functions.php:368
-#: shortcodes/functions.php:399
+#: shortcodes/functions.php:375
+#: shortcodes/functions.php:406
 msgid "Invalid endpoint URL."
 msgstr ""
 
-#: shortcodes/functions.php:412
+#: shortcodes/functions.php:419
 #: shortcodes/local.php:293
 msgid "No posts found."
 msgstr ""
 
-#: shortcodes/functions.php:534
+#: shortcodes/functions.php:546
 #, php-format
 msgid "Unable to fetch posts. Error: %s. Please check your endpoint URL in the plugin settings."
 msgstr ""
 
-#: shortcodes/functions.php:550
+#: shortcodes/functions.php:562
 #, php-format
 msgid "Unable to fetch posts. Server returned HTTP error %d. Please verify the endpoint URL is correct."
 msgstr ""
 
-#: shortcodes/functions.php:560
+#: shortcodes/functions.php:572
 msgid "Unable to parse response from API. Invalid JSON received."
 msgstr ""
 
-#: shortcodes/functions.php:859
+#: shortcodes/functions.php:871
 #: shortcodes/local.php:216
 msgid "Untitled"
 msgstr ""
 
-#: shortcodes/functions.php:863
+#: shortcodes/functions.php:875
 msgctxt "embedded post date format"
 msgid "jS \\of F Y"
 msgstr ""
 
-#: shortcodes/functions.php:932
+#: shortcodes/functions.php:944
 #: shortcodes/local.php:239
 msgid "Unknown Author"
 msgstr ""
 
 #. translators: 1: date the post was last modified, 2: author name.
-#: shortcodes/functions.php:961
+#: shortcodes/functions.php:973
 #: shortcodes/local.php:245
 #, php-format
 msgid "%1$s, by %2$s"
 msgstr ""
 
 #. translators: %s: author name.
-#: shortcodes/functions.php:964
+#: shortcodes/functions.php:976
 #: shortcodes/local.php:248
 #, php-format
 msgid "by %s"
 msgstr ""
 
-#: shortcodes/functions.php:983
+#: shortcodes/functions.php:995
 #: shortcodes/local.php:271
 msgid "Read more..."
 msgstr ""
 
-#: shortcodes/functions.php:1053
+#: shortcodes/functions.php:1065
 msgid "Load More"
 msgstr ""
 
-#: shortcodes/functions.php:1128
+#: shortcodes/functions.php:1141
 msgid "Invalid request."
 msgstr ""
 
-#: shortcodes/functions.php:1156
+#: shortcodes/functions.php:1171
 msgid "This feed has expired. Please refresh the page."
 msgstr ""
 
-#: shortcodes/functions.php:1181
-#: shortcodes/functions.php:1304
+#: shortcodes/functions.php:1200
+#: shortcodes/functions.php:1335
 msgid "Could not load more posts. Please try again."
 msgstr ""
 
-#: shortcodes/functions.php:1303
+#: shortcodes/functions.php:1334
 msgid "Loading…"
 msgstr ""
 
@@ -617,7 +617,7 @@ msgstr ""
 msgid "Grid"
 msgstr ""
 
-#: templates/layouts/grid.php:31
+#: templates/layouts/grid.php:35
 msgid "Read More"
 msgstr ""
 

@@ -35,17 +35,17 @@ class CacheTest extends WP_UnitTestCase {
         while (restore_previous_locale()) {
             continue;
         }
-        unload_textdomain('restpostsembedder');
+        unload_textdomain('rest-posts-embedder');
         parent::tear_down();
     }
 
     public function bundled_catalog($mofile, $domain) {
-        return 'restpostsembedder' === $domain ? dirname(__DIR__) . '/languages/' . basename($mofile) : $mofile;
+        return 'rest-posts-embedder' === $domain ? dirname(__DIR__) . '/languages/' . basename($mofile) : $mofile;
     }
 
     public function reload_catalog($locale) {
-        unload_textdomain('restpostsembedder');
-        load_textdomain('restpostsembedder', "restpostsembedder-{$locale}.mo", $locale);
+        unload_textdomain('rest-posts-embedder');
+        load_textdomain('rest-posts-embedder', "rest-posts-embedder-{$locale}.mo", $locale);
     }
 
     public function intercept_request($preempt, $args, $url) {

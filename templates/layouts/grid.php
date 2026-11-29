@@ -32,6 +32,6 @@ $rpe_new_tab = '' !== $card['link_target'];
 <?php if ('' !== $card['excerpt']) : ?>
         <div class="embed-posts-card-excerpt"><?php echo wp_kses_post($card['excerpt']); ?></div>
 <?php endif; ?>
-        <a href="<?php echo esc_url($card['link']); ?>"<?php if ($rpe_new_tab) : ?> target="_blank" rel="noopener noreferrer"<?php endif; ?> class="embed-posts-card-readmore"><?php esc_html_e('Read More', 'restpostsembedder'); ?> <span aria-hidden="true">&rarr;</span></a>
+        <a href="<?php echo esc_url($card['link']); ?>"<?php if ($rpe_new_tab) : ?> target="_blank" rel="noopener noreferrer"<?php endif; ?> class="embed-posts-card-readmore"><?php esc_html_e('Read More', 'rest-posts-embedder'); ?> <span aria-hidden="true">&rarr;</span></a>
     </div>
 </article>
