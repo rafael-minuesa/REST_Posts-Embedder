@@ -204,13 +204,16 @@ class REST_Posts_Embedder_Update_Checker {
 			return $cached;
 		}
 
-		$response = wp_remote_get( $this->manifest_url(), array(
-			'timeout' => 15,
-			'headers' => array(
-				'Accept'     => 'application/json',
-				'User-Agent' => 'REST-Posts-Embedder/' . REST_POSTS_EMBEDDER_VERSION . ' WordPress/' . get_bloginfo( 'version' ),
-			),
-		) );
+		$response = wp_remote_get(
+			$this->manifest_url(),
+			array(
+				'timeout' => 15,
+				'headers' => array(
+					'Accept'     => 'application/json',
+					'User-Agent' => 'REST-Posts-Embedder/' . REST_POSTS_EMBEDDER_VERSION . ' WordPress/' . get_bloginfo( 'version' ),
+				),
+			)
+		);
 
 		if ( is_wp_error( $response ) ) {
 			return false;
