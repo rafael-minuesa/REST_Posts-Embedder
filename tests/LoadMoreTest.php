@@ -412,12 +412,12 @@ class LoadMoreTest extends WP_Ajax_UnitTestCase {
         );
     }
 
-    public function test_buttons_work_on_a_site_without_stored_defaults() {
-        // As on a network site the activation hook never ran for: the demo
-        // source exists only as a default. Its hostname would need DNS, so the
-        // feed is sent to the fixture.
+    public function test_buttons_work_for_the_demo_feed() {
+        // A site with nothing stored whose administrator added the demo feed.
+        // Its hostname would need DNS, so the feed is sent to the fixture.
         delete_option('rest_posts_embedder_sources');
         delete_option('embed_posts_endpoint');
+        \RestPostsEmbedder\add_demo_feed();
         add_filter('rest_posts_embedder_endpoint', function ($endpoint) {
             return REST_POSTS_EMBEDDER_DEFAULT_ENDPOINT === $endpoint ? self::ENDPOINT : $endpoint;
         });

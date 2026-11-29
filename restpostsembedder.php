@@ -29,8 +29,9 @@ if ( ! defined( 'REST_POSTS_EMBEDDER_VERSION' ) ) {
 	define( 'REST_POSTS_EMBEDDER_VERSION', '3.10.0' );
 }
 // Demo feed of English ProWoos posts (prowoos.com filters by language with
-// ?lang=), used until the site configures its own source. Administrators see
-// a notice above it on the front end.
+// ?lang=). Since 3.11.0 a site uses it only after an administrator adds it
+// with the "Add the demo feed" button; sites that had it before keep it.
+// Administrators see a notice above it on the front end.
 if ( ! defined( 'REST_POSTS_EMBEDDER_DEFAULT_ENDPOINT' ) ) {
 	define( 'REST_POSTS_EMBEDDER_DEFAULT_ENDPOINT', 'https://prowoos.com/wp-json/wp/v2/posts?lang=en&_embed' );
 }
@@ -79,25 +80,69 @@ add_action( 'plugins_loaded', 'RestPostsEmbedder\\rest_posts_embedder_load_textd
  * Feed sources a site starts with before it has saved any.
  *
  * A site that already has the single endpoint of versions before 3.0 gets it
- * as its "Default Source"; any other site gets the demo feed.
+ * as its "Default Source". Any other site starts without a source: the plugin
+ * contacts no other site until an administrator adds one.
  *
  * @since 3.9.0
+ * @since 3.11.0 No demo feed by default.
  * @return array Sources keyed by ID.
  */
 function default_sources() {
 	$old_endpoint = get_option( 'embed_posts_endpoint', '' );
-	$is_migration = is_string( $old_endpoint ) && '' !== $old_endpoint;
+	if ( ! is_string( $old_endpoint ) || '' === $old_endpoint ) {
+		return array();
+	}
 
 	return array(
 		'default' => array(
 			'id'             => 'default',
-			'name'           => $is_migration ? __( 'Default Source', 'rest-posts-embedder' ) : __( 'ProWoos Demo Feed', 'rest-posts-embedder' ),
-			'endpoint'       => $is_migration ? $old_endpoint : REST_POSTS_EMBEDDER_DEFAULT_ENDPOINT,
-			'count'          => $is_migration ? get_option( 'embed_posts_count', REST_POSTS_EMBEDDER_DEFAULT_COUNT ) : REST_POSTS_EMBEDDER_DEFAULT_COUNT,
+			'name'           => __( 'Default Source', 'rest-posts-embedder' ),
+			'endpoint'       => $old_endpoint,
+			'count'          => get_option( 'embed_posts_count', REST_POSTS_EMBEDDER_DEFAULT_COUNT ),
 			'excerpt_length' => REST_POSTS_EMBEDDER_DEFAULT_EXCERPT_LENGTH,
 			'enabled'        => true,
 		),
 	);
+}
+
+/**
+ * Add the ProWoos demo feed to this site, on an administrator's request.
+ *
+ * Adds a "ProWoos Demo Feed" source, unless a source already uses the demo
+ * endpoint, and makes the shortcode without a source show the demo feed when
+ * the site has no default endpoint of its own.
+ *
+ * @since 3.11.0
+ * @return void
+ */
+function add_demo_feed() {
+	$sources  = get_sources();
+	$has_demo = false;
+	foreach ( $sources as $source ) {
+		if ( isset( $source['endpoint'] ) && Shortcodes\is_demo_endpoint( $source['endpoint'] ) ) {
+			$has_demo = true;
+		}
+	}
+
+	if ( ! $has_demo ) {
+		$source_id = 'default';
+		for ( $i = 2; isset( $sources[ $source_id ] ); $i++ ) {
+			$source_id = 'demo-' . $i;
+		}
+		$sources[ $source_id ] = array(
+			'id'             => $source_id,
+			'name'           => __( 'ProWoos Demo Feed', 'rest-posts-embedder' ),
+			'endpoint'       => REST_POSTS_EMBEDDER_DEFAULT_ENDPOINT,
+			'count'          => REST_POSTS_EMBEDDER_DEFAULT_COUNT,
+			'excerpt_length' => REST_POSTS_EMBEDDER_DEFAULT_EXCERPT_LENGTH,
+			'enabled'        => true,
+		);
+		update_option( 'rest_posts_embedder_sources', $sources );
+	}
+
+	if ( '' === get_default_endpoint() ) {
+		update_option( 'embed_posts_endpoint', REST_POSTS_EMBEDDER_DEFAULT_ENDPOINT );
+	}
 }
 
 /**
@@ -123,15 +168,14 @@ function get_sources() {
 /**
  * The current site's default endpoint, for a shortcode without a source.
  *
- * Falls back to the demo feed on a site where the option was never stored
- * (see get_sources()).
- *
  * @since 3.9.0
- * @return string Endpoint URL.
+ * @since 3.11.0 Empty on a site where the option was never stored, instead
+ *               of the demo feed.
+ * @return string Endpoint URL, or '' when the site has none.
  */
 function get_default_endpoint() {
 	$endpoint = get_option( 'embed_posts_endpoint', '' );
-	return ( is_string( $endpoint ) && '' !== $endpoint ) ? $endpoint : REST_POSTS_EMBEDDER_DEFAULT_ENDPOINT;
+	return is_string( $endpoint ) ? $endpoint : '';
 }
 
 /**
@@ -147,10 +191,8 @@ function rest_posts_embedder_activate() {
 		update_option( 'rest_posts_embedder_sources', default_sources() );
 	}
 
-	// Keep old options for backward compatibility
-	if ( ! get_option( 'embed_posts_endpoint' ) ) {
-		add_option( 'embed_posts_endpoint', REST_POSTS_EMBEDDER_DEFAULT_ENDPOINT );
-	}
+	// Keep old options for backward compatibility. No default endpoint is
+	// stored: see add_demo_feed().
 	if ( ! get_option( 'embed_posts_count' ) ) {
 		add_option( 'embed_posts_count', REST_POSTS_EMBEDDER_DEFAULT_COUNT );
 	}

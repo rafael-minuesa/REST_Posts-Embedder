@@ -225,6 +225,36 @@ function render_demo_notice() {
 }
 
 /**
+ * Notice shown instead of a feed that has no endpoint, to administrators only.
+ *
+ * A new site has no feed source, and the shortcode without a source has
+ * nothing to show until one is added. Visitors see nothing.
+ *
+ * @since 3.11.0
+ * @return string Notice HTML, or an empty string for everyone else.
+ */
+function render_no_source_notice() {
+	if ( ! current_user_can( 'manage_options' ) ) {
+		return '';
+	}
+
+	$settings_link = '<a href="' . esc_url( admin_url( 'options-general.php?page=embed-posts-settings' ) ) . '">'
+		. esc_html__( 'Settings → REST Posts Embedder', 'rest-posts-embedder' )
+		. '</a>';
+
+	return '<div class="embed-posts-demo-notice" role="note">'
+		. '<p><strong>' . esc_html__( 'No feed source yet.', 'rest-posts-embedder' ) . '</strong> '
+		. sprintf(
+			/* translators: %s: link to the plugin settings page. */
+			esc_html__( 'Add a feed source in %s and use the shortcode shown for it.', 'rest-posts-embedder' ),
+			$settings_link
+		)
+		. '</p>'
+		. '<p class="embed-posts-demo-notice-meta">' . esc_html__( 'Only administrators see this notice.', 'rest-posts-embedder' ) . '</p>'
+		. '</div>';
+}
+
+/**
  * Main shortcode handler for displaying REST API posts.
  *
  * @since 1.0.0
@@ -232,6 +262,9 @@ function render_demo_notice() {
  * @return string HTML output of the embedded posts.
  */
 function rest_posts_embedder( $atts = array() ) {
+	// An endpoint attribute, even an empty one, is the feed's own endpoint.
+	$endpoint_given = is_array( $atts ) && isset( $atts['endpoint'] );
+
 	// Allow overriding of settings via shortcode attributes
 	$atts = shortcode_atts(
 		array(
@@ -313,6 +346,10 @@ function rest_posts_embedder( $atts = array() ) {
 	// that check resolves the hostname, and a DNS failure must not hide a feed
 	// that is already cached.
 	$endpoint = esc_url_raw( $atts['endpoint'], array( 'http', 'https' ) );
+	// No source and no endpoint: a site that has not added a feed source yet.
+	if ( ! $is_local && '' === $bound_source && ! $endpoint_given && '' === trim( (string) $atts['endpoint'] ) ) {
+		return render_no_source_notice();
+	}
 	// Feeds still stored with the legacy demo endpoint (all languages) get the
 	// current demo endpoint (English only).
 	if ( is_demo_endpoint( $endpoint ) ) {

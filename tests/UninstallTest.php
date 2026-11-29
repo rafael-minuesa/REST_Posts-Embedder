@@ -89,15 +89,14 @@ class UninstallTest extends WP_UnitTestCase {
         }
     }
 
-    public function test_reinstalling_after_uninstall_starts_from_the_demo_feed() {
+    public function test_reinstalling_after_uninstall_starts_without_a_source() {
         update_option('rest_posts_embedder_sources', array('old' => array('id' => 'old', 'name' => 'Old', 'endpoint' => 'https://93.184.216.34/old', 'count' => 3, 'enabled' => true)));
         update_option('embed_posts_endpoint', 'https://93.184.216.34/old');
         $this->uninstall();
         wp_cache_flush();
         \RestPostsEmbedder\rest_posts_embedder_activate();
-        $sources = get_option('rest_posts_embedder_sources');
-        $this->assertSame(array('default'), array_keys($sources));
-        $this->assertSame(REST_POSTS_EMBEDDER_DEFAULT_ENDPOINT, $sources['default']['endpoint']);
+        $this->assertSame(array(), get_option('rest_posts_embedder_sources'));
+        $this->assertFalse(get_option('embed_posts_endpoint'));
     }
 
     public function test_uninstall_cleans_every_site_of_a_network() {
