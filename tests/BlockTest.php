@@ -10,8 +10,8 @@ class BlockTest extends WP_UnitTestCase {
     public function set_up() {
         parent::set_up();
         update_option('timezone_string', 'Europe/Madrid');
-        update_option('embed_posts_excerpt_length', 200);
-        delete_option('embed_posts_layout');
+        update_option('rest_posts_embedder_excerpt_length', 200);
+        delete_option('rest_posts_embedder_layout');
         update_option('rest_posts_embedder_cache_generation', wp_generate_uuid4());
         add_filter('pre_http_request', array($this, 'no_http'), PHP_INT_MAX, 3);
         for ($i = 1; $i <= 4; $i++) {

@@ -13,13 +13,13 @@ class GridLayoutTest extends WP_UnitTestCase {
     public function set_up() {
         parent::set_up();
         $this->requests = 0;
-        update_option('embed_posts_endpoint', self::ENDPOINT);
-        update_option('embed_posts_count', 2);
-        update_option('embed_posts_excerpt_length', 40);
+        update_option('rest_posts_embedder_endpoint', self::ENDPOINT);
+        update_option('rest_posts_embedder_count', 2);
+        update_option('rest_posts_embedder_excerpt_length', 40);
         update_option('timezone_string', 'Europe/Madrid');
-        delete_option('embed_posts_layout');
-        delete_option('embed_posts_columns_desktop');
-        delete_option('embed_posts_columns_mobile');
+        delete_option('rest_posts_embedder_layout');
+        delete_option('rest_posts_embedder_columns_desktop');
+        delete_option('rest_posts_embedder_columns_mobile');
         update_option('rest_posts_embedder_cache_generation', wp_generate_uuid4());
         wp_set_current_user(0);
         add_filter('pre_http_request', array($this, 'intercept_request'), PHP_INT_MAX, 3);
@@ -49,7 +49,7 @@ class GridLayoutTest extends WP_UnitTestCase {
     }
 
     public function test_grid_can_be_the_site_layout() {
-        update_option('embed_posts_layout', 'grid');
+        update_option('rest_posts_embedder_layout', 'grid');
         $html = do_shortcode('[posts_embedder]');
         $this->assertStringContainsString('embed-posts-layout-grid', $html);
         $this->assertSame(2, substr_count($html, '<article class="embed-posts-card">'));
@@ -109,8 +109,8 @@ class GridLayoutTest extends WP_UnitTestCase {
 
     /** @dataProvider site_columns */
     public function test_site_settings_set_the_column_variables($desktop, $mobile, $expected) {
-        update_option('embed_posts_columns_desktop', $desktop);
-        update_option('embed_posts_columns_mobile', $mobile);
+        update_option('rest_posts_embedder_columns_desktop', $desktop);
+        update_option('rest_posts_embedder_columns_mobile', $mobile);
         $css = preg_replace('/\s+/', ' ', build_inline_css());
         $this->assertStringContainsString($expected, $css);
         $this->assertStringContainsString('grid-template-columns: repeat(var(--rpe-cols), 1fr);', $css);

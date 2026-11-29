@@ -58,7 +58,7 @@ class SourceIdTest extends WP_UnitTestCase {
     /** Submit the source form as the settings page does. */
     private function submit($fields) {
         $_POST = wp_slash(array_merge(array(
-            'source_nonce' => wp_create_nonce('manage_rest_embedder_source'),
+            'source_nonce' => wp_create_nonce('rest_posts_embedder_manage_source'),
         ), $fields));
         handle_source_actions();
         $_POST = array();

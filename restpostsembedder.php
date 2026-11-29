@@ -66,6 +66,49 @@ if ( ! defined( 'REST_POSTS_EMBEDDER_MAX_EXCERPT_LENGTH' ) ) {
 	define( 'REST_POSTS_EMBEDDER_MAX_EXCERPT_LENGTH', 2000 );
 }
 /**
+ * Settings stored under the generic embed_posts_ names before 3.11.0, and
+ * the names that replace them.
+ *
+ * @since 3.11.0
+ * @return array Old option name => new option name.
+ */
+function legacy_option_names() {
+	$names = array();
+	foreach ( array( 'endpoint', 'count', 'layout', 'excerpt_length', 'columns_desktop', 'columns_mobile', 'show_images_desktop', 'show_images_mobile', 'custom_css', 'cache_expiration', 'cache_custom_hours' ) as $setting ) {
+		$names[ 'embed_posts_' . $setting ] = 'rest_posts_embedder_' . $setting;
+	}
+	return $names;
+}
+
+/**
+ * Copy the settings of a site updated from before 3.11.0 to their new names.
+ *
+ * Runs once per site, when the plugin loads, so every later read finds the
+ * settings. On a network each site copies its own the first time it loads.
+ * A setting already stored under its new name is never overwritten. The old
+ * options stay in place, so going back to an earlier version loses nothing;
+ * uninstalling removes both.
+ *
+ * @since 3.11.0
+ * @return void
+ */
+function migrate_legacy_options() {
+	if ( '1' === get_option( 'rest_posts_embedder_options_version' ) ) {
+		return;
+	}
+
+	$missing = new \stdClass();
+	foreach ( legacy_option_names() as $old => $new ) {
+		$value = get_option( $old, $missing );
+		if ( $missing !== $value && $missing === get_option( $new, $missing ) ) {
+			add_option( $new, $value );
+		}
+	}
+	update_option( 'rest_posts_embedder_options_version', '1' );
+}
+migrate_legacy_options();
+
+/**
  * Load plugin text domain for internationalization.
  *
  * @since 2.9.0
@@ -88,7 +131,7 @@ add_action( 'plugins_loaded', 'RestPostsEmbedder\\rest_posts_embedder_load_textd
  * @return array Sources keyed by ID.
  */
 function default_sources() {
-	$old_endpoint = get_option( 'embed_posts_endpoint', '' );
+	$old_endpoint = get_option( 'rest_posts_embedder_endpoint', '' );
 	if ( ! is_string( $old_endpoint ) || '' === $old_endpoint ) {
 		return array();
 	}
@@ -98,7 +141,7 @@ function default_sources() {
 			'id'             => 'default',
 			'name'           => __( 'Default Source', 'rest-posts-embedder' ),
 			'endpoint'       => $old_endpoint,
-			'count'          => get_option( 'embed_posts_count', REST_POSTS_EMBEDDER_DEFAULT_COUNT ),
+			'count'          => get_option( 'rest_posts_embedder_count', REST_POSTS_EMBEDDER_DEFAULT_COUNT ),
 			'excerpt_length' => REST_POSTS_EMBEDDER_DEFAULT_EXCERPT_LENGTH,
 			'enabled'        => true,
 		),
@@ -141,7 +184,7 @@ function add_demo_feed() {
 	}
 
 	if ( '' === get_default_endpoint() ) {
-		update_option( 'embed_posts_endpoint', REST_POSTS_EMBEDDER_DEFAULT_ENDPOINT );
+		update_option( 'rest_posts_embedder_endpoint', REST_POSTS_EMBEDDER_DEFAULT_ENDPOINT );
 	}
 }
 
@@ -174,7 +217,7 @@ function get_sources() {
  * @return string Endpoint URL, or '' when the site has none.
  */
 function get_default_endpoint() {
-	$endpoint = get_option( 'embed_posts_endpoint', '' );
+	$endpoint = get_option( 'rest_posts_embedder_endpoint', '' );
 	return is_string( $endpoint ) ? $endpoint : '';
 }
 
@@ -193,8 +236,8 @@ function rest_posts_embedder_activate() {
 
 	// Keep old options for backward compatibility. No default endpoint is
 	// stored: see add_demo_feed().
-	if ( ! get_option( 'embed_posts_count' ) ) {
-		add_option( 'embed_posts_count', REST_POSTS_EMBEDDER_DEFAULT_COUNT );
+	if ( ! get_option( 'rest_posts_embedder_count' ) ) {
+		add_option( 'rest_posts_embedder_count', REST_POSTS_EMBEDDER_DEFAULT_COUNT );
 	}
 }
 register_activation_hook( __FILE__, 'RestPostsEmbedder\\rest_posts_embedder_activate' );
@@ -229,7 +272,7 @@ register_deactivation_hook( __FILE__, 'RestPostsEmbedder\\rest_posts_embedder_de
  * @return array Modified plugin action links.
  */
 function rest_posts_embedder_settings_link( $links ) {
-	$settings_link = '<a href="' . admin_url( 'options-general.php?page=embed-posts-settings' ) . '">' . __( 'Settings', 'rest-posts-embedder' ) . '</a>';
+	$settings_link = '<a href="' . admin_url( 'options-general.php?page=rest-posts-embedder-settings' ) . '">' . __( 'Settings', 'rest-posts-embedder' ) . '</a>';
 	array_unshift( $links, $settings_link );
 	return $links;
 }

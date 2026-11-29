@@ -25,9 +25,25 @@ if ( ! function_exists( 'rest_posts_embedder_uninstall_site' ) ) :
 		$options = array(
 			// Feed sources and the pre-3.0 single endpoint.
 			'rest_posts_embedder_sources',
+			'rest_posts_embedder_endpoint',
+			'rest_posts_embedder_count',
+			// Styling settings.
+			'rest_posts_embedder_layout',
+			'rest_posts_embedder_excerpt_length',
+			'rest_posts_embedder_columns_desktop',
+			'rest_posts_embedder_columns_mobile',
+			'rest_posts_embedder_show_images_desktop',
+			'rest_posts_embedder_show_images_mobile',
+			'rest_posts_embedder_custom_css',
+			// Cache settings.
+			'rest_posts_embedder_cache_expiration',
+			'rest_posts_embedder_cache_custom_hours',
+			'rest_posts_embedder_cache_generation',
+			'rest_posts_embedder_options_version',
+			// The same settings under their names before 3.11.0, which the
+			// update leaves in place.
 			'embed_posts_endpoint',
 			'embed_posts_count',
-			// Styling settings.
 			'embed_posts_layout',
 			'embed_posts_excerpt_length',
 			'embed_posts_columns_desktop',
@@ -35,10 +51,8 @@ if ( ! function_exists( 'rest_posts_embedder_uninstall_site' ) ) :
 			'embed_posts_show_images_desktop',
 			'embed_posts_show_images_mobile',
 			'embed_posts_custom_css',
-			// Cache settings.
 			'embed_posts_cache_expiration',
 			'embed_posts_cache_custom_hours',
-			'rest_posts_embedder_cache_generation',
 		);
 		foreach ( $options as $option ) {
 			delete_option( $option );

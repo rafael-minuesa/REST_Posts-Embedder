@@ -19,11 +19,11 @@ class LayoutTest extends WP_Ajax_UnitTestCase {
         remove_action('admin_init', '_maybe_update_plugins');
         remove_action('admin_init', '_maybe_update_themes');
         $this->requests = 0;
-        update_option('embed_posts_endpoint', self::ENDPOINT);
-        update_option('embed_posts_count', 2);
-        update_option('embed_posts_excerpt_length', 40);
+        update_option('rest_posts_embedder_endpoint', self::ENDPOINT);
+        update_option('rest_posts_embedder_count', 2);
+        update_option('rest_posts_embedder_excerpt_length', 40);
         update_option('timezone_string', 'Europe/Madrid');
-        delete_option('embed_posts_layout');
+        delete_option('rest_posts_embedder_layout');
         delete_option('rest_posts_embedder_sources');
         update_option('rest_posts_embedder_cache_generation', wp_generate_uuid4());
         wp_set_current_user(0);
@@ -116,7 +116,7 @@ class LayoutTest extends WP_Ajax_UnitTestCase {
     /** @dataProvider layout_choices */
     public function test_layout_comes_from_shortcode_then_source_then_site($site, $source, $attribute, $expected) {
         $this->register_test_layout();
-        update_option('embed_posts_layout', $site);
+        update_option('rest_posts_embedder_layout', $site);
         $this->save_source($source);
         $html = do_shortcode('[posts_embedder source="my-feed" layout="' . $attribute . '"]');
         $this->assertStringContainsString('embed-posts-layout-' . $expected . '"', $html);
@@ -247,7 +247,7 @@ class LayoutTest extends WP_Ajax_UnitTestCase {
         foreach (array('test' => 'test', 'gone' => '', '' => '') as $submitted => $stored) {
             $_POST = array(
                 'save_source' => '1',
-                'source_nonce' => wp_create_nonce('manage_rest_embedder_source'),
+                'source_nonce' => wp_create_nonce('rest_posts_embedder_manage_source'),
                 'source_name' => 'Feed ' . $submitted,
                 'source_endpoint' => self::ENDPOINT,
                 'source_count' => '2',

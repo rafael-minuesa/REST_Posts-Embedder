@@ -13,9 +13,9 @@ class LocalFeedTest extends WP_Ajax_UnitTestCase {
         remove_action('admin_init', '_maybe_update_core');
         remove_action('admin_init', '_maybe_update_plugins');
         remove_action('admin_init', '_maybe_update_themes');
-        update_option('embed_posts_excerpt_length', 200);
+        update_option('rest_posts_embedder_excerpt_length', 200);
         update_option('timezone_string', 'Europe/Madrid');
-        delete_option('embed_posts_layout');
+        delete_option('rest_posts_embedder_layout');
         update_option('rest_posts_embedder_cache_generation', wp_generate_uuid4());
         wp_set_current_user(0);
         // A local feed never makes an HTTP request.

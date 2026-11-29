@@ -207,7 +207,7 @@ function render_demo_notice() {
 		return '';
 	}
 
-	$settings_link = '<a href="' . esc_url( admin_url( 'options-general.php?page=embed-posts-settings' ) ) . '">'
+	$settings_link = '<a href="' . esc_url( admin_url( 'options-general.php?page=rest-posts-embedder-settings' ) ) . '">'
 		. esc_html__( 'Settings → REST Posts Embedder', 'rest-posts-embedder' )
 		. '</a>';
 
@@ -238,7 +238,7 @@ function render_no_source_notice() {
 		return '';
 	}
 
-	$settings_link = '<a href="' . esc_url( admin_url( 'options-general.php?page=embed-posts-settings' ) ) . '">'
+	$settings_link = '<a href="' . esc_url( admin_url( 'options-general.php?page=rest-posts-embedder-settings' ) ) . '">'
 		. esc_html__( 'Settings → REST Posts Embedder', 'rest-posts-embedder' )
 		. '</a>';
 
@@ -270,7 +270,7 @@ function rest_posts_embedder( $atts = array() ) {
 		array(
 			'source'         => '',  // Source ID for multi-source support
 			'endpoint'       => \RestPostsEmbedder\get_default_endpoint(),
-			'count'          => get_option( 'embed_posts_count', REST_POSTS_EMBEDDER_DEFAULT_COUNT ),
+			'count'          => get_option( 'rest_posts_embedder_count', REST_POSTS_EMBEDDER_DEFAULT_COUNT ),
 			// Per-feed excerpt length in characters. Empty string means "fall back
 			// to the source value, then the global default".
 			'excerpt_length' => '',
@@ -361,7 +361,7 @@ function rest_posts_embedder( $atts = array() ) {
 	// Resolve excerpt length: explicit value wins, otherwise the global default.
 	if ( '' === $atts['excerpt_length'] ) {
 		$excerpt_length = sanitize_excerpt_length(
-			get_option( 'embed_posts_excerpt_length', REST_POSTS_EMBEDDER_DEFAULT_EXCERPT_LENGTH )
+			get_option( 'rest_posts_embedder_excerpt_length', REST_POSTS_EMBEDDER_DEFAULT_EXCERPT_LENGTH )
 		);
 	} else {
 		$excerpt_length = sanitize_excerpt_length( $atts['excerpt_length'] );
@@ -974,7 +974,7 @@ function prepare_card( $remote_post, $excerpt_length, $excerpt_words = 0 ) {
 	}
 
 	// sizes hint: ~full width on mobile, otherwise one column of the grid.
-	$columns_desktop = max( 1, absint( get_option( 'embed_posts_columns_desktop', 2 ) ) );
+	$columns_desktop = max( 1, absint( get_option( 'rest_posts_embedder_columns_desktop', 2 ) ) );
 	$thumb_sizes     = '(max-width: 768px) 100vw, ' . round( 100 / $columns_desktop ) . 'vw';
 
 	// Author information
@@ -1304,10 +1304,10 @@ function rest_posts_embedder_load_more() {
  */
 function build_inline_css() {
 	// Get settings
-	$columns_desktop     = absint( get_option( 'embed_posts_columns_desktop', 2 ) );
-	$columns_mobile      = absint( get_option( 'embed_posts_columns_mobile', 1 ) );
-	$show_images_desktop = absint( get_option( 'embed_posts_show_images_desktop', 1 ) );
-	$show_images_mobile  = absint( get_option( 'embed_posts_show_images_mobile', 1 ) );
+	$columns_desktop     = absint( get_option( 'rest_posts_embedder_columns_desktop', 2 ) );
+	$columns_mobile      = absint( get_option( 'rest_posts_embedder_columns_mobile', 1 ) );
+	$show_images_desktop = absint( get_option( 'rest_posts_embedder_show_images_desktop', 1 ) );
+	$show_images_mobile  = absint( get_option( 'rest_posts_embedder_show_images_mobile', 1 ) );
 
 	// Layouts read these; a feed's columns attributes override them inline.
 	$columns_desktop = max( 1, $columns_desktop );
@@ -1339,7 +1339,7 @@ function build_inline_css() {
     ';
 
 	// Add custom CSS if provided
-	$custom_css = get_option( 'embed_posts_custom_css', '' );
+	$custom_css = get_option( 'rest_posts_embedder_custom_css', '' );
 	if ( ! empty( $custom_css ) ) {
 		$inline_css .= "\n\n/* Custom CSS */\n" . $custom_css;
 	}
@@ -1358,7 +1358,7 @@ function display_posts_enqueue_styles() {
 	$css_path = plugin_dir_url( dirname( __FILE__ ) ) . 'assets/css/custom.css';
 
 	// Enqueue the CSS file with dynamic version
-	wp_enqueue_style( 'display-posts-style', $css_path, array(), REST_POSTS_EMBEDDER_VERSION, 'all' );
+	wp_enqueue_style( 'rest-posts-embedder-style', $css_path, array(), REST_POSTS_EMBEDDER_VERSION, 'all' );
 
 	// Load More script. Lightweight and only acts when a button is present.
 	$js_path = plugin_dir_url( dirname( __FILE__ ) ) . 'assets/js/load-more.js';
@@ -1373,6 +1373,6 @@ function display_posts_enqueue_styles() {
 		)
 	);
 
-	wp_add_inline_style( 'display-posts-style', build_inline_css() );
+	wp_add_inline_style( 'rest-posts-embedder-style', build_inline_css() );
 }
 add_action( 'wp_enqueue_scripts', 'RestPostsEmbedder\\Shortcodes\\display_posts_enqueue_styles' );

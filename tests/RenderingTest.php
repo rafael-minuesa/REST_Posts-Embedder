@@ -14,9 +14,9 @@ class RenderingTest extends WP_UnitTestCase {
         parent::set_up();
         $this->posts = array($this->post());
         $this->php_timezone = date_default_timezone_get();
-        update_option('embed_posts_endpoint', self::ENDPOINT);
-        update_option('embed_posts_count', 5);
-        update_option('embed_posts_excerpt_length', 200);
+        update_option('rest_posts_embedder_endpoint', self::ENDPOINT);
+        update_option('rest_posts_embedder_count', 5);
+        update_option('rest_posts_embedder_excerpt_length', 200);
         update_option('timezone_string', 'UTC');
         // Do not let a persistent object cache hide requests between test cases.
         update_option('rest_posts_embedder_cache_generation', wp_generate_uuid4());
@@ -190,8 +190,8 @@ class RenderingTest extends WP_UnitTestCase {
 
     /** @dataProvider image_settings */
     public function test_image_visibility_rules_apply_to_their_own_viewport_only($desktop, $mobile) {
-        update_option('embed_posts_show_images_desktop', $desktop);
-        update_option('embed_posts_show_images_mobile', $mobile);
+        update_option('rest_posts_embedder_show_images_desktop', $desktop);
+        update_option('rest_posts_embedder_show_images_mobile', $mobile);
         $css = preg_replace('/\s+/', ' ', build_inline_css());
 
         $desktop_rule = '@media only screen and (min-width: 769px) { .embed-posts img, .embed-posts-card-image { display: none; } }';
