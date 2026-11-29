@@ -12,7 +12,7 @@ MAIN_FILE="$PLUGIN_DIR/restpostsembedder.php"
 README_TXT="$PLUGIN_DIR/readme.txt"
 CHANGELOG="$PLUGIN_DIR/CHANGELOG.md"
 
-CURRENT=$(grep -oP "define\('REST_POSTS_EMBEDDER_VERSION', '\K[0-9]+\.[0-9]+\.[0-9]+" "$MAIN_FILE")
+CURRENT=$(grep -oP "define\( 'REST_POSTS_EMBEDDER_VERSION', '\K[0-9]+\.[0-9]+\.[0-9]+" "$MAIN_FILE")
 [[ -z "$CURRENT" ]] && { echo "Error: could not read current version" >&2; exit 1; }
 
 IFS='.' read -r MAJOR MINOR PATCH <<< "$CURRENT"
@@ -31,7 +31,7 @@ DATE=$(date +%Y-%m-%d)
 echo "Bumping: $CURRENT -> $NEW_VERSION"
 
 sed -i "s/^ \* Version: .*/\ * Version:     $NEW_VERSION/" "$MAIN_FILE"
-sed -i "s/define('REST_POSTS_EMBEDDER_VERSION', '.*'/define('REST_POSTS_EMBEDDER_VERSION', '$NEW_VERSION'/" "$MAIN_FILE"
+sed -i "s/define( 'REST_POSTS_EMBEDDER_VERSION', '.*'/define( 'REST_POSTS_EMBEDDER_VERSION', '$NEW_VERSION'/" "$MAIN_FILE"
 [[ -f "$README_TXT" ]] && sed -i "s/^Stable tag: .*/Stable tag: $NEW_VERSION/" "$README_TXT"
 
 if [[ -f "$CHANGELOG" ]]; then

@@ -12,8 +12,8 @@
  * @var array $card Card data, see RestPostsEmbedder\Shortcodes\prepare_card().
  */
 
-if (!defined('ABSPATH')) {
-    exit;
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
 }
 
 // The card fields arrive escaped from prepare_card(). They are escaped again

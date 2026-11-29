@@ -23,7 +23,7 @@ case "${1:-}" in
     *)       echo "Usage: $0 [--wporg]" >&2; exit 1 ;;
 esac
 
-VERSION=$(grep -oP "define\('REST_POSTS_EMBEDDER_VERSION', '\K[0-9]+\.[0-9]+\.[0-9]+" "$PLUGIN_DIR/restpostsembedder.php")
+VERSION=$(grep -oP "define\( 'REST_POSTS_EMBEDDER_VERSION', '\K[0-9]+\.[0-9]+\.[0-9]+" "$PLUGIN_DIR/restpostsembedder.php")
 if [[ -z "$VERSION" ]]; then
     echo "Error: Could not read version from restpostsembedder.php" >&2
     exit 1

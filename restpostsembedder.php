@@ -21,48 +21,48 @@ namespace RestPostsEmbedder;
 
 // Disable direct file access
 if ( ! defined( 'ABSPATH' ) ) {
-    exit;
+	exit;
 }
 
 // Define plugin constants
-if (!defined('REST_POSTS_EMBEDDER_VERSION')) {
-    define('REST_POSTS_EMBEDDER_VERSION', '3.10.0');
+if ( ! defined( 'REST_POSTS_EMBEDDER_VERSION' ) ) {
+	define( 'REST_POSTS_EMBEDDER_VERSION', '3.10.0' );
 }
 // Demo feed of English ProWoos posts (prowoos.com filters by language with
 // ?lang=), used until the site configures its own source. Administrators see
 // a notice above it on the front end.
-if (!defined('REST_POSTS_EMBEDDER_DEFAULT_ENDPOINT')) {
-    define('REST_POSTS_EMBEDDER_DEFAULT_ENDPOINT', 'https://prowoos.com/wp-json/wp/v2/posts?lang=en&_embed');
+if ( ! defined( 'REST_POSTS_EMBEDDER_DEFAULT_ENDPOINT' ) ) {
+	define( 'REST_POSTS_EMBEDDER_DEFAULT_ENDPOINT', 'https://prowoos.com/wp-json/wp/v2/posts?lang=en&_embed' );
 }
 // Demo endpoint used before the feed was limited to English. Still stored in
 // the options of existing installs; recognized as the demo and upgraded to
 // REST_POSTS_EMBEDDER_DEFAULT_ENDPOINT when rendered.
-if (!defined('REST_POSTS_EMBEDDER_LEGACY_DEMO_ENDPOINT')) {
-    define('REST_POSTS_EMBEDDER_LEGACY_DEMO_ENDPOINT', 'https://prowoos.com/wp-json/wp/v2/posts?_embed');
+if ( ! defined( 'REST_POSTS_EMBEDDER_LEGACY_DEMO_ENDPOINT' ) ) {
+	define( 'REST_POSTS_EMBEDDER_LEGACY_DEMO_ENDPOINT', 'https://prowoos.com/wp-json/wp/v2/posts?_embed' );
 }
-if (!defined('REST_POSTS_EMBEDDER_DEFAULT_COUNT')) {
-    define('REST_POSTS_EMBEDDER_DEFAULT_COUNT', 5);
+if ( ! defined( 'REST_POSTS_EMBEDDER_DEFAULT_COUNT' ) ) {
+	define( 'REST_POSTS_EMBEDDER_DEFAULT_COUNT', 5 );
 }
-if (!defined('REST_POSTS_EMBEDDER_MIN_COUNT')) {
-    define('REST_POSTS_EMBEDDER_MIN_COUNT', 1);
+if ( ! defined( 'REST_POSTS_EMBEDDER_MIN_COUNT' ) ) {
+	define( 'REST_POSTS_EMBEDDER_MIN_COUNT', 1 );
 }
-if (!defined('REST_POSTS_EMBEDDER_MAX_COUNT')) {
-    define('REST_POSTS_EMBEDDER_MAX_COUNT', 20);
+if ( ! defined( 'REST_POSTS_EMBEDDER_MAX_COUNT' ) ) {
+	define( 'REST_POSTS_EMBEDDER_MAX_COUNT', 20 );
 }
-if (!defined('REST_POSTS_EMBEDDER_CACHE_EXPIRATION')) {
-    define('REST_POSTS_EMBEDDER_CACHE_EXPIRATION', HOUR_IN_SECONDS);
+if ( ! defined( 'REST_POSTS_EMBEDDER_CACHE_EXPIRATION' ) ) {
+	define( 'REST_POSTS_EMBEDDER_CACHE_EXPIRATION', HOUR_IN_SECONDS );
 }
 // Excerpt length is measured in characters. 0 means "no truncation" (use the
 // full excerpt returned by the remote site). The default is a reasonable card
 // length and can be overridden globally or per feed source.
-if (!defined('REST_POSTS_EMBEDDER_DEFAULT_EXCERPT_LENGTH')) {
-    define('REST_POSTS_EMBEDDER_DEFAULT_EXCERPT_LENGTH', 200);
+if ( ! defined( 'REST_POSTS_EMBEDDER_DEFAULT_EXCERPT_LENGTH' ) ) {
+	define( 'REST_POSTS_EMBEDDER_DEFAULT_EXCERPT_LENGTH', 200 );
 }
-if (!defined('REST_POSTS_EMBEDDER_MAX_COLUMNS')) {
-    define('REST_POSTS_EMBEDDER_MAX_COLUMNS', 5);
+if ( ! defined( 'REST_POSTS_EMBEDDER_MAX_COLUMNS' ) ) {
+	define( 'REST_POSTS_EMBEDDER_MAX_COLUMNS', 5 );
 }
-if (!defined('REST_POSTS_EMBEDDER_MAX_EXCERPT_LENGTH')) {
-    define('REST_POSTS_EMBEDDER_MAX_EXCERPT_LENGTH', 2000);
+if ( ! defined( 'REST_POSTS_EMBEDDER_MAX_EXCERPT_LENGTH' ) ) {
+	define( 'REST_POSTS_EMBEDDER_MAX_EXCERPT_LENGTH', 2000 );
 }
 /**
  * Load plugin text domain for internationalization.
@@ -71,9 +71,9 @@ if (!defined('REST_POSTS_EMBEDDER_MAX_EXCERPT_LENGTH')) {
  * @return void
  */
 function rest_posts_embedder_load_textdomain() {
-    load_plugin_textdomain('restpostsembedder', false, dirname(plugin_basename(__FILE__)) . '/languages');
+	load_plugin_textdomain( 'restpostsembedder', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
 }
-add_action('plugins_loaded', 'RestPostsEmbedder\\rest_posts_embedder_load_textdomain');
+add_action( 'plugins_loaded', 'RestPostsEmbedder\\rest_posts_embedder_load_textdomain' );
 
 /**
  * Feed sources a site starts with before it has saved any.
@@ -85,19 +85,19 @@ add_action('plugins_loaded', 'RestPostsEmbedder\\rest_posts_embedder_load_textdo
  * @return array Sources keyed by ID.
  */
 function default_sources() {
-    $old_endpoint = get_option('embed_posts_endpoint', '');
-    $is_migration = is_string($old_endpoint) && '' !== $old_endpoint;
+	$old_endpoint = get_option( 'embed_posts_endpoint', '' );
+	$is_migration = is_string( $old_endpoint ) && '' !== $old_endpoint;
 
-    return array(
-        'default' => array(
-            'id' => 'default',
-            'name' => $is_migration ? __('Default Source', 'restpostsembedder') : __('ProWoos Demo Feed', 'restpostsembedder'),
-            'endpoint' => $is_migration ? $old_endpoint : REST_POSTS_EMBEDDER_DEFAULT_ENDPOINT,
-            'count' => $is_migration ? get_option('embed_posts_count', REST_POSTS_EMBEDDER_DEFAULT_COUNT) : REST_POSTS_EMBEDDER_DEFAULT_COUNT,
-            'excerpt_length' => REST_POSTS_EMBEDDER_DEFAULT_EXCERPT_LENGTH,
-            'enabled' => true,
-        ),
-    );
+	return array(
+		'default' => array(
+			'id'             => 'default',
+			'name'           => $is_migration ? __( 'Default Source', 'restpostsembedder' ) : __( 'ProWoos Demo Feed', 'restpostsembedder' ),
+			'endpoint'       => $is_migration ? $old_endpoint : REST_POSTS_EMBEDDER_DEFAULT_ENDPOINT,
+			'count'          => $is_migration ? get_option( 'embed_posts_count', REST_POSTS_EMBEDDER_DEFAULT_COUNT ) : REST_POSTS_EMBEDDER_DEFAULT_COUNT,
+			'excerpt_length' => REST_POSTS_EMBEDDER_DEFAULT_EXCERPT_LENGTH,
+			'enabled'        => true,
+		),
+	);
 }
 
 /**
@@ -113,11 +113,11 @@ function default_sources() {
  * @return array Sources keyed by ID.
  */
 function get_sources() {
-    $sources = get_option('rest_posts_embedder_sources', null);
-    if (null === $sources || false === $sources) {
-        return default_sources();
-    }
-    return is_array($sources) ? $sources : array();
+	$sources = get_option( 'rest_posts_embedder_sources', null );
+	if ( null === $sources || false === $sources ) {
+		return default_sources();
+	}
+	return is_array( $sources ) ? $sources : array();
 }
 
 /**
@@ -130,8 +130,8 @@ function get_sources() {
  * @return string Endpoint URL.
  */
 function get_default_endpoint() {
-    $endpoint = get_option('embed_posts_endpoint', '');
-    return (is_string($endpoint) && '' !== $endpoint) ? $endpoint : REST_POSTS_EMBEDDER_DEFAULT_ENDPOINT;
+	$endpoint = get_option( 'embed_posts_endpoint', '' );
+	return ( is_string( $endpoint ) && '' !== $endpoint ) ? $endpoint : REST_POSTS_EMBEDDER_DEFAULT_ENDPOINT;
 }
 
 /**
@@ -143,19 +143,19 @@ function get_default_endpoint() {
  * @return void
  */
 function rest_posts_embedder_activate() {
-    if (empty(get_option('rest_posts_embedder_sources', array()))) {
-        update_option('rest_posts_embedder_sources', default_sources());
-    }
+	if ( empty( get_option( 'rest_posts_embedder_sources', array() ) ) ) {
+		update_option( 'rest_posts_embedder_sources', default_sources() );
+	}
 
-    // Keep old options for backward compatibility
-    if (!get_option('embed_posts_endpoint')) {
-        add_option('embed_posts_endpoint', REST_POSTS_EMBEDDER_DEFAULT_ENDPOINT);
-    }
-    if (!get_option('embed_posts_count')) {
-        add_option('embed_posts_count', REST_POSTS_EMBEDDER_DEFAULT_COUNT);
-    }
+	// Keep old options for backward compatibility
+	if ( ! get_option( 'embed_posts_endpoint' ) ) {
+		add_option( 'embed_posts_endpoint', REST_POSTS_EMBEDDER_DEFAULT_ENDPOINT );
+	}
+	if ( ! get_option( 'embed_posts_count' ) ) {
+		add_option( 'embed_posts_count', REST_POSTS_EMBEDDER_DEFAULT_COUNT );
+	}
 }
-register_activation_hook(__FILE__, 'RestPostsEmbedder\\rest_posts_embedder_activate');
+register_activation_hook( __FILE__, 'RestPostsEmbedder\\rest_posts_embedder_activate' );
 
 /**
  * Plugin deactivation hook.
@@ -165,16 +165,16 @@ register_activation_hook(__FILE__, 'RestPostsEmbedder\\rest_posts_embedder_activ
  * @return void
  */
 function rest_posts_embedder_deactivate() {
-    global $wpdb;
-    $wpdb->query(
-        $wpdb->prepare(
-            "DELETE FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s",
-            $wpdb->esc_like('_transient_rest_posts_embedder_') . '%',
-            $wpdb->esc_like('_transient_timeout_rest_posts_embedder_') . '%'
-        )
-    );
+	global $wpdb;
+	$wpdb->query(
+		$wpdb->prepare(
+			"DELETE FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s",
+			$wpdb->esc_like( '_transient_rest_posts_embedder_' ) . '%',
+			$wpdb->esc_like( '_transient_timeout_rest_posts_embedder_' ) . '%'
+		)
+	);
 }
-register_deactivation_hook(__FILE__, 'RestPostsEmbedder\\rest_posts_embedder_deactivate');
+register_deactivation_hook( __FILE__, 'RestPostsEmbedder\\rest_posts_embedder_deactivate' );
 
 // Uninstalling is handled by uninstall.php, which WordPress runs when the
 // plugin is deleted.
@@ -186,12 +186,12 @@ register_deactivation_hook(__FILE__, 'RestPostsEmbedder\\rest_posts_embedder_dea
  * @param array $links Existing plugin action links.
  * @return array Modified plugin action links.
  */
-function rest_posts_embedder_settings_link($links) {
-    $settings_link = '<a href="' . admin_url('options-general.php?page=embed-posts-settings') . '">' . __('Settings', 'restpostsembedder') . '</a>';
-    array_unshift($links, $settings_link);
-    return $links;
+function rest_posts_embedder_settings_link( $links ) {
+	$settings_link = '<a href="' . admin_url( 'options-general.php?page=embed-posts-settings' ) . '">' . __( 'Settings', 'restpostsembedder' ) . '</a>';
+	array_unshift( $links, $settings_link );
+	return $links;
 }
-add_filter('plugin_action_links_' . plugin_basename(__FILE__), 'RestPostsEmbedder\\rest_posts_embedder_settings_link');
+add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), 'RestPostsEmbedder\\rest_posts_embedder_settings_link' );
 
 // Include admin functions
 require plugin_dir_path( __FILE__ ) . 'admin/functions.php';
