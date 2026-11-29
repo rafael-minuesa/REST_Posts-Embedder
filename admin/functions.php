@@ -408,6 +408,7 @@ function render_sources_list() {
 								<?php
 								$src_excerpt = isset( $source['excerpt_length'] ) ? (int) $source['excerpt_length'] : (int) get_option( 'rest_posts_embedder_excerpt_length', REST_POSTS_EMBEDDER_DEFAULT_EXCERPT_LENGTH );
 								echo $src_excerpt > 0
+									/* translators: %d: excerpt length in characters. */
 									? esc_html( sprintf( __( '%d chars', 'rest-posts-embedder' ), $src_excerpt ) )
 									: esc_html__( 'Full', 'rest-posts-embedder' );
 								?>
@@ -519,7 +520,8 @@ function render_source_form( $source_id ) {
 							   class="small-text">
 						<p class="description">
 							<?php printf(
-								esc_html__( 'Number of posts to load per batch (%d-%d). Each "Load More" click loads another batch.', 'rest-posts-embedder' ),
+								/* translators: 1: smallest number of posts, 2: largest number of posts. */
+								esc_html__( 'Number of posts to load per batch (%1$d-%2$d). Each "Load More" click loads another batch.', 'rest-posts-embedder' ),
 								(int) REST_POSTS_EMBEDDER_MIN_COUNT,
 								(int) REST_POSTS_EMBEDDER_MAX_COUNT
 							); ?>
@@ -539,7 +541,8 @@ function render_source_form( $source_id ) {
 						<?php esc_html_e( 'characters', 'rest-posts-embedder' ); ?>
 						<p class="description">
 							<?php printf(
-								esc_html__( 'Maximum excerpt length for this feed, in characters (0-%d). Use 0 to show the full excerpt from the source. Default: %d.', 'rest-posts-embedder' ),
+								/* translators: 1: largest excerpt length, 2: default excerpt length. */
+								esc_html__( 'Maximum excerpt length for this feed, in characters (0-%1$d). Use 0 to show the full excerpt from the source. Default: %2$d.', 'rest-posts-embedder' ),
 								(int) REST_POSTS_EMBEDDER_MAX_EXCERPT_LENGTH,
 								(int) REST_POSTS_EMBEDDER_DEFAULT_EXCERPT_LENGTH
 							); ?>
@@ -647,7 +650,8 @@ function render_styling_settings() {
 						/>
 						<p class="description">
 							<?php printf(
-								esc_html__( 'Default number of posts to display (%d-%d). Can be overridden in shortcode.', 'rest-posts-embedder' ),
+								/* translators: 1: smallest number of posts, 2: largest number of posts. */
+								esc_html__( 'Default number of posts to display (%1$d-%2$d). Can be overridden in shortcode.', 'rest-posts-embedder' ),
 								(int) REST_POSTS_EMBEDDER_MIN_COUNT,
 								(int) REST_POSTS_EMBEDDER_MAX_COUNT
 							); ?>
@@ -670,6 +674,7 @@ function render_styling_settings() {
 						/> <?php esc_html_e( 'characters', 'rest-posts-embedder' ); ?>
 						<p class="description">
 							<?php printf(
+								/* translators: 1: largest excerpt length, 2: default excerpt length. */
 								esc_html__( 'Default maximum excerpt length, in characters (0-%1$d). Use 0 to show the full excerpt from the source. Default: %2$d. Each feed source can override this.', 'rest-posts-embedder' ),
 								(int) REST_POSTS_EMBEDDER_MAX_EXCERPT_LENGTH,
 								(int) REST_POSTS_EMBEDDER_DEFAULT_EXCERPT_LENGTH
@@ -1055,7 +1060,8 @@ function sanitize_posts_count( $value ) {
 			'rest_posts_embedder_count',
 			'invalid_count',
 			sprintf(
-				__( 'Error: Number of posts must be between %d and %d. Value has been reset to default.', 'rest-posts-embedder' ),
+				/* translators: 1: smallest number of posts, 2: largest number of posts. */
+				__( 'Error: Number of posts must be between %1$d and %2$d. Value has been reset to default.', 'rest-posts-embedder' ),
 				REST_POSTS_EMBEDDER_MIN_COUNT,
 				REST_POSTS_EMBEDDER_MAX_COUNT
 			),
