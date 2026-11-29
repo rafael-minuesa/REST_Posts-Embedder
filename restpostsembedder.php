@@ -214,6 +214,9 @@ add_shortcode( 'posts_embedder', 'RestPostsEmbedder\\Shortcodes\\rest_posts_embe
 add_action( 'wp_ajax_rest_posts_embedder_load_more', 'RestPostsEmbedder\\Shortcodes\\rest_posts_embedder_load_more' );
 add_action( 'wp_ajax_nopriv_rest_posts_embedder_load_more', 'RestPostsEmbedder\\Shortcodes\\rest_posts_embedder_load_more' );
 
+// self-hosted-build-only:start
+// The wordpress.org build (./build-zip.sh --wporg) drops this block, the class
+// file and the Update URI header: wordpress.org serves its own updates.
 // Self-hosted update checker. Polls a prowoos.com JSON manifest so new releases
 // show up in wp-admin like any other plugin update. Loaded on every request:
 // WordPress also rebuilds its plugin update list from WP-Cron (including cron
@@ -224,3 +227,4 @@ add_action( 'wp_ajax_nopriv_rest_posts_embedder_load_more', 'RestPostsEmbedder\\
 // runs an update check.
 require plugin_dir_path( __FILE__ ) . 'includes/class-update-checker.php';
 new \REST_Posts_Embedder_Update_Checker( plugin_basename( __FILE__ ) );
+// self-hosted-build-only:end

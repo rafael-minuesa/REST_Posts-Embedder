@@ -1,13 +1,27 @@
 #!/bin/bash
 #
-# Build release zip for REST Posts Embedder.
-# Creates /tmp/restpostsembedder-X.Y.Z.zip with restpostsembedder/ as the root
-# folder, excluding dev/CI files that shouldn't ship to production.
+# Build a release zip for REST Posts Embedder.
+#
+#   ./build-zip.sh           self-hosted build, with the prowoos.com update checker
+#                            → /tmp/restpostsembedder-X.Y.Z.zip
+#   ./build-zip.sh --wporg   wordpress.org build, without the update checker
+#                            → /tmp/restpostsembedder-X.Y.Z-wporg.zip
+#
+# Both have restpostsembedder/ as the root folder and no development files.
+# OUT_DIR=/some/dir changes where the zip is written.
 #
 set -euo pipefail
 
 PLUGIN_DIR="$(cd "$(dirname "$0")" && pwd)"
 PLUGIN_SLUG="restpostsembedder"
+OUT_DIR="${OUT_DIR:-/tmp}"
+
+FLAVOR="selfhosted"
+case "${1:-}" in
+    "")      ;;
+    --wporg) FLAVOR="wporg" ;;
+    *)       echo "Usage: $0 [--wporg]" >&2; exit 1 ;;
+esac
 
 VERSION=$(grep -oP "define\('REST_POSTS_EMBEDDER_VERSION', '\K[0-9]+\.[0-9]+\.[0-9]+" "$PLUGIN_DIR/restpostsembedder.php")
 if [[ -z "$VERSION" ]]; then
@@ -15,12 +29,17 @@ if [[ -z "$VERSION" ]]; then
     exit 1
 fi
 
-OUTPUT="/tmp/$PLUGIN_SLUG-$VERSION.zip"
-STAGING="/tmp/$PLUGIN_SLUG-build"
+if [[ "$FLAVOR" == "wporg" ]]; then
+    OUTPUT="$OUT_DIR/$PLUGIN_SLUG-$VERSION-wporg.zip"
+else
+    OUTPUT="$OUT_DIR/$PLUGIN_SLUG-$VERSION.zip"
+fi
+STAGING=$(mktemp -d "${TMPDIR:-/tmp}/$PLUGIN_SLUG-build.XXXXXX")
+trap 'rm -rf "$STAGING"' EXIT
+STAGED="$STAGING/$PLUGIN_SLUG"
 
-echo "Building REST Posts Embedder v$VERSION..."
-rm -rf "$STAGING"
-mkdir -p "$STAGING/$PLUGIN_SLUG"
+echo "Building REST Posts Embedder v$VERSION ($FLAVOR build)..."
+mkdir -p "$STAGED"
 
 rsync -a --exclude='.git' \
          --exclude='.github' \
@@ -37,12 +56,43 @@ rsync -a --exclude='.git' \
          --exclude='CONTRIBUTING.md' \
          --exclude='.claude' \
          --exclude='*.po' \
-         "$PLUGIN_DIR/" "$STAGING/$PLUGIN_SLUG/"
+         "$PLUGIN_DIR/" "$STAGED/"
+
+if [[ "$FLAVOR" == "wporg" ]]; then
+    # wordpress.org does not accept a plugin that takes its updates from
+    # another server: drop the update checker, the block that loads it and the
+    # Update URI header.
+    rm "$STAGED/includes/class-update-checker.php"
+    rmdir "$STAGED/includes" 2>/dev/null || true
+    sed -i '/^ \* Update URI: /d' "$STAGED/restpostsembedder.php"
+    while IFS= read -r -d '' f; do
+        STARTS=$(grep -c 'self-hosted-build-only:start' "$f" || true)
+        ENDS=$(grep -c 'self-hosted-build-only:end' "$f" || true)
+        if [[ "$STARTS" != "$ENDS" ]]; then
+            echo "Error: $f has $STARTS self-hosted-build-only start and $ENDS end markers" >&2
+            exit 1
+        fi
+        if [[ "$STARTS" != "0" ]]; then
+            sed -i '/self-hosted-build-only:start/,/self-hosted-build-only:end/d' "$f"
+        fi
+    done < <(find "$STAGED" -name '*.php' -print0)
+    # readme.txt is the wordpress.org readme; these two describe the
+    # self-hosted build.
+    rm "$STAGED/README.md" "$STAGED/CHANGELOG.md"
+
+    if grep -rniE 'Update URI|update[-_]checker|self-hosted-build-only|update_plugins|plugins_api|rpe-updates' "$STAGED" --include='*.php'; then
+        echo "Error: update checker code is left in the wordpress.org build (lines above)" >&2
+        exit 1
+    fi
+fi
+
+# Every staged PHP file must still parse.
+while IFS= read -r -d '' f; do
+    php -l "$f" > /dev/null || { echo "Error: $f does not parse" >&2; exit 1; }
+done < <(find "$STAGED" -name '*.php' -print0)
 
 rm -f "$OUTPUT"
-cd "$STAGING"
-zip -rq "$OUTPUT" "$PLUGIN_SLUG/"
-rm -rf "$STAGING"
+(cd "$STAGING" && zip -rq "$OUTPUT" "$PLUGIN_SLUG/")
 
 echo "Built: $OUTPUT"
 ls -lh "$OUTPUT"
