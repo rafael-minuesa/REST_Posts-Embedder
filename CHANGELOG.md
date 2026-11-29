@@ -5,6 +5,21 @@ All notable changes to REST Posts Embedder will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.11.0] - 2026-11-29
+
+### Changed
+- **A new install has no feed source and contacts no other site.** The ProWoos demo feed is added only when an administrator clicks "Add the demo feed" under Settings → REST Posts Embedder. Sites updated from an earlier version keep the sources they have. A shortcode on a site without a source shows a notice to administrators and nothing to visitors.
+- Text domain and language files renamed from `restpostsembedder` to `rest-posts-embedder`.
+- Settings are stored under `rest_posts_embedder_*` names instead of `embed_posts_*`. The update copies the existing values on first load and leaves the old ones in place, so a rollback to 3.10.0 finds its settings. The settings page address is now `options-general.php?page=rest-posts-embedder-settings`.
+- The settings page script is a file loaded on that page only, instead of inline JavaScript.
+- Card fields are escaped where they are printed, and admin form input is unslashed and sanitized before use.
+- Code formatted to the WordPress Coding Standards.
+
+### Added
+- `./build-zip.sh --wporg` builds the wordpress.org edition (folder `rest-posts-embedder`) from the same code, without the prowoos.com update checker, the `Update URI` header and the settings migration.
+- "External services" section in the readme.
+- Spanish translation of the new strings.
+
 ## [3.10.0] - 2026-11-27
 ### Added
 - Card layouts. A Layout setting on the Styling tab, a Layout field on each feed source and a `layout` shortcode attribute choose how posts are displayed. The current look is the Classic layout and stays the default, with unchanged markup.
