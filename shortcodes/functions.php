@@ -315,6 +315,7 @@ function rest_posts_embedder( $atts = array() ) {
 			// Check if source is enabled
 			if ( ! $source['enabled'] ) {
 				return '<p>' . sprintf(
+					/* translators: %s: name of the feed source. */
 					__( 'The requested feed source "%s" is currently disabled.', 'rest-posts-embedder' ),
 					esc_html( $source['name'] )
 				) . '</p>';
@@ -334,6 +335,7 @@ function rest_posts_embedder( $atts = array() ) {
 			$is_local = true;
 		} else {
 			return '<p>' . sprintf(
+				/* translators: %s: ID of the feed source. */
 				__( 'Feed source "%s" not found. Please check your source ID in the plugin settings.', 'rest-posts-embedder' ),
 				esc_html( sanitize_key( $atts['source'] ) )
 			) . '</p>';
@@ -580,6 +582,7 @@ function fetch_posts_page( $endpoint, $count, $page ) {
 		$error_message = $response->get_error_message();
 		error_log( 'REST Posts Embedder Error: ' . $error_message . ' | Endpoint: ' . redact_url( $endpoint ) );
 		$result['error'] = sprintf(
+			/* translators: %s: error message. */
 			__( 'Unable to fetch posts. Error: %s. Please check your endpoint URL in the plugin settings.', 'rest-posts-embedder' ),
 			esc_html( $error_message )
 		);
@@ -596,6 +599,7 @@ function fetch_posts_page( $endpoint, $count, $page ) {
 			error_log( 'REST Posts Embedder HTTP Error: ' . $response_code . ' | Endpoint: ' . redact_url( $endpoint ) );
 		}
 		$result['error'] = sprintf(
+			/* translators: %d: HTTP status code. */
 			__( 'Unable to fetch posts. Server returned HTTP error %d. Please verify the endpoint URL is correct.', 'rest-posts-embedder' ),
 			(int) $response_code
 		);

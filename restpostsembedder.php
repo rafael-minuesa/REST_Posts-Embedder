@@ -10,6 +10,7 @@
  * Requires PHP: 7.4
  * Update URI:  https://prowoos.com/wp-content/uploads/rpe-updates/restpostsembedder.json
  * Text Domain: rest-posts-embedder
+ * Domain Path: /languages
  * License:     GPL v2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.txt
  *
@@ -108,6 +109,10 @@ function migrate_legacy_options() {
 }
 migrate_legacy_options();
 
+// self-hosted-build-only:start
+// wordpress.org delivers translations as language packs, which WordPress loads
+// on its own, so its build has no load_plugin_textdomain() call. The bundled
+// files in /languages are found through the Domain Path header.
 /**
  * Load plugin text domain for internationalization.
  *
@@ -118,6 +123,7 @@ function rest_posts_embedder_load_textdomain() {
 	load_plugin_textdomain( 'rest-posts-embedder', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
 }
 add_action( 'plugins_loaded', 'RestPostsEmbedder\\rest_posts_embedder_load_textdomain' );
+// self-hosted-build-only:end
 
 /**
  * Feed sources a site starts with before it has saved any.

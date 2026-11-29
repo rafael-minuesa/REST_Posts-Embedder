@@ -89,8 +89,8 @@ if [[ "$FLAVOR" == "wporg" ]]; then
     # self-hosted build.
     rm "$STAGED/README.md" "$STAGED/CHANGELOG.md"
 
-    if grep -rniE 'Update URI|update[-_]checker|self-hosted-build-only|update_plugins|plugins_api|rpe-updates' "$STAGED" --include='*.php'; then
-        echo "Error: update checker code is left in the wordpress.org build (lines above)" >&2
+    if grep -rniE 'Update URI|update[-_]checker|self-hosted-build-only|update_plugins|plugins_api|rpe-updates|load_plugin_textdomain' "$STAGED" --include='*.php'; then
+        echo "Error: self-hosted code is left in the wordpress.org build (lines above)" >&2
         exit 1
     fi
 fi
