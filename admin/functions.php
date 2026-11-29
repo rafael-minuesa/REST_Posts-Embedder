@@ -26,6 +26,27 @@ function embed_posts_settings_page() {
 add_action('admin_menu', 'RestPostsEmbedder\\Admin\\embed_posts_settings_page');
 
 /**
+ * Load the settings page script.
+ *
+ * @since 3.11.0
+ * @param string $hook_suffix Current admin page.
+ * @return void
+ */
+function enqueue_settings_script($hook_suffix) {
+    if ('settings_page_embed-posts-settings' !== $hook_suffix) {
+        return;
+    }
+    wp_enqueue_script(
+        'rest-posts-embedder-admin-settings',
+        plugin_dir_url(__DIR__) . 'assets/js/admin-settings.js',
+        array(),
+        REST_POSTS_EMBEDDER_VERSION,
+        true
+    );
+}
+add_action('admin_enqueue_scripts', 'RestPostsEmbedder\\Admin\\enqueue_settings_script');
+
+/**
  * Generate the ID of a new feed source from its name.
  *
  * The ID is typed into shortcodes and travels through URLs and form fields,
@@ -104,7 +125,7 @@ function handle_source_actions() {
         $source_endpoint = isset($_POST['source_endpoint']) ? esc_url_raw(wp_unslash($_POST['source_endpoint']), array('http', 'https')) : '';
         $source_count = isset($_POST['source_count']) ? absint(wp_unslash($_POST['source_count'])) : REST_POSTS_EMBEDDER_DEFAULT_COUNT;
         $source_excerpt_length = isset($_POST['source_excerpt_length'])
-            ? \RestPostsEmbedder\Shortcodes\sanitize_excerpt_length(wp_unslash($_POST['source_excerpt_length']))
+            ? \RestPostsEmbedder\Shortcodes\sanitize_excerpt_length(sanitize_text_field(wp_unslash($_POST['source_excerpt_length'])))
             : REST_POSTS_EMBEDDER_DEFAULT_EXCERPT_LENGTH;
         $source_enabled = isset($_POST['source_enabled']) ? true : false;
         // '' = the site's layout setting.
@@ -155,7 +176,7 @@ function handle_source_actions() {
  * @return void
  */
 function handle_cache_clear() {
-    if (!isset($_POST['clear_cache_nonce']) || !wp_verify_nonce($_POST['clear_cache_nonce'], 'clear_rest_embedder_cache')) {
+    if (!isset($_POST['clear_cache_nonce']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['clear_cache_nonce'])), 'clear_rest_embedder_cache')) {
         return;
     }
 
@@ -202,12 +223,11 @@ function embed_posts_settings_page_html() {
 
     // Handle actions
     handle_source_actions();
-    if (isset($_POST['clear_cache'])) {
-        handle_cache_clear();
-    }
+    // Does nothing without its own valid nonce, which only the Clear Cache form sends.
+    handle_cache_clear();
 
     // Get current tab
-    $current_tab = isset($_GET['tab']) ? sanitize_key($_GET['tab']) : 'sources';
+    $current_tab = isset($_GET['tab']) ? sanitize_key(wp_unslash($_GET['tab'])) : 'sources';
     $edit_source = '';
     if (isset($_GET['edit'])) {
         $edit_source = sanitize_title(wp_unslash($_GET['edit']));
@@ -474,14 +494,14 @@ function render_source_form($source_id) {
                     </th>
                     <td>
                         <input type="number" id="source_count" name="source_count" value="<?php echo esc_attr($source['count']); ?>"
-                               min="<?php echo REST_POSTS_EMBEDDER_MIN_COUNT; ?>"
-                               max="<?php echo REST_POSTS_EMBEDDER_MAX_COUNT; ?>"
+                               min="<?php echo esc_attr(REST_POSTS_EMBEDDER_MIN_COUNT); ?>"
+                               max="<?php echo esc_attr(REST_POSTS_EMBEDDER_MAX_COUNT); ?>"
                                class="small-text">
                         <p class="description">
                             <?php printf(
                                 esc_html__('Number of posts to load per batch (%d-%d). Each "Load More" click loads another batch.', 'restpostsembedder'),
-                                REST_POSTS_EMBEDDER_MIN_COUNT,
-                                REST_POSTS_EMBEDDER_MAX_COUNT
+                                (int) REST_POSTS_EMBEDDER_MIN_COUNT,
+                                (int) REST_POSTS_EMBEDDER_MAX_COUNT
                             ); ?>
                         </p>
                     </td>
@@ -601,15 +621,15 @@ function render_styling_settings() {
                                id="embed_posts_count"
                                name="embed_posts_count"
                                value="<?php echo esc_attr(get_option('embed_posts_count', REST_POSTS_EMBEDDER_DEFAULT_COUNT)); ?>"
-                               min="<?php echo REST_POSTS_EMBEDDER_MIN_COUNT; ?>"
-                               max="<?php echo REST_POSTS_EMBEDDER_MAX_COUNT; ?>"
+                               min="<?php echo esc_attr(REST_POSTS_EMBEDDER_MIN_COUNT); ?>"
+                               max="<?php echo esc_attr(REST_POSTS_EMBEDDER_MAX_COUNT); ?>"
                                class="small-text"
                         />
                         <p class="description">
                             <?php printf(
                                 esc_html__('Default number of posts to display (%d-%d). Can be overridden in shortcode.', 'restpostsembedder'),
-                                REST_POSTS_EMBEDDER_MIN_COUNT,
-                                REST_POSTS_EMBEDDER_MAX_COUNT
+                                (int) REST_POSTS_EMBEDDER_MIN_COUNT,
+                                (int) REST_POSTS_EMBEDDER_MAX_COUNT
                             ); ?>
                         </p>
                     </td>
@@ -788,13 +808,6 @@ function render_cache_management() {
                     </td>
                 </tr>
             </table>
-
-            <script type="text/javascript">
-                document.getElementById('embed_posts_cache_expiration').addEventListener('change', function() {
-                    var customRow = document.getElementById('custom_cache_hours_row');
-                    customRow.style.display = (this.value === 'custom') ? 'table-row' : 'none';
-                });
-            </script>
 
             <?php submit_button(esc_html__('Save Cache Settings', 'restpostsembedder')); ?>
         </form>
