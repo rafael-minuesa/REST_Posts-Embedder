@@ -89,6 +89,17 @@ function handle_source_actions() {
 		return;
 	}
 
+	// Add the demo feed, on request only: the plugin contacts prowoos.com for
+	// it from then on.
+	if ( isset( $_POST['add_demo_feed'] ) ) {
+		if ( ! isset( $_POST['demo_feed_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['demo_feed_nonce'] ) ), 'rest_posts_embedder_add_demo_feed' ) ) {
+			return;
+		}
+		\RestPostsEmbedder\add_demo_feed();
+		add_settings_error( 'rest_posts_embedder_messages', 'demo_feed_added', __( 'Demo feed added.', 'rest-posts-embedder' ), 'success' );
+		return;
+	}
+
 	$sources = \RestPostsEmbedder\get_sources();
 
 	// Handle delete source
@@ -299,7 +310,7 @@ function render_sources_list() {
 		<?php if ( $demo_in_use ) : ?>
 			<div class="notice notice-warning inline" style="padding: 5px 15px;">
 				<h3><?php esc_html_e( 'About the Demo Feed', 'rest-posts-embedder' ); ?></h3>
-				<p><?php esc_html_e( 'The plugin comes with a demo feed of posts from ProWoos, so you can see how embedded posts look right after activation. It is for demonstration only. Sources that use it are marked "Demo" below.', 'rest-posts-embedder' ); ?></p>
+				<p><?php esc_html_e( 'This site shows a demo feed of posts fetched from prowoos.com, so you can see how embedded posts look. It is for demonstration only. Sources that use it are marked "Demo" below.', 'rest-posts-embedder' ); ?></p>
 				<p><strong><?php esc_html_e( 'To show your own posts:', 'rest-posts-embedder' ); ?></strong></p>
 				<ol>
 					<li><?php esc_html_e( 'Click "Add New Source", or edit the demo source.', 'rest-posts-embedder' ); ?></li>
@@ -321,6 +332,15 @@ function render_sources_list() {
 						);
 						?></p>
 				<?php endif; ?>
+			</div>
+		<?php else : ?>
+			<div class="notice notice-info inline" style="padding: 5px 15px;">
+				<h3><?php esc_html_e( 'Try the Demo Feed', 'rest-posts-embedder' ); ?></h3>
+				<p><?php esc_html_e( 'To see how embedded posts look before you add your own source, you can add a demo feed of English posts from ProWoos. This site then fetches those posts from prowoos.com whenever the demo feed is shown. You can delete the demo source at any time.', 'rest-posts-embedder' ); ?></p>
+				<form method="post" action="">
+					<?php wp_nonce_field( 'rest_posts_embedder_add_demo_feed', 'demo_feed_nonce' ); ?>
+					<p><input type="submit" name="add_demo_feed" class="button button-secondary" value="<?php esc_attr_e( 'Add the demo feed', 'rest-posts-embedder' ); ?>"></p>
+				</form>
 			</div>
 		<?php endif; ?>
 
@@ -828,7 +848,7 @@ function embed_posts_settings_init() {
 		array(
 			'type'              => 'string',
 			'sanitize_callback' => 'RestPostsEmbedder\\Admin\\sanitize_endpoint_url',
-			'default'           => REST_POSTS_EMBEDDER_DEFAULT_ENDPOINT,
+			'default'           => '',
 		)
 	);
 
@@ -1005,7 +1025,7 @@ function sanitize_endpoint_url( $value ) {
 			__( 'Error: Please enter a valid URL for the REST API endpoint.', 'rest-posts-embedder' ),
 			'error'
 		);
-		return get_option( 'embed_posts_endpoint', REST_POSTS_EMBEDDER_DEFAULT_ENDPOINT );
+		return get_option( 'embed_posts_endpoint', '' );
 	}
 
 	// Check if URL contains wp-json (WordPress REST API indicator)

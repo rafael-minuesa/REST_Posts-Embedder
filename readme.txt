@@ -29,7 +29,7 @@ REST Posts Embedder displays posts from any WordPress site as a responsive grid 
 
 = Demo feed =
 
-Right after activation the plugin shows a demo feed of English posts from [ProWoos](https://prowoos.com/), so you can see how embedded posts look. The demo feed is for demonstration only. On pages that show it, administrators see a notice above the posts explaining how to replace it. Visitors never see that notice.
+The plugin shows nothing and contacts no other site until you add a feed source. To see how embedded posts look first, click "Add the demo feed" on the Feed Sources tab. It adds a feed of English posts from [ProWoos](https://prowoos.com/), for demonstration only. On pages that show it, administrators see a notice above the posts explaining how to replace it. Visitors never see that notice. Delete the demo source when you no longer need it.
 
 = Show your own posts =
 
@@ -39,7 +39,7 @@ Right after activation the plugin shows a demo feed of English posts from [ProWo
 
 To show a single category or tag, add it to the endpoint, for example `https://example.com/wp-json/wp/v2/posts?categories=12` or `https://example.com/wp-json/wp/v2/posts?tags=34`. The Feed Sources tab explains how to find category and tag IDs.
 
-`[posts_embedder]` without a `source` attribute shows the demo feed.
+`[posts_embedder]` without a `source` attribute shows the demo feed once you have added it, and nothing before that.
 
 = Shortcode attributes =
 
@@ -63,6 +63,13 @@ In the block editor, the Posts Grid block offers the same options in its sidebar
 
 When `source` is set, the source's endpoint and post count are used and the `endpoint` and `count` attributes are ignored. `excerpt_length` and `layout` still override the source settings.
 
+== External services ==
+
+This plugin fetches posts from other WordPress sites through their public REST API. It contacts only the sites you configure.
+
+* **The sites you add as feed sources.** When a page shows a feed, and the feed is not in the cache, your server requests the posts from the REST API endpoint you entered for that source (for example `https://example.com/wp-json/wp/v2/posts`). The request carries the query of the feed (number of posts, page, and the filters in your endpoint) and your server's IP address, as any HTTP request does. No data about your visitors is sent. Visitors' browsers load the featured images directly from the source site. Each source site has its own terms and privacy policy.
+* **The ProWoos demo feed (optional).** Only if you click "Add the demo feed", your server requests posts from `https://prowoos.com/wp-json/wp/v2/posts` in the same way, and visitors' browsers load the images of those posts from prowoos.com. ProWoos is the plugin author's site: [terms and conditions](https://prowoos.com/en/terms-and-conditions/), [privacy policy](https://prowoos.com/en/privacy-policy/). Deleting the demo source stops these requests.
+
 == Installation ==
 
 1. In WordPress, go to Plugins → Add Plugin → Upload Plugin and upload the plugin zip, or extract it into `/wp-content/plugins/`.
@@ -73,7 +80,7 @@ When `source` is set, the source's endpoint and post count are used and the `end
 
 = Why do I see posts from ProWoos? =
 
-That is the demo feed. Follow "Show your own posts" to replace it with posts from the site of your choice.
+That is the demo feed, which an administrator of your site added. Follow "Show your own posts" to replace it with posts from the site of your choice, then delete the demo source.
 
 = How do I change the number of posts? =
 

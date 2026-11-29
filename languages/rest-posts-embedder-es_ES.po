@@ -129,8 +129,27 @@ msgstr "Solo los administradores ven este aviso."
 msgid "About the Demo Feed"
 msgstr "Acerca del feed de demostración"
 
-msgid "The plugin comes with a demo feed of posts from ProWoos, so you can see how embedded posts look right after activation. It is for demonstration only. Sources that use it are marked \"Demo\" below."
-msgstr "El plugin incluye un feed de demostración con entradas de ProWoos, para que veas cómo quedan las entradas incrustadas nada más activarlo. Es solo una demostración. Las fuentes que lo usan aparecen marcadas como «Demo» más abajo."
+msgid "This site shows a demo feed of posts fetched from prowoos.com, so you can see how embedded posts look. It is for demonstration only. Sources that use it are marked \"Demo\" below."
+msgstr "Este sitio muestra un feed de demostración con entradas obtenidas de prowoos.com, para que veas cómo quedan las entradas incrustadas. Es solo una demostración. Las fuentes que lo usan aparecen marcadas como «Demo» más abajo."
+
+msgid "Try the Demo Feed"
+msgstr "Prueba el feed de demostración"
+
+msgid "To see how embedded posts look before you add your own source, you can add a demo feed of English posts from ProWoos. This site then fetches those posts from prowoos.com whenever the demo feed is shown. You can delete the demo source at any time."
+msgstr "Para ver cómo quedan las entradas incrustadas antes de añadir tu propia fuente, puedes añadir un feed de demostración con entradas en inglés de ProWoos. A partir de entonces este sitio obtiene esas entradas de prowoos.com cada vez que se muestra el feed de demostración. Puedes eliminar la fuente de demostración cuando quieras."
+
+msgid "Add the demo feed"
+msgstr "Añadir el feed de demostración"
+
+msgid "Demo feed added."
+msgstr "Feed de demostración añadido."
+
+msgid "No feed source yet."
+msgstr "Todavía no hay ninguna fuente."
+
+#. translators: %s: link to the plugin settings page.
+msgid "Add a feed source in %s and use the shortcode shown for it."
+msgstr "Añade una fuente en %s y usa el shortcode que se muestra para ella."
 
 msgid "To show your own posts:"
 msgstr "Para mostrar tus propias entradas:"

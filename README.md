@@ -8,7 +8,7 @@ Requires WordPress 5.3+ and PHP 7.4+. Tested up to WordPress 7.1.
 
 ## Demo feed
 
-Right after activation the plugin shows a demo feed of English posts from [ProWoos](https://prowoos.com/), so you can see how embedded posts look. It is for demonstration only. On pages that show it, administrators see a notice above the posts explaining how to replace it. Visitors never see that notice.
+The plugin shows nothing and contacts no other site until you add a feed source. To see how embedded posts look first, click "Add the demo feed" on the Feed Sources tab. It adds a feed of English posts from [ProWoos](https://prowoos.com/), for demonstration only. On pages that show it, administrators see a notice above the posts explaining how to replace it. Visitors never see that notice. Delete the demo source when you no longer need it.
 
 ## Show your own posts
 
@@ -18,7 +18,7 @@ Right after activation the plugin shows a demo feed of English posts from [ProWo
 
 To show a single category or tag, add it to the endpoint, for example `?categories=12` or `?tags=34`.
 
-`[posts_embedder]` without a `source` attribute shows the demo feed.
+`[posts_embedder]` without a `source` attribute shows the demo feed once you have added it, and nothing before that.
 
 ## Usage
 

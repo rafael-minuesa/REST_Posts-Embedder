@@ -1,5 +1,6 @@
 <?php
 
+use function RestPostsEmbedder\add_demo_feed;
 use function RestPostsEmbedder\default_sources;
 use function RestPostsEmbedder\get_default_endpoint;
 use function RestPostsEmbedder\get_sources;
@@ -69,17 +70,58 @@ class SiteDefaultsTest extends WP_UnitTestCase {
         $this->assertTrue($sources['default']['enabled']);
     }
 
-    public function test_site_without_stored_defaults_uses_the_demo_feed() {
+    public function test_site_without_stored_defaults_has_no_source() {
         $this->forget_stored_defaults();
-        $this->assert_demo_defaults();
+        $this->assertSame('', get_default_endpoint());
+        $this->assertSame(array(), get_sources());
         // Reading the defaults does not store them.
         $this->assertFalse(get_option('rest_posts_embedder_sources'));
         $this->assertFalse(get_option('embed_posts_endpoint'));
     }
 
-    /** @dataProvider shortcodes */
-    public function test_shortcodes_render_on_a_site_without_stored_defaults($shortcode) {
+    public function test_site_without_a_source_contacts_no_other_site() {
         $this->forget_stored_defaults();
+        $this->assertSame('', do_shortcode('[posts_embedder]'), 'Visitors see nothing.');
+        $this->assertStringContainsString('not found', do_shortcode('[posts_embedder source="default"]'));
+
+        wp_set_current_user(self::factory()->user->create(array('role' => 'administrator')));
+        $html = do_shortcode('[posts_embedder]');
+        $this->assertStringContainsString('No feed source yet.', $html);
+        $this->assertStringContainsString('options-general.php?page=embed-posts-settings', $html);
+
+        $this->assertSame(array(), $this->filtered);
+        $this->assertCount(0, $this->requests);
+    }
+
+    public function test_adding_the_demo_feed_stores_the_demo_defaults() {
+        $this->forget_stored_defaults();
+        add_demo_feed();
+        $this->assert_demo_defaults();
+        $this->assertSame('ProWoos Demo Feed', get_sources()['default']['name']);
+        $this->assertSame(REST_POSTS_EMBEDDER_DEFAULT_ENDPOINT, get_option('embed_posts_endpoint'));
+
+        // A second click changes nothing.
+        $stored = get_option('rest_posts_embedder_sources');
+        add_demo_feed();
+        $this->assertSame($stored, get_option('rest_posts_embedder_sources'));
+    }
+
+    public function test_adding_the_demo_feed_keeps_the_site_own_sources_and_endpoint() {
+        $own = array('id' => 'default', 'name' => 'Mine', 'endpoint' => self::ENDPOINT, 'count' => 3, 'enabled' => true);
+        update_option('rest_posts_embedder_sources', array('default' => $own));
+        update_option('embed_posts_endpoint', self::ENDPOINT);
+        add_demo_feed();
+        $sources = get_sources();
+        $this->assertSame(array('default', 'demo-2'), array_keys($sources));
+        $this->assertSame($own, $sources['default']);
+        $this->assertSame(REST_POSTS_EMBEDDER_DEFAULT_ENDPOINT, $sources['demo-2']['endpoint']);
+        $this->assertSame(self::ENDPOINT, get_default_endpoint());
+    }
+
+    /** @dataProvider shortcodes */
+    public function test_shortcodes_render_the_demo_feed_once_it_is_added($shortcode) {
+        $this->forget_stored_defaults();
+        add_demo_feed();
         $html = do_shortcode($shortcode);
         $this->assertStringContainsString('A remote post', $html);
         $this->assertStringNotContainsString('Invalid endpoint URL', $html);
@@ -96,8 +138,9 @@ class SiteDefaultsTest extends WP_UnitTestCase {
         $this->forget_stored_defaults();
         $lazy = get_sources();
         rest_posts_embedder_activate();
+        $this->assertSame(array(), $lazy);
         $this->assertSame($lazy, get_option('rest_posts_embedder_sources'));
-        $this->assertSame(REST_POSTS_EMBEDDER_DEFAULT_ENDPOINT, get_option('embed_posts_endpoint'));
+        $this->assertFalse(get_option('embed_posts_endpoint'), 'Activation stores no demo endpoint.');
         $this->assertSame($lazy, get_sources());
     }
 
@@ -134,6 +177,10 @@ class SiteDefaultsTest extends WP_UnitTestCase {
         switch_to_blog($site);
         try {
             $this->assertFalse(get_option('rest_posts_embedder_sources'), 'The new site has nothing stored.');
+            $this->assertSame(array(), get_sources());
+            $this->assertSame('', get_default_endpoint());
+            $this->assertSame('', do_shortcode('[posts_embedder]'));
+            add_demo_feed();
             $this->assert_demo_defaults();
             update_option('rest_posts_embedder_cache_generation', wp_generate_uuid4());
             $this->assertStringContainsString('A remote post', do_shortcode('[posts_embedder]'));
