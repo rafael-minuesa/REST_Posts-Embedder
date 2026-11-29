@@ -2,11 +2,15 @@
 /**
  * Shortcode functions for REST Posts Embedder.
  *
- * @package restpostsembedder
+ * @package rest-posts-embedder
  * @since 1.0.0
  */
 
 namespace RestPostsEmbedder\Shortcodes;
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
 /**
  * Resolve the effective excerpt length for a feed.
@@ -316,7 +320,7 @@ function rest_posts_embedder( $atts = array() ) {
 			if ( ! $source['enabled'] ) {
 				return '<p>' . sprintf(
 					/* translators: %s: name of the feed source. */
-					__( 'The requested feed source "%s" is currently disabled.', 'rest-posts-embedder' ),
+					esc_html__( 'The requested feed source "%s" is currently disabled.', 'rest-posts-embedder' ),
 					esc_html( $source['name'] )
 				) . '</p>';
 			}
@@ -336,7 +340,7 @@ function rest_posts_embedder( $atts = array() ) {
 		} else {
 			return '<p>' . sprintf(
 				/* translators: %s: ID of the feed source. */
-				__( 'Feed source "%s" not found. Please check your source ID in the plugin settings.', 'rest-posts-embedder' ),
+				esc_html__( 'Feed source "%s" not found. Please check your source ID in the plugin settings.', 'rest-posts-embedder' ),
 				esc_html( sanitize_key( $atts['source'] ) )
 			) . '</p>';
 		}
@@ -411,7 +415,7 @@ function rest_posts_embedder( $atts = array() ) {
 
 	// Check if endpoint is valid
 	if ( empty( $endpoint ) ) {
-		return '<p>' . __( 'Invalid endpoint URL.', 'rest-posts-embedder' ) . '</p>';
+		return '<p>' . esc_html__( 'Invalid endpoint URL.', 'rest-posts-embedder' ) . '</p>';
 	}
 
 	// Administrators get a notice above the demo feed. Prepended to every
@@ -442,7 +446,7 @@ function rest_posts_embedder( $atts = array() ) {
 	// wp_safe_remote_get() applies the same check to the request and to every
 	// redirect; doing it here as well gives the visitor a clear message.
 	if ( ! wp_http_validate_url( $endpoint ) ) {
-		return $demo_notice . '<p>' . __( 'Invalid endpoint URL.', 'rest-posts-embedder' ) . '</p>';
+		return $demo_notice . '<p>' . esc_html__( 'Invalid endpoint URL.', 'rest-posts-embedder' ) . '</p>';
 	}
 
 	// Fetch the first page.
@@ -455,7 +459,7 @@ function rest_posts_embedder( $atts = array() ) {
 
 	$remote_posts = $fetch['posts'];
 	if ( empty( $remote_posts ) || ! is_array( $remote_posts ) ) {
-		return $demo_notice . '<p>' . __( 'No posts found.', 'rest-posts-embedder' ) . '</p>';
+		return $demo_notice . '<p>' . esc_html__( 'No posts found.', 'rest-posts-embedder' ) . '</p>';
 	}
 
 	// Render the grid.
@@ -583,7 +587,7 @@ function fetch_posts_page( $endpoint, $count, $page ) {
 		error_log( 'REST Posts Embedder Error: ' . $error_message . ' | Endpoint: ' . redact_url( $endpoint ) );
 		$result['error'] = sprintf(
 			/* translators: %s: error message. */
-			__( 'Unable to fetch posts. Error: %s. Please check your endpoint URL in the plugin settings.', 'rest-posts-embedder' ),
+			esc_html__( 'Unable to fetch posts. Error: %s. Please check your endpoint URL in the plugin settings.', 'rest-posts-embedder' ),
 			esc_html( $error_message )
 		);
 		return $result;
@@ -591,7 +595,7 @@ function fetch_posts_page( $endpoint, $count, $page ) {
 
 	$response_code    = wp_remote_retrieve_response_code( $response );
 	$result['status'] = (int) $response_code;
-	if ( $response_code !== 200 ) {
+	if ( 200 !== $response_code ) {
 		// A request past the last page returns 400 with code
 		// rest_post_invalid_page_number. That is the normal end of a feed that
 		// shrank, not a fault, and anyone can trigger it, so it is not logged.
@@ -600,7 +604,7 @@ function fetch_posts_page( $endpoint, $count, $page ) {
 		}
 		$result['error'] = sprintf(
 			/* translators: %d: HTTP status code. */
-			__( 'Unable to fetch posts. Server returned HTTP error %d. Please verify the endpoint URL is correct.', 'rest-posts-embedder' ),
+			esc_html__( 'Unable to fetch posts. Server returned HTTP error %d. Please verify the endpoint URL is correct.', 'rest-posts-embedder' ),
 			(int) $response_code
 		);
 		return $result;
@@ -610,7 +614,7 @@ function fetch_posts_page( $endpoint, $count, $page ) {
 
 	if ( json_last_error() !== JSON_ERROR_NONE ) {
 		error_log( 'REST Posts Embedder JSON Error: ' . json_last_error_msg() );
-		$result['error'] = __( 'Unable to parse response from API. Invalid JSON received.', 'rest-posts-embedder' );
+		$result['error'] = esc_html__( 'Unable to parse response from API. Invalid JSON received.', 'rest-posts-embedder' );
 		return $result;
 	}
 
@@ -909,7 +913,7 @@ function render_single_post( $remote_post, $excerpt_length, $layout = DEFAULT_LA
 function prepare_card( $remote_post, $excerpt_length, $excerpt_words = 0 ) {
 	// Safely extract post data
 	$title = feed_string( isset( $remote_post->title->rendered ) ? $remote_post->title->rendered : '' );
-	$title = '' !== $title ? esc_html( $title ) : __( 'Untitled', 'rest-posts-embedder' );
+	$title = '' !== $title ? esc_html( $title ) : esc_html__( 'Untitled', 'rest-posts-embedder' );
 	$link  = esc_url( feed_string( isset( $remote_post->link ) ? $remote_post->link : '' ) );
 	// Translatable date format so locales can drop the English ordinal/"of".
 	// English: "8th of June 2026"; Spanish (es_ES catalog): "8 de junio 2026".
@@ -1011,10 +1015,10 @@ function prepare_card( $remote_post, $excerpt_length, $excerpt_words = 0 ) {
 
 	if ( '' !== $fordate ) {
 		/* translators: 1: date the post was last modified, 2: author name. */
-		$byline = sprintf( __( '%1$s, by %2$s', 'rest-posts-embedder' ), esc_html( $fordate ), $author_html );
+		$byline = sprintf( esc_html__( '%1$s, by %2$s', 'rest-posts-embedder' ), esc_html( $fordate ), $author_html );
 	} else {
 		/* translators: %s: author name. */
-		$byline = sprintf( __( 'by %s', 'rest-posts-embedder' ), $author_html );
+		$byline = sprintf( esc_html__( 'by %s', 'rest-posts-embedder' ), $author_html );
 	}
 
 	return array(
@@ -1148,7 +1152,7 @@ function resolve_load_more_locale( $requested ) {
  * @return mixed The callback's return value.
  */
 function with_locale( $locale, $callback ) {
-	$switched = ( $locale !== determine_locale() ) && switch_to_locale( $locale );
+	$switched = ( determine_locale() !== $locale ) && switch_to_locale( $locale );
 	try {
 		return $callback();
 	} finally {
@@ -1186,6 +1190,8 @@ function rest_posts_embedder_load_more() {
 
 	$option  = 'rest_posts_embedder_lm_' . $token;
 	$context = get_option( $option );
+	// self-hosted-build-only:start
+	// A wordpress.org install never ran 3.7.0, so its build has no such buttons.
 	if ( ! is_array( $context ) ) {
 		// Buttons rendered by 3.7.0 stored their context in a transient.
 		// Carry it over so pages cached before the update keep working.
@@ -1194,6 +1200,7 @@ function rest_posts_embedder_load_more() {
 			update_option( $option, $context, false );
 		}
 	}
+	// self-hosted-build-only:end
 	// Feeds of this site's own posts store their query instead of an endpoint.
 	if ( is_array( $context ) && isset( $context['local'] ) && is_array( $context['local'] ) ) {
 		wp_send_json_success( load_more_local( $context, $page, $locale ) );

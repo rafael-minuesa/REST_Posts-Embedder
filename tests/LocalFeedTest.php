@@ -301,6 +301,6 @@ class LocalFeedTest extends WP_Ajax_UnitTestCase {
     }
 
     public function test_unknown_source_is_still_reported() {
-        $this->assertStringContainsString('Feed source "this-site-2" not found.', do_shortcode('[posts_embedder source="this-site-2"]'));
+        $this->assertStringContainsString('Feed source &quot;this-site-2&quot; not found.', do_shortcode('[posts_embedder source="this-site-2"]'));
     }
 }

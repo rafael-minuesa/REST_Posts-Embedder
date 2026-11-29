@@ -62,7 +62,6 @@ rsync -a --exclude='.git' \
          --exclude='CLAUDE.md' \
          --exclude='CONTRIBUTING.md' \
          --exclude='.claude' \
-         --exclude='*.po' \
          "$PLUGIN_DIR/" "$STAGED/"
 
 if [[ "$FLAVOR" == "wporg" ]]; then
@@ -88,8 +87,10 @@ if [[ "$FLAVOR" == "wporg" ]]; then
     # readme.txt is the wordpress.org readme; these two describe the
     # self-hosted build.
     rm "$STAGED/README.md" "$STAGED/CHANGELOG.md"
+    # The translation template names the main file.
+    sed -i "s/^#: restpostsembedder\.php/#: $WPORG_SLUG.php/" "$STAGED/languages/$WPORG_SLUG.pot"
 
-    if grep -rniE 'Update URI|update[-_]checker|self-hosted-build-only|update_plugins|plugins_api|rpe-updates|load_plugin_textdomain' "$STAGED" --include='*.php'; then
+    if grep -rniE 'Update URI|update[-_]checker|self-hosted-build-only|update_plugins|plugins_api|rpe-updates|load_plugin_textdomain|embed_posts_|rpe_lm_|rest_posts_embedder_update_data' "$STAGED" --include='*.php'; then
         echo "Error: self-hosted code is left in the wordpress.org build (lines above)" >&2
         exit 1
     fi

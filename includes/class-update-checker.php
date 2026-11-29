@@ -22,7 +22,7 @@
  *     "homepage":     "https://github.com/rafael-minuesa/REST_Posts-Embedder"
  *   }
  *
- * @package restpostsembedder
+ * @package rest-posts-embedder
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

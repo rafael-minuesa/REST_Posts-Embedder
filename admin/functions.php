@@ -2,11 +2,15 @@
 /**
  * Admin functions for REST Posts Embedder.
  *
- * @package restpostsembedder
+ * @package rest-posts-embedder
  * @since 1.0.0
  */
 
 namespace RestPostsEmbedder\Admin;
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
 /**
  * Register the settings page in WordPress admin menu.
@@ -14,16 +18,16 @@ namespace RestPostsEmbedder\Admin;
  * @since 1.0.0
  * @return void
  */
-function embed_posts_settings_page() {
+function settings_page() {
 	add_options_page(
 		__( 'REST Posts Embedder Settings', 'rest-posts-embedder' ),
 		__( 'REST Posts Embedder', 'rest-posts-embedder' ),
 		'manage_options',
 		'rest-posts-embedder-settings',
-		'RestPostsEmbedder\\Admin\\embed_posts_settings_page_html'
+		'RestPostsEmbedder\\Admin\\settings_page_html'
 	);
 }
-add_action( 'admin_menu', 'RestPostsEmbedder\\Admin\\embed_posts_settings_page' );
+add_action( 'admin_menu', 'RestPostsEmbedder\\Admin\\settings_page' );
 
 /**
  * Load the settings page script.
@@ -226,7 +230,7 @@ function handle_cache_clear() {
  * @since 1.0.0
  * @return void
  */
-function embed_posts_settings_page_html() {
+function settings_page_html() {
 	// Check user capabilities
 	if ( ! current_user_can( 'manage_options' ) ) {
 		return;
@@ -254,27 +258,27 @@ function embed_posts_settings_page_html() {
 		<?php settings_errors( 'rest_posts_embedder_messages' ); ?>
 
 		<h2 class="nav-tab-wrapper">
-			<a href="?page=rest-posts-embedder-settings&tab=sources" class="nav-tab <?php echo $current_tab === 'sources' ? 'nav-tab-active' : ''; ?>">
+			<a href="?page=rest-posts-embedder-settings&tab=sources" class="nav-tab <?php echo 'sources' === $current_tab ? 'nav-tab-active' : ''; ?>">
 				<?php esc_html_e( 'Feed Sources', 'rest-posts-embedder' ); ?>
 			</a>
-			<a href="?page=rest-posts-embedder-settings&tab=styling" class="nav-tab <?php echo $current_tab === 'styling' ? 'nav-tab-active' : ''; ?>">
+			<a href="?page=rest-posts-embedder-settings&tab=styling" class="nav-tab <?php echo 'styling' === $current_tab ? 'nav-tab-active' : ''; ?>">
 				<?php esc_html_e( 'Styling', 'rest-posts-embedder' ); ?>
 			</a>
-			<a href="?page=rest-posts-embedder-settings&tab=cache" class="nav-tab <?php echo $current_tab === 'cache' ? 'nav-tab-active' : ''; ?>">
+			<a href="?page=rest-posts-embedder-settings&tab=cache" class="nav-tab <?php echo 'cache' === $current_tab ? 'nav-tab-active' : ''; ?>">
 				<?php esc_html_e( 'Cache Management', 'rest-posts-embedder' ); ?>
 			</a>
 		</h2>
 
 		<?php
-		if ( $current_tab === 'sources' ) {
-			if ( $edit_source === 'new' || ! empty( $edit_source ) ) {
+		if ( 'sources' === $current_tab ) {
+			if ( 'new' === $edit_source || ! empty( $edit_source ) ) {
 				render_source_form( $edit_source );
 			} else {
 				render_sources_list();
 			}
-		} elseif ( $current_tab === 'styling' ) {
+		} elseif ( 'styling' === $current_tab ) {
 			render_styling_settings();
-		} elseif ( $current_tab === 'cache' ) {
+		} elseif ( 'cache' === $current_tab ) {
 			render_cache_management();
 		}
 		?>
@@ -315,22 +319,26 @@ function render_sources_list() {
 				<ol>
 					<li><?php esc_html_e( 'Click "Add New Source", or edit the demo source.', 'rest-posts-embedder' ); ?></li>
 					<li><?php esc_html_e( 'Enter the REST API endpoint of the site whose posts you want to show (see the examples on this page) and save.', 'rest-posts-embedder' ); ?></li>
-					<li><?php
+					<li>
+					<?php
 						printf(
 							/* translators: %s: example shortcode. */
 							esc_html__( 'Place the shortcode shown for that source on any page, for example %s.', 'rest-posts-embedder' ),
 							'<code>[posts_embedder source="your-source-id"]</code>'
 						);
-						?></li>
+					?>
+						</li>
 				</ol>
 				<?php if ( $bare_shortcode_is_demo ) : ?>
-					<p><?php
+					<p>
+					<?php
 						printf(
 							/* translators: %s: the shortcode without attributes. */
 							esc_html__( 'The shortcode without a source, %s, always shows the demo feed.', 'rest-posts-embedder' ),
 							'<code>[posts_embedder]</code>'
 						);
-						?></p>
+					?>
+						</p>
 				<?php endif; ?>
 			</div>
 		<?php else : ?>
@@ -368,14 +376,16 @@ function render_sources_list() {
 
 		<p><?php esc_html_e( 'Configure multiple REST API feed sources. Use the source ID in your shortcode to display posts from different sources.', 'rest-posts-embedder' ); ?></p>
 		<p><strong><?php esc_html_e( 'Example:', 'rest-posts-embedder' ); ?></strong> <code>[posts_embedder source="source-id"]</code></p>
-		<p><?php
+		<p>
+		<?php
 			printf(
 				/* translators: 1: shortcode for this site's posts, 2: list of attributes. */
 				esc_html__( 'To show posts from this site, no source is needed: use %1$s. It accepts %2$s.', 'rest-posts-embedder' ),
 				'<code>[posts_embedder source="this-site"]</code>',
 				'<code>category</code>, <code>tag</code>, <code>orderby</code>, <code>order</code>, <code>offset</code>'
 			);
-			?></p>
+		?>
+			</p>
 
 		<?php if ( empty( $sources ) ) : ?>
 			<p><?php esc_html_e( 'No sources configured yet. Click "Add New Source" to create your first feed source.', 'rest-posts-embedder' ); ?></p>
@@ -428,7 +438,7 @@ function render_sources_list() {
 									<?php wp_nonce_field( 'rest_posts_embedder_manage_source', 'source_nonce' ); ?>
 									<input type="hidden" name="source_id" value="<?php echo esc_attr( $source['id'] ); ?>">
 									<button type="submit" name="delete_source" class="button button-small button-link-delete"
-											onclick="return confirm('<?php esc_attr_e( 'Are you sure you want to delete this source?', 'rest-posts-embedder' ); ?>');">
+											onclick="return confirm('<?php echo esc_js( __( 'Are you sure you want to delete this source?', 'rest-posts-embedder' ) ); ?>');">
 										<?php esc_html_e( 'Delete', 'rest-posts-embedder' ); ?>
 									</button>
 								</form>
@@ -451,7 +461,7 @@ function render_sources_list() {
  */
 function render_source_form( $source_id ) {
 	$sources = \RestPostsEmbedder\get_sources();
-	$is_new  = ( $source_id === 'new' );
+	$is_new  = ( 'new' === $source_id );
 	$source  = $is_new ? array(
 		'id'             => '',
 		'name'           => '',
@@ -519,12 +529,14 @@ function render_source_form( $source_id ) {
 							   max="<?php echo esc_attr( REST_POSTS_EMBEDDER_MAX_COUNT ); ?>"
 							   class="small-text">
 						<p class="description">
-							<?php printf(
+							<?php
+							printf(
 								/* translators: 1: smallest number of posts, 2: largest number of posts. */
 								esc_html__( 'Number of posts to load per batch (%1$d-%2$d). Each "Load More" click loads another batch.', 'rest-posts-embedder' ),
 								(int) REST_POSTS_EMBEDDER_MIN_COUNT,
 								(int) REST_POSTS_EMBEDDER_MAX_COUNT
-							); ?>
+							);
+							?>
 						</p>
 					</td>
 				</tr>
@@ -540,12 +552,14 @@ function render_source_form( $source_id ) {
 							   class="small-text">
 						<?php esc_html_e( 'characters', 'rest-posts-embedder' ); ?>
 						<p class="description">
-							<?php printf(
+							<?php
+							printf(
 								/* translators: 1: largest excerpt length, 2: default excerpt length. */
 								esc_html__( 'Maximum excerpt length for this feed, in characters (0-%1$d). Use 0 to show the full excerpt from the source. Default: %2$d.', 'rest-posts-embedder' ),
 								(int) REST_POSTS_EMBEDDER_MAX_EXCERPT_LENGTH,
 								(int) REST_POSTS_EMBEDDER_DEFAULT_EXCERPT_LENGTH
-							); ?>
+							);
+							?>
 						</p>
 					</td>
 				</tr>
@@ -627,11 +641,13 @@ function render_styling_settings() {
 							<?php endforeach; ?>
 						</select>
 						<p class="description">
-							<?php printf(
+							<?php
+							printf(
 								/* translators: %s: example shortcode attribute. */
 								esc_html__( 'How embedded posts are displayed. Each feed source can choose its own, and a shortcode can override both with %s.', 'rest-posts-embedder' ),
 								'<code>layout="classic"</code>'
-							); ?>
+							);
+							?>
 						</p>
 					</td>
 				</tr>
@@ -649,12 +665,14 @@ function render_styling_settings() {
 							   class="small-text"
 						/>
 						<p class="description">
-							<?php printf(
+							<?php
+							printf(
 								/* translators: 1: smallest number of posts, 2: largest number of posts. */
 								esc_html__( 'Default number of posts to display (%1$d-%2$d). Can be overridden in shortcode.', 'rest-posts-embedder' ),
 								(int) REST_POSTS_EMBEDDER_MIN_COUNT,
 								(int) REST_POSTS_EMBEDDER_MAX_COUNT
-							); ?>
+							);
+							?>
 						</p>
 					</td>
 				</tr>
@@ -673,12 +691,14 @@ function render_styling_settings() {
 							   class="small-text"
 						/> <?php esc_html_e( 'characters', 'rest-posts-embedder' ); ?>
 						<p class="description">
-							<?php printf(
+							<?php
+							printf(
 								/* translators: 1: largest excerpt length, 2: default excerpt length. */
 								esc_html__( 'Default maximum excerpt length, in characters (0-%1$d). Use 0 to show the full excerpt from the source. Default: %2$d. Each feed source can override this.', 'rest-posts-embedder' ),
 								(int) REST_POSTS_EMBEDDER_MAX_EXCERPT_LENGTH,
 								(int) REST_POSTS_EMBEDDER_DEFAULT_EXCERPT_LENGTH
-							); ?>
+							);
+							?>
 						</p>
 					</td>
 				</tr>
@@ -720,7 +740,7 @@ function render_styling_settings() {
 				</tr>
 				<tr valign="top">
 					<th scope="row">
-						<label for="embed_posts_show_images"><?php esc_html_e( 'Show Featured Images', 'rest-posts-embedder' ); ?></label>
+						<label><?php esc_html_e( 'Show Featured Images', 'rest-posts-embedder' ); ?></label>
 					</th>
 					<td>
 						<label>
@@ -814,7 +834,7 @@ function render_cache_management() {
 						</p>
 					</td>
 				</tr>
-				<tr valign="top" id="custom_cache_hours_row" style="display: <?php echo ( $cache_expiration === 'custom' ) ? 'table-row' : 'none'; ?>;">
+				<tr valign="top" id="custom_cache_hours_row" style="display: <?php echo ( 'custom' === $cache_expiration ) ? 'table-row' : 'none'; ?>;">
 					<th scope="row">
 						<label for="rest_posts_embedder_cache_custom_hours"><?php esc_html_e( 'Custom Hours', 'rest-posts-embedder' ); ?></label>
 					</th>
@@ -846,7 +866,7 @@ function render_cache_management() {
  * @since 1.0.0
  * @return void
  */
-function embed_posts_settings_init() {
+function settings_init() {
 	register_setting(
 		'rest_posts_embedder_settings_group',
 		'rest_posts_embedder_endpoint',
@@ -867,7 +887,7 @@ function embed_posts_settings_init() {
 		)
 	);
 }
-add_action( 'admin_init', 'RestPostsEmbedder\\Admin\\embed_posts_settings_init' );
+add_action( 'admin_init', 'RestPostsEmbedder\\Admin\\settings_init' );
 
 /**
  * Register styling settings.
@@ -875,7 +895,7 @@ add_action( 'admin_init', 'RestPostsEmbedder\\Admin\\embed_posts_settings_init' 
  * @since 3.0.1
  * @return void
  */
-function embed_posts_styling_init() {
+function styling_init() {
 	register_setting(
 		'rest_posts_embedder_styling_group',
 		'rest_posts_embedder_count',
@@ -956,7 +976,7 @@ function embed_posts_styling_init() {
 		)
 	);
 }
-add_action( 'admin_init', 'RestPostsEmbedder\\Admin\\embed_posts_styling_init' );
+add_action( 'admin_init', 'RestPostsEmbedder\\Admin\\styling_init' );
 
 /**
  * Register cache settings.
@@ -964,7 +984,7 @@ add_action( 'admin_init', 'RestPostsEmbedder\\Admin\\embed_posts_styling_init' )
  * @since 3.0.1
  * @return void
  */
-function embed_posts_cache_init() {
+function cache_init() {
 	register_setting(
 		'rest_posts_embedder_cache_group',
 		'rest_posts_embedder_cache_expiration',
@@ -985,7 +1005,7 @@ function embed_posts_cache_init() {
 		)
 	);
 }
-add_action( 'admin_init', 'RestPostsEmbedder\\Admin\\embed_posts_cache_init' );
+add_action( 'admin_init', 'RestPostsEmbedder\\Admin\\cache_init' );
 
 /**
  * Sanitize the site's layout setting: a registered layout, or Classic.

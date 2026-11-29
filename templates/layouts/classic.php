@@ -5,7 +5,7 @@
  * The markup is the one every release before 3.10.0 printed, kept exactly so
  * existing custom CSS and rest_posts_embedder_post_html filters still match.
  *
- * @package restpostsembedder
+ * @package rest-posts-embedder
  * @since 3.10.0
  *
  * @var array $card Card data, see RestPostsEmbedder\Shortcodes\prepare_card().
@@ -17,11 +17,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 // The card fields arrive escaped from prepare_card(). They are escaped again
 // here, where they are printed, so the template is safe on its own.
-$rpe_new_tab = '' !== $card['link_target'];
+$rest_posts_embedder_new_tab = '' !== $card['link_target'];
 
 echo '<article class="embed-posts">
                     <a href="' . esc_url( $card['link'] ) . '"';
-if ( $rpe_new_tab ) {
+if ( $rest_posts_embedder_new_tab ) {
 	echo ' target="_blank" rel="noopener noreferrer"';
 }
 echo '>
@@ -32,7 +32,7 @@ echo '>
                         ';
 if ( '' !== $card['image_src'] ) {
 	echo '<a href="' . esc_url( $card['link'] ) . '"';
-	if ( $rpe_new_tab ) {
+	if ( $rest_posts_embedder_new_tab ) {
 		echo ' target="_blank" rel="noopener noreferrer"';
 	}
 	echo '><img src="' . esc_url( $card['image_src'] ) . '"';
@@ -44,7 +44,7 @@ if ( '' !== $card['image_src'] ) {
 echo '
                         ' . wp_kses_post( $card['excerpt'] ) . '
                         <a href="' . esc_url( $card['link'] ) . '"';
-if ( $rpe_new_tab ) {
+if ( $rest_posts_embedder_new_tab ) {
 	echo ' target="_blank" rel="noopener noreferrer"';
 }
 echo ' class="read-more">

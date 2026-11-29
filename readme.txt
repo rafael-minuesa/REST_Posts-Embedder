@@ -74,7 +74,7 @@ This plugin fetches posts from other WordPress sites through their public REST A
 
 1. In WordPress, go to Plugins → Add Plugin → Upload Plugin and upload the plugin zip, or extract it into `/wp-content/plugins/`.
 2. Activate the plugin on the Plugins screen.
-3. Add `[posts_embedder]` to a page to see the demo feed, then follow "Show your own posts" above.
+3. Go to Settings → REST Posts Embedder and follow "Show your own posts" above, or click "Add the demo feed" there to try the plugin first.
 
 == Frequently Asked Questions ==
 
@@ -103,7 +103,6 @@ Feeds are cached for one hour by default. Change the duration, or clear the cach
 
 = 3.9.0 =
 * Security: Load More buttons stop working once their feed source is disabled, deleted or pointed elsewhere, and requests past the end of a feed no longer reach the remote site.
-* Security: visitors can no longer clear the site's plugin update list.
 * Security: failed feed requests no longer write the endpoint's query string (API keys, signed URLs) to the error log.
 * Deleting the plugin now removes all its data, including feed sources and settings, on every site of a network.
 * Fixed cached posts appearing in another visitor's language on multilingual sites.
@@ -113,7 +112,7 @@ Feeds are cached for one hour by default. Change the duration, or clear the cach
 * Fixed a blank custom cache duration making cached feeds permanent.
 * Fixed feeds with unexpected field types stopping the page, and a fatal error on hosts without mbstring.
 * Fixed sources with non-Latin names (for example Japanese or Arabic) not being found.
-* Fixed network sites without a default feed, and self-hosted updates being missed by WP-Cron.
+* Fixed network sites without a default feed.
 
 = 3.8.0 =
 * Security: feeds are fetched with wp_safe_remote_get(), so redirects to internal addresses are blocked.
@@ -133,12 +132,10 @@ Feeds are cached for one hour by default. Change the duration, or clear the cach
 
 = 3.6.1 =
 * Fixed blurry featured images. Images now use a responsive srcset and default to the largest available size.
-* The update checker now also runs under WP-CLI, so `wp plugin update` and cron-based updaters pick up new releases.
 
 = 3.6.0 =
 * Fixed "Unknown Author": the request now forces _embed and the author link reads the correct REST field.
 * Added Spanish (es_ES) translation and a locale-aware byline ("8 de junio 2026, por Autor").
-* Added self-hosted auto-updates via a hosted JSON manifest.
 * Security: restricted the shortcode endpoint to http/https and hardened admin input handling.
 
 = 3.5.2 =

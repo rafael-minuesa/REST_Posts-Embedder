@@ -12,9 +12,9 @@
  * Text Domain: rest-posts-embedder
  * Domain Path: /languages
  * License:     GPL v2 or later
- * License URI: https://www.gnu.org/licenses/gpl-2.0.txt
+ * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  *
- * @package restpostsembedder
+ * @package rest-posts-embedder
  */
 
 // Define the namespace
@@ -66,6 +66,9 @@ if ( ! defined( 'REST_POSTS_EMBEDDER_MAX_COLUMNS' ) ) {
 if ( ! defined( 'REST_POSTS_EMBEDDER_MAX_EXCERPT_LENGTH' ) ) {
 	define( 'REST_POSTS_EMBEDDER_MAX_EXCERPT_LENGTH', 2000 );
 }
+// self-hosted-build-only:start
+// A wordpress.org install never had the embed_posts_ options, and options of
+// that name there would belong to something else, so its build has no migration.
 /**
  * Settings stored under the generic embed_posts_ names before 3.11.0, and
  * the names that replace them.
@@ -101,13 +104,14 @@ function migrate_legacy_options() {
 	$missing = new \stdClass();
 	foreach ( legacy_option_names() as $old => $new ) {
 		$value = get_option( $old, $missing );
-		if ( $missing !== $value && $missing === get_option( $new, $missing ) ) {
+		if ( $value !== $missing && get_option( $new, $missing ) === $missing ) {
 			add_option( $new, $value );
 		}
 	}
 	update_option( 'rest_posts_embedder_options_version', '1' );
 }
 migrate_legacy_options();
+// self-hosted-build-only:end
 
 // self-hosted-build-only:start
 // wordpress.org delivers translations as language packs, which WordPress loads
@@ -278,7 +282,7 @@ register_deactivation_hook( __FILE__, 'RestPostsEmbedder\\rest_posts_embedder_de
  * @return array Modified plugin action links.
  */
 function rest_posts_embedder_settings_link( $links ) {
-	$settings_link = '<a href="' . admin_url( 'options-general.php?page=rest-posts-embedder-settings' ) . '">' . __( 'Settings', 'rest-posts-embedder' ) . '</a>';
+	$settings_link = '<a href="' . esc_url( admin_url( 'options-general.php?page=rest-posts-embedder-settings' ) ) . '">' . esc_html__( 'Settings', 'rest-posts-embedder' ) . '</a>';
 	array_unshift( $links, $settings_link );
 	return $links;
 }

@@ -6,7 +6,7 @@
  * with the same layouts and Load More button as a remote feed. They are not
  * cached: a query is cheap, and a newly published post shows at once.
  *
- * @package restpostsembedder
+ * @package rest-posts-embedder
  * @since 3.10.0
  */
 
@@ -242,10 +242,10 @@ function prepare_local_card( $local_post, $excerpt_length, $excerpt_words = 0 ) 
 
 	if ( '' !== $fordate ) {
 		/* translators: 1: date the post was last modified, 2: author name. */
-		$byline = sprintf( __( '%1$s, by %2$s', 'rest-posts-embedder' ), esc_html( $fordate ), $author_html );
+		$byline = sprintf( esc_html__( '%1$s, by %2$s', 'rest-posts-embedder' ), esc_html( $fordate ), $author_html );
 	} else {
 		/* translators: %s: author name. */
-		$byline = sprintf( __( 'by %s', 'rest-posts-embedder' ), $author_html );
+		$byline = sprintf( esc_html__( 'by %s', 'rest-posts-embedder' ), $author_html );
 	}
 
 	// The excerpt as the REST API renders it, then the same truncation as a
