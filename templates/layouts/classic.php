@@ -17,11 +17,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 // The card fields arrive escaped from prepare_card(). They are escaped again
 // here, where they are printed, so the template is safe on its own.
-$rpe_new_tab = '' !== $card['link_target'];
+$rest_posts_embedder_new_tab = '' !== $card['link_target'];
 
 echo '<article class="embed-posts">
                     <a href="' . esc_url( $card['link'] ) . '"';
-if ( $rpe_new_tab ) {
+if ( $rest_posts_embedder_new_tab ) {
 	echo ' target="_blank" rel="noopener noreferrer"';
 }
 echo '>
@@ -32,7 +32,7 @@ echo '>
                         ';
 if ( '' !== $card['image_src'] ) {
 	echo '<a href="' . esc_url( $card['link'] ) . '"';
-	if ( $rpe_new_tab ) {
+	if ( $rest_posts_embedder_new_tab ) {
 		echo ' target="_blank" rel="noopener noreferrer"';
 	}
 	echo '><img src="' . esc_url( $card['image_src'] ) . '"';
@@ -44,7 +44,7 @@ if ( '' !== $card['image_src'] ) {
 echo '
                         ' . wp_kses_post( $card['excerpt'] ) . '
                         <a href="' . esc_url( $card['link'] ) . '"';
-if ( $rpe_new_tab ) {
+if ( $rest_posts_embedder_new_tab ) {
 	echo ' target="_blank" rel="noopener noreferrer"';
 }
 echo ' class="read-more">
