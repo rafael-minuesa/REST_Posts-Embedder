@@ -5,6 +5,24 @@ All notable changes to REST Posts Embedder will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.11.1] - 2026-11-30
+
+### Fixed
+- **Removing the demo source now stops every request to the demo feed.** Deleting, disabling or re-pointing the "ProWoos Demo Feed" source left the stored default endpoint, so `[posts_embedder]` without a source kept fetching prowoos.com, and activating the plugin again recreated the source. A site that deleted its demo source in an earlier version and still has a bare `[posts_embedder]` now shows nothing there (administrators see the "No feed source yet" notice).
+- Load More buttons of a shortcode without a source expire when the site's default endpoint changes or is removed.
+- Installing the self-hosted and the wordpress.org edition on the same site no longer ends in a fatal error. The second copy refuses to be activated and shows a notice, and deleting one edition keeps the feed sources and settings while the other is still installed.
+- `LICENSE` holds the GPL version 2 text the plugin declares, instead of version 3.
+
+### Changed
+- Custom CSS can be changed only by users with the `edit_css` capability. Site administrators of a network, and everyone on a site with `DISALLOW_UNFILTERED_HTML`, see the field disabled and keep the stored CSS when they save the other styling settings.
+- The wordpress.org edition (`./build-zip.sh --wporg`) has no demo feed: no button, no demo strings and no prowoos.com endpoint. Its build makes the translation template again from the stripped code, which needs WP-CLI.
+- The main plugin file only checks for a second copy and loads the new `plugin.php`, which holds what the main file held.
+- The readme's "External services" section describes the server-side feed requests, the image requests made by visitors' browsers, and the `endpoint` shortcode attribute.
+
+### Added
+- Spanish translation of every front-end string, of the Posts Grid block in the editor and of the new messages.
+- "Two editions" section in `README.md`, with the steps to move a site to the wordpress.org edition.
+
 ## [3.11.0] - 2026-11-29
 
 ### Changed
