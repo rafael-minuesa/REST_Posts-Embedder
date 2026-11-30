@@ -2,14 +2,14 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: REST Posts Embedder 3.11.2\n"
+"Project-Id-Version: REST Posts Embedder 3.11.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/rest-posts-embedder\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-30T10:41:47+00:00\n"
+"POT-Creation-Date: 2026-11-30T11:19:55+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: rest-posts-embedder\n"
@@ -316,7 +316,7 @@ msgstr ""
 
 #: admin/functions.php:604
 #: admin/functions.php:670
-#: assets/js/block-editor.js:132
+#: assets/js/block-editor.js:135
 msgid "Layout"
 msgstr ""
 
@@ -733,78 +733,78 @@ msgstr ""
 msgid "A feed source set up in the plugin settings. Its number of posts is set there."
 msgstr ""
 
-#: assets/js/block-editor.js:118
+#: assets/js/block-editor.js:120
 msgid "Manage feed sources"
 msgstr ""
 
-#: assets/js/block-editor.js:120
+#: assets/js/block-editor.js:123
 msgid "Number of posts"
 msgstr ""
 
-#: assets/js/block-editor.js:121
+#: assets/js/block-editor.js:124
 msgid "Per batch. \"Load More\" shows the next batch."
 msgstr ""
 
-#: assets/js/block-editor.js:130
+#: assets/js/block-editor.js:133
 msgid "Display"
 msgstr ""
 
-#: assets/js/block-editor.js:138
+#: assets/js/block-editor.js:141
 msgid "Columns"
 msgstr ""
 
-#: assets/js/block-editor.js:139
+#: assets/js/block-editor.js:142
 msgid "Empty uses the plugin's Styling setting."
 msgstr ""
 
-#: assets/js/block-editor.js:147
+#: assets/js/block-editor.js:150
 msgid "Columns on tablets"
 msgstr ""
 
-#: assets/js/block-editor.js:155
+#: assets/js/block-editor.js:158
 msgid "Excerpt length in"
 msgstr ""
 
-#: assets/js/block-editor.js:158
+#: assets/js/block-editor.js:161
 msgid "Words"
 msgstr ""
 
-#: assets/js/block-editor.js:159
+#: assets/js/block-editor.js:162
 msgid "Characters"
 msgstr ""
 
-#: assets/js/block-editor.js:164
+#: assets/js/block-editor.js:167
 msgid "Excerpt length"
 msgstr ""
 
-#: assets/js/block-editor.js:166
+#: assets/js/block-editor.js:169
 msgid "0 shows the whole excerpt. Empty uses the plugin setting."
 msgstr ""
 
-#: assets/js/block-editor.js:167
+#: assets/js/block-editor.js:170
 msgid "Empty uses the plugin setting."
 msgstr ""
 
-#: assets/js/block-editor.js:175
+#: assets/js/block-editor.js:178
 msgid "Show \"Load More\" button"
 msgstr ""
 
-#: assets/js/block-editor.js:191
+#: assets/js/block-editor.js:194
 msgid "Posts Grid"
 msgstr ""
 
-#: assets/js/block-editor.js:192
+#: assets/js/block-editor.js:195
 msgid "Posts from this site or from another WordPress site, as cards in a grid."
 msgstr ""
 
-#: assets/js/block-editor.js:195
+#: assets/js/block-editor.js:198
 msgid "posts"
 msgstr ""
 
-#: assets/js/block-editor.js:195
+#: assets/js/block-editor.js:198
 msgid "blog"
 msgstr ""
 
-#: assets/js/block-editor.js:195
+#: assets/js/block-editor.js:198
 msgid "embed"
 msgstr ""

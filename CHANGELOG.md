@@ -5,6 +5,14 @@ All notable changes to REST Posts Embedder will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.11.3] - 2026-11-30
+
+### Fixed
+- Posts Grid block: the "Manage feed sources" link in the sidebar sat directly on the "Number of posts" label. It has a gap now.
+
+### Changed
+- `readme.txt`: a Screenshots section, a new short description, and the tag `block` in place of `load more`.
+
 ## [3.11.2] - 2026-11-30
 
 ### Changed

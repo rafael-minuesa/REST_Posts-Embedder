@@ -4,7 +4,7 @@ Donate link: https://prowoos.com/
 Tags: rest api, embed posts, posts grid, shortcode, block
 Requires at least: 5.3
 Tested up to: 7.1
-Stable tag: 3.11.2
+Stable tag: 3.11.3
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -103,6 +103,10 @@ Feeds are cached for one hour by default. Change the duration, or clear the cach
 3. Save a feed's REST API endpoint, batch size and layout, then copy its shortcode.
 
 == Changelog ==
+
+= 3.11.3 =
+* Posts Grid block: fixed the spacing under the "Manage feed sources" link in the sidebar.
+* Screenshots and a new short description in the readme.
 
 = 3.11.2 =
 * Failed feed requests are written to the error log only when WP_DEBUG is on.
