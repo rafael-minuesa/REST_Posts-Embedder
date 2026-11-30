@@ -4,7 +4,7 @@ Donate link: https://prowoos.com/
 Tags: rest api, embed posts, posts grid, shortcode, load more
 Requires at least: 5.3
 Tested up to: 7.1
-Stable tag: 3.11.1
+Stable tag: 3.11.2
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -97,6 +97,11 @@ English and Spanish (es_ES). The Spanish translation covers everything visitors 
 Feeds are cached for one hour by default. Change the duration, or clear the cache, under Settings → REST Posts Embedder → Cache Management.
 
 == Changelog ==
+
+= 3.11.2 =
+* Failed feed requests are written to the error log only when WP_DEBUG is on.
+* Custom CSS is stripped of tags again where it is printed.
+* Code cleanup in the uninstaller and the settings.
 
 = 3.11.1 =
 * Custom CSS can be changed only by users who are allowed to edit CSS in WordPress.
