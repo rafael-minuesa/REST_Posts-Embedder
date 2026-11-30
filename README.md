@@ -67,3 +67,18 @@ The card layout is chosen on the Styling tab for the whole site, per feed source
 - **Load More button** at the bottom of each feed (localized "Cargar más"), loading the next page of posts via AJAX.
 - **Per-feed excerpt length** (characters), set per source or via a global default on the Styling tab.
 - Responsive grid, featured-image `srcset`, per-page caching, self-hosted auto-updates and Spanish (es_ES) translation.
+
+## Two editions
+
+The plugin is built in two editions from the same code. This repository's releases are the self-hosted edition, in the folder `restpostsembedder`, which updates from prowoos.com and includes the optional ProWoos demo feed. `./build-zip.sh --wporg` builds the wordpress.org edition, in the folder `rest-posts-embedder`, which has neither.
+
+Both editions use the same feed sources and settings, and only one can run on a site. If both are installed, the second one refuses to be activated and shows a notice. Deleting one of them on the Plugins screen keeps the feed sources and settings as long as the other is still installed.
+
+To move a site from the self-hosted edition to the wordpress.org edition:
+
+1. Update the self-hosted edition to 3.11.1 or later and open any page of the site once. Versions before 3.11.0 stored their styling and cache settings under other names, and only the self-hosted edition copies them to the names both editions read. On a multisite network, open a page of each site that uses the plugin.
+2. Deactivate the self-hosted edition. Do not delete it yet.
+3. Install and activate the wordpress.org edition.
+4. Delete the self-hosted edition. The feed sources and settings stay.
+
+Shortcodes, blocks and feed sources work unchanged. A source that uses the ProWoos demo feed keeps working as an ordinary feed source.

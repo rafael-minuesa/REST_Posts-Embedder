@@ -102,6 +102,37 @@ class UninstallTest extends WP_UnitTestCase {
         }
     }
 
+    public function test_uninstall_keeps_the_shared_data_while_the_other_edition_is_installed() {
+        // The wordpress.org edition, installed next to this one.
+        $folder = WP_PLUGIN_DIR . '/rest-posts-embedder';
+        $this->assertFileDoesNotExist($folder);
+        mkdir($folder);
+        file_put_contents($folder . '/rest-posts-embedder.php', "<?php\n");
+        try {
+            $this->store_everything();
+            $this->uninstall();
+        } finally {
+            unlink($folder . '/rest-posts-embedder.php');
+            rmdir($folder);
+        }
+
+        wp_cache_flush();
+        foreach (self::OWNED_OPTIONS as $option) {
+            if (0 === strpos($option, 'embed_posts_')) {
+                $this->assertFalse(get_option($option), $option . ' belongs to the self-hosted edition only.');
+            } else {
+                $this->assertSame('value of ' . $option, get_option($option), $option);
+            }
+        }
+        $this->assertSame('cached', get_transient('rest_posts_embedder_0123456789abcdef0123456789abcdef'));
+        $this->assertFalse(get_transient('rest_posts_embedder_update_data'));
+        $this->assertFalse(get_transient('rpe_lm_0123456789abcdef0123456789abcdef'));
+
+        // Once the other edition is gone too, everything goes.
+        $this->uninstall();
+        $this->assertSame(array('embed_posts_by_someone_else'), $this->leftovers());
+    }
+
     public function test_reinstalling_after_uninstall_starts_without_a_source() {
         update_option('rest_posts_embedder_sources', array('old' => array('id' => 'old', 'name' => 'Old', 'endpoint' => 'https://93.184.216.34/old', 'count' => 3, 'enabled' => true)));
         update_option('rest_posts_embedder_endpoint', 'https://93.184.216.34/old');
