@@ -2,8 +2,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: REST Posts Embedder 3.11.0\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-14 00:00+0000\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/rest-posts-embedder\n"
+"POT-Creation-Date: 2026-11-30T09:52:24+00:00\n"
 "PO-Revision-Date: 2026-09-15 00:00+0000\n"
 "Last-Translator: Rafael Minuesa\n"
 "Language-Team: Spanish (Spain)\n"
@@ -13,166 +13,437 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-# Front-end byline date format. English drops to a plain Spanish date.
-# msgid runtime:  jS \of F Y   ->  "8th of June 2026"
-# msgstr runtime: j \d\e F Y   ->  "8 de junio 2026"
-msgctxt "embedded post date format"
-msgid "jS \\of F Y"
-msgstr "j \\d\\e F Y"
+#. Description of the plugin
+#: restpostsembedder.php
+msgid "Embed posts from a specified REST API endpoint with enhanced features."
+msgstr "Incrusta entradas desde un endpoint de la API REST, con funciones adicionales."
 
-msgid "%1$s, by %2$s"
-msgstr "%1$s, por %2$s"
-
-msgid "by %s"
-msgstr "por %s"
-
-msgid "Unknown Author"
-msgstr "Autor desconocido"
-
-msgid "Untitled"
-msgstr "Sin título"
-
-msgid "Read more..."
-msgstr "Leer más..."
-
-msgid "Settings"
-msgstr "Ajustes"
-
-msgid "Default Source"
-msgstr "Fuente predeterminada"
-
-msgid "Invalid endpoint URL."
-msgstr "URL del endpoint no válida."
-
-msgid "No posts found."
-msgstr "No se han encontrado entradas."
-
-msgid "Unable to parse response from API. Invalid JSON received."
-msgstr "No se ha podido procesar la respuesta de la API. JSON no válido."
-
-msgid "Unable to fetch posts. Error: %s. Please check your endpoint URL in the plugin settings."
-msgstr "No se han podido obtener las entradas. Error: %s. Comprueba la URL del endpoint en los ajustes del plugin."
-
-msgid "Unable to fetch posts. Server returned HTTP error %d. Please verify the endpoint URL is correct."
-msgstr "No se han podido obtener las entradas. El servidor devolvió el error HTTP %d. Verifica que la URL del endpoint sea correcta."
-
-msgid "The requested feed source \"%s\" is currently disabled."
-msgstr "La fuente solicitada «%s» está desactivada actualmente."
-
-msgid "Feed source \"%s\" not found. Please check your source ID in the plugin settings."
-msgstr "No se ha encontrado la fuente «%s». Comprueba el ID de la fuente en los ajustes del plugin."
-
-# --- 3.7.0: Load More button ---
-msgid "Load More"
-msgstr "Cargar más"
-
-msgid "Loading…"
-msgstr "Cargando…"
-
-msgid "Could not load more posts. Please try again."
-msgstr "No se han podido cargar más entradas. Inténtalo de nuevo."
-
-msgid "This feed has expired. Please refresh the page."
-msgstr "Esta fuente ha caducado. Actualiza la página."
-
-msgid "Invalid request."
-msgstr "Solicitud no válida."
-
-# --- 3.7.0: per-feed excerpt length ---
-msgid "Excerpt Length"
-msgstr "Longitud del extracto"
-
-msgid "Default Excerpt Length"
-msgstr "Longitud de extracto predeterminada"
-
-msgid "Excerpt"
-msgstr "Extracto"
-
-msgid "characters"
-msgstr "caracteres"
-
-msgid "%d chars"
-msgstr "%d caracteres"
-
-msgid "Full"
-msgstr "Completo"
-
-msgid "Number of posts to load per batch (%1$d-%2$d). Each \"Load More\" click loads another batch."
-msgstr "Número de entradas a cargar por lote (%1$d-%2$d). Cada clic en «Cargar más» carga otro lote."
-
-msgid "Maximum excerpt length for this feed, in characters (0-%1$d). Use 0 to show the full excerpt from the source. Default: %2$d."
-msgstr "Longitud máxima del extracto para esta fuente, en caracteres (0-%1$d). Usa 0 para mostrar el extracto completo de la fuente. Predeterminado: %2$d."
-
-msgid "Default maximum excerpt length, in characters (0-%1$d). Use 0 to show the full excerpt from the source. Default: %2$d. Each feed source can override this."
-msgstr "Longitud máxima del extracto predeterminada, en caracteres (0-%1$d). Usa 0 para mostrar el extracto completo de la fuente. Predeterminado: %2$d. Cada fuente puede sobrescribirla."
-
-# --- Demo feed ---
-msgid "ProWoos Demo Feed"
-msgstr "Feed de demostración de ProWoos"
-
-msgid "Demo feed."
-msgstr "Feed de demostración."
-
-msgid "These sample posts come from ProWoos and are shown for demonstration only."
-msgstr "Estas entradas de ejemplo proceden de ProWoos y se muestran solo como demostración."
-
-msgid "Settings → REST Posts Embedder"
-msgstr "Ajustes → REST Posts Embedder"
-
-#. translators: %s: link to the plugin settings page.
-msgid "To show your own posts, add a feed source in %s and use the shortcode shown for it."
-msgstr "Para mostrar tus propias entradas, añade una fuente en %s y usa el shortcode que aparece para ella."
-
-msgid "Only administrators see this notice."
-msgstr "Solo los administradores ven este aviso."
-
-msgid "About the Demo Feed"
-msgstr "Acerca del feed de demostración"
-
-msgid "This site shows a demo feed of posts fetched from prowoos.com, so you can see how embedded posts look. It is for demonstration only. Sources that use it are marked \"Demo\" below."
-msgstr "Este sitio muestra un feed de demostración con entradas obtenidas de prowoos.com, para que veas cómo quedan las entradas incrustadas. Es solo una demostración. Las fuentes que lo usan aparecen marcadas como «Demo» más abajo."
-
-msgid "Try the Demo Feed"
-msgstr "Prueba el feed de demostración"
-
-msgid "To see how embedded posts look before you add your own source, you can add a demo feed of English posts from ProWoos. This site then fetches those posts from prowoos.com whenever the demo feed is shown. You can delete the demo source at any time."
-msgstr "Para ver cómo quedan las entradas incrustadas antes de añadir tu propia fuente, puedes añadir un feed de demostración con entradas en inglés de ProWoos. A partir de entonces este sitio obtiene esas entradas de prowoos.com cada vez que se muestra el feed de demostración. Puedes eliminar la fuente de demostración cuando quieras."
-
-msgid "Add the demo feed"
-msgstr "Añadir el feed de demostración"
-
+#: admin/functions.php:104
 msgid "Demo feed added."
 msgstr "Feed de demostración añadido."
 
-msgid "No feed source yet."
-msgstr "Todavía no hay ninguna fuente."
+#: admin/functions.php:293
+msgid "Styling"
+msgstr "Estilo"
 
-#. translators: %s: link to the plugin settings page.
-msgid "Add a feed source in %s and use the shortcode shown for it."
-msgstr "Añade una fuente en %s y usa el shortcode que se muestra para ella."
-
-msgid "To show your own posts:"
-msgstr "Para mostrar tus propias entradas:"
-
+#: admin/functions.php:340 admin/functions.php:524
 msgid "Add New Source"
 msgstr "Añadir nueva fuente"
 
+#: admin/functions.php:347
+msgid "About the Demo Feed"
+msgstr "Acerca del feed de demostración"
+
+#: admin/functions.php:348
+msgid "This site shows a demo feed of posts fetched from prowoos.com, so you can see how embedded posts look. It is for demonstration only. Sources that use it are marked \"Demo\" below."
+msgstr "Este sitio muestra un feed de demostración con entradas obtenidas de prowoos.com, para que veas cómo quedan las entradas incrustadas. Es solo una demostración. Las fuentes que lo usan aparecen marcadas como «Demo» más abajo."
+
+#: admin/functions.php:349
+msgid "To show your own posts:"
+msgstr "Para mostrar tus propias entradas:"
+
+#: admin/functions.php:351
 msgid "Click \"Add New Source\", or edit the demo source."
 msgstr "Haz clic en «Añadir nueva fuente» o edita la fuente de demostración."
 
+#: admin/functions.php:352
 msgid "Enter the REST API endpoint of the site whose posts you want to show (see the examples on this page) and save."
 msgstr "Introduce el endpoint de la API REST del sitio cuyas entradas quieres mostrar (consulta los ejemplos de esta página) y guarda."
 
 #. translators: %s: example shortcode.
+#: admin/functions.php:357
+#, php-format
 msgid "Place the shortcode shown for that source on any page, for example %s."
 msgstr "Coloca en cualquier página el shortcode que aparece para esa fuente, por ejemplo %s."
 
 #. translators: %s: the shortcode without attributes.
+#: admin/functions.php:368
+#, php-format
 msgid "The shortcode without a source, %s, always shows the demo feed."
 msgstr "El shortcode sin fuente, %s, siempre muestra el feed de demostración."
 
+#: admin/functions.php:377
+msgid "Try the Demo Feed"
+msgstr "Prueba el feed de demostración"
+
+#: admin/functions.php:378
+msgid "To see how embedded posts look before you add your own source, you can add a demo feed of English posts from ProWoos. This site then fetches those posts from prowoos.com whenever the demo feed is shown. You can delete the demo source at any time."
+msgstr "Para ver cómo quedan las entradas incrustadas antes de añadir tu propia fuente, puedes añadir un feed de demostración con entradas en inglés de ProWoos. A partir de entonces este sitio obtiene esas entradas de prowoos.com cada vez que se muestra el feed de demostración. Puedes eliminar la fuente de demostración cuando quieras."
+
+#: admin/functions.php:381
+msgid "Add the demo feed"
+msgstr "Añadir el feed de demostración"
+
+#: admin/functions.php:432
+msgid "Excerpt"
+msgstr "Extracto"
+
+#: admin/functions.php:444
 msgid "Demo"
 msgstr "Demo"
 
+#. translators: %d: excerpt length in characters.
+#: admin/functions.php:456
+#, php-format
+msgid "%d chars"
+msgstr "%d caracteres"
+
+#: admin/functions.php:457
+msgid "Full"
+msgstr "Completo"
+
+#: admin/functions.php:553
 msgid "This is the ProWoos demo feed. Replace it with the endpoint of the site whose posts you want to show."
 msgstr "Este es el feed de demostración de ProWoos. Sustitúyelo por el endpoint del sitio cuyas entradas quieres mostrar."
+
+#. translators: 1: smallest number of posts, 2: largest number of posts.
+#: admin/functions.php:571
+#, php-format
+msgid "Number of posts to load per batch (%1$d-%2$d). Each \"Load More\" click loads another batch."
+msgstr "Número de entradas a cargar por lote (%1$d-%2$d). Cada clic en «Cargar más» carga otro lote."
+
+# --- 3.7.0: per-feed excerpt length ---
+#: admin/functions.php:581
+msgid "Excerpt Length"
+msgstr "Longitud del extracto"
+
+#: admin/functions.php:589 admin/functions.php:728
+msgid "characters"
+msgstr "caracteres"
+
+#. translators: 1: largest excerpt length, 2: default excerpt length.
+#: admin/functions.php:594
+#, php-format
+msgid "Maximum excerpt length for this feed, in characters (0-%1$d). Use 0 to show the full excerpt from the source. Default: %2$d."
+msgstr "Longitud máxima del extracto para esta fuente, en caracteres (0-%1$d). Usa 0 para mostrar el extracto completo de la fuente. Predeterminado: %2$d."
+
+#: admin/functions.php:604 admin/functions.php:670
+#: assets/js/block-editor.js:132
+msgid "Layout"
+msgstr "Diseño"
+
+#: admin/functions.php:609
+msgid "Site default (Styling tab)"
+msgstr "Predeterminado del sitio (pestaña Estilo)"
+
+#: admin/functions.php:627
+msgid "Disabled sources cannot be used in shortcodes."
+msgstr "Las fuentes desactivadas no se pueden usar en shortcodes."
+
+#: admin/functions.php:659
+msgid "Styling Settings"
+msgstr "Ajustes de estilo"
+
+#: admin/functions.php:717
+msgid "Default Excerpt Length"
+msgstr "Longitud de extracto predeterminada"
+
+#. translators: 1: largest excerpt length, 2: default excerpt length.
+#: admin/functions.php:733
+#, php-format
+msgid "Default maximum excerpt length, in characters (0-%1$d). Use 0 to show the full excerpt from the source. Default: %2$d. Each feed source can override this."
+msgstr "Longitud máxima del extracto predeterminada, en caracteres (0-%1$d). Usa 0 para mostrar el extracto completo de la fuente. Predeterminado: %2$d. Cada fuente puede sobrescribirla."
+
+#: admin/functions.php:808
+msgid "Your account is not allowed to edit CSS on this site, so this field cannot be changed. The other settings can."
+msgstr "Tu cuenta no tiene permiso para editar CSS en este sitio, así que este campo no se puede cambiar. Los demás ajustes sí."
+
+#: plugin.php:141
+msgid "Default Source"
+msgstr "Fuente predeterminada"
+
+# --- Demo feed ---
+#: plugin.php:177
+msgid "ProWoos Demo Feed"
+msgstr "Feed de demostración de ProWoos"
+
+#: plugin.php:334
+msgid "Settings"
+msgstr "Ajustes"
+
+#. translators: 1: folder of the copy that is running, 2: folder of the second copy.
+#: restpostsembedder.php:40
+#, php-format
+msgid "REST Posts Embedder is installed twice, in the folders %1$s and %2$s. Only one copy can run, and %1$s is the one running. Deactivate and delete the copy you do not want. Your feed sources and settings are kept as long as one copy stays installed."
+msgstr "REST Posts Embedder está instalado dos veces, en las carpetas %1$s y %2$s. Solo puede funcionar una copia, y la que está funcionando es %1$s. Desactiva y elimina la copia que no quieras. Tus fuentes y ajustes se conservan mientras quede una copia instalada."
+
+#: shortcodes/functions.php:216 shortcodes/functions.php:248
+msgid "Settings → REST Posts Embedder"
+msgstr "Ajustes → REST Posts Embedder"
+
+#: shortcodes/functions.php:220
+msgid "Demo feed."
+msgstr "Feed de demostración."
+
+#: shortcodes/functions.php:221
+msgid "These sample posts come from ProWoos and are shown for demonstration only."
+msgstr "Estas entradas de ejemplo proceden de ProWoos y se muestran solo como demostración."
+
+#. translators: %s: link to the plugin settings page.
+#: shortcodes/functions.php:225
+#, php-format
+msgid "To show your own posts, add a feed source in %s and use the shortcode shown for it."
+msgstr "Para mostrar tus propias entradas, añade una fuente en %s y usa el shortcode que aparece para ella."
+
+#: shortcodes/functions.php:228 shortcodes/functions.php:259
+msgid "Only administrators see this notice."
+msgstr "Solo los administradores ven este aviso."
+
+#: shortcodes/functions.php:252
+msgid "No feed source yet."
+msgstr "Todavía no hay ninguna fuente."
+
+#. translators: %s: link to the plugin settings page.
+#: shortcodes/functions.php:255
+#, php-format
+msgid "Add a feed source in %s and use the shortcode shown for it."
+msgstr "Añade una fuente en %s y usa el shortcode que se muestra para ella."
+
+#. translators: %s: name of the feed source.
+#: shortcodes/functions.php:325
+#, php-format
+msgid "The requested feed source \"%s\" is currently disabled."
+msgstr "La fuente solicitada «%s» está desactivada actualmente."
+
+#. translators: %s: ID of the feed source.
+#: shortcodes/functions.php:345
+#, php-format
+msgid "Feed source \"%s\" not found. Please check your source ID in the plugin settings."
+msgstr "No se ha encontrado la fuente «%s». Comprueba el ID de la fuente en los ajustes del plugin."
+
+#: shortcodes/functions.php:428 shortcodes/functions.php:465
+msgid "Invalid endpoint URL."
+msgstr "URL del endpoint no válida."
+
+#: shortcodes/functions.php:478 shortcodes/local.php:293
+msgid "No posts found."
+msgstr "No se han encontrado entradas."
+
+#. translators: %s: error message.
+#: shortcodes/functions.php:606
+#, php-format
+msgid "Unable to fetch posts. Error: %s. Please check your endpoint URL in the plugin settings."
+msgstr "No se han podido obtener las entradas. Error: %s. Comprueba la URL del endpoint en los ajustes del plugin."
+
+#. translators: %d: HTTP status code.
+#: shortcodes/functions.php:623
+#, php-format
+msgid "Unable to fetch posts. Server returned HTTP error %d. Please verify the endpoint URL is correct."
+msgstr "No se han podido obtener las entradas. El servidor devolvió el error HTTP %d. Verifica que la URL del endpoint sea correcta."
+
+#: shortcodes/functions.php:633
+msgid "Unable to parse response from API. Invalid JSON received."
+msgstr "No se ha podido procesar la respuesta de la API. JSON no válido."
+
+#: shortcodes/functions.php:980 shortcodes/local.php:216
+msgid "Untitled"
+msgstr "Sin título"
+
+# Front-end byline date format. English drops to a plain Spanish date.
+# msgid runtime:  jS \of F Y   ->  "8th of June 2026"
+# msgstr runtime: j \d\e F Y   ->  "8 de junio 2026"
+#: shortcodes/functions.php:984
+msgctxt "embedded post date format"
+msgid "jS \\of F Y"
+msgstr "j \\d\\e F Y"
+
+#: shortcodes/functions.php:1053 shortcodes/local.php:239
+msgid "Unknown Author"
+msgstr "Autor desconocido"
+
+#. translators: 1: date the post was last modified, 2: author name.
+#: shortcodes/functions.php:1082 shortcodes/local.php:245
+#, php-format
+msgid "%1$s, by %2$s"
+msgstr "%1$s, por %2$s"
+
+#. translators: %s: author name.
+#: shortcodes/functions.php:1085 shortcodes/local.php:248
+#, php-format
+msgid "by %s"
+msgstr "por %s"
+
+#: shortcodes/functions.php:1104 shortcodes/local.php:271
+msgid "Read more..."
+msgstr "Leer más..."
+
+# --- 3.7.0: Load More button ---
+#: shortcodes/functions.php:1174
+msgid "Load More"
+msgstr "Cargar más"
+
+#: shortcodes/functions.php:1250
+msgid "Invalid request."
+msgstr "Solicitud no válida."
+
+#: shortcodes/functions.php:1283
+msgid "This feed has expired. Please refresh the page."
+msgstr "Esta fuente ha caducado. Actualiza la página."
+
+#: shortcodes/functions.php:1312 shortcodes/functions.php:1447
+msgid "Could not load more posts. Please try again."
+msgstr "No se han podido cargar más entradas. Inténtalo de nuevo."
+
+#: shortcodes/functions.php:1446
+msgid "Loading…"
+msgstr "Cargando…"
+
+#: shortcodes/layouts.php:34
+msgid "Classic"
+msgstr "Clásico"
+
+#: shortcodes/layouts.php:38
+msgid "Grid"
+msgstr "Cuadrícula"
+
+#: templates/layouts/grid.php:35
+msgid "Read More"
+msgstr "Leer más"
+
+#: assets/js/block-editor.js:30
+msgid "This site"
+msgstr "Este sitio"
+
+#: assets/js/block-editor.js:58
+msgid "All categories"
+msgstr "Todas las categorías"
+
+#: assets/js/block-editor.js:64
+msgid "Posts from this site"
+msgstr "Entradas de este sitio"
+
+#: assets/js/block-editor.js:66
+msgid "Category"
+msgstr "Categoría"
+
+#: assets/js/block-editor.js:72
+msgid "Order by"
+msgstr "Ordenar por"
+
+#: assets/js/block-editor.js:75
+msgid "Publication date"
+msgstr "Fecha de publicación"
+
+#: assets/js/block-editor.js:76
+msgid "Last modified"
+msgstr "Última modificación"
+
+#: assets/js/block-editor.js:77
+msgid "Title"
+msgstr "Título"
+
+#: assets/js/block-editor.js:78
+msgid "Number of comments"
+msgstr "Número de comentarios"
+
+#: assets/js/block-editor.js:83
+msgid "Order"
+msgstr "Orden"
+
+#: assets/js/block-editor.js:86
+msgid "Descending"
+msgstr "Descendente"
+
+#: assets/js/block-editor.js:87
+msgid "Ascending"
+msgstr "Ascendente"
+
+#: assets/js/block-editor.js:92
+msgid "Skip posts"
+msgstr "Omitir entradas"
+
+#: assets/js/block-editor.js:93
+msgid "Number of posts to leave out at the start."
+msgstr "Número de entradas que se omiten al principio."
+
+#: assets/js/block-editor.js:108
+msgid "Feed"
+msgstr "Fuente"
+
+#: assets/js/block-editor.js:110
+msgid "Source"
+msgstr "Origen"
+
+#: assets/js/block-editor.js:114
+msgid "Posts published on this site."
+msgstr "Entradas publicadas en este sitio."
+
+#: assets/js/block-editor.js:115
+msgid "A feed source set up in the plugin settings. Its number of posts is set there."
+msgstr "Una fuente configurada en los ajustes del plugin. Su número de entradas se establece allí."
+
+#: assets/js/block-editor.js:118
+msgid "Manage feed sources"
+msgstr "Gestionar las fuentes"
+
+#: assets/js/block-editor.js:120
+msgid "Number of posts"
+msgstr "Número de entradas"
+
+#: assets/js/block-editor.js:121
+msgid "Per batch. \"Load More\" shows the next batch."
+msgstr "Por lote. «Cargar más» muestra el lote siguiente."
+
+#: assets/js/block-editor.js:130
+msgid "Display"
+msgstr "Presentación"
+
+#: assets/js/block-editor.js:138
+msgid "Columns"
+msgstr "Columnas"
+
+#: assets/js/block-editor.js:139
+msgid "Empty uses the plugin's Styling setting."
+msgstr "Si se deja vacío, se usa el ajuste de Estilo del plugin."
+
+#: assets/js/block-editor.js:147
+msgid "Columns on tablets"
+msgstr "Columnas en tabletas"
+
+#: assets/js/block-editor.js:155
+msgid "Excerpt length in"
+msgstr "Longitud del extracto en"
+
+#: assets/js/block-editor.js:158
+msgid "Words"
+msgstr "Palabras"
+
+#: assets/js/block-editor.js:159
+msgid "Characters"
+msgstr "Caracteres"
+
+#: assets/js/block-editor.js:164
+msgid "Excerpt length"
+msgstr "Longitud del extracto"
+
+#: assets/js/block-editor.js:166
+msgid "0 shows the whole excerpt. Empty uses the plugin setting."
+msgstr "0 muestra el extracto completo. Si se deja vacío, se usa el ajuste del plugin."
+
+#: assets/js/block-editor.js:167
+msgid "Empty uses the plugin setting."
+msgstr "Si se deja vacío, se usa el ajuste del plugin."
+
+#: assets/js/block-editor.js:175
+msgid "Show \"Load More\" button"
+msgstr "Mostrar el botón «Cargar más»"
+
+#: assets/js/block-editor.js:191
+msgid "Posts Grid"
+msgstr "Cuadrícula de entradas"
+
+#: assets/js/block-editor.js:192
+msgid "Posts from this site or from another WordPress site, as cards in a grid."
+msgstr "Entradas de este sitio o de otro sitio WordPress, como tarjetas en una cuadrícula."
+
+#: assets/js/block-editor.js:195
+msgid "posts"
+msgstr "entradas"
+
+#: assets/js/block-editor.js:195
+msgid "blog"
+msgstr "blog"
+
+#: assets/js/block-editor.js:195
+msgid "embed"
+msgstr "incrustar"

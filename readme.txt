@@ -25,7 +25,7 @@ REST Posts Embedder displays posts from any WordPress site as a responsive grid 
 * Posts Grid block for the block editor
 * Excerpt length per feed
 * Built-in caching, with a button to clear it
-* Spanish (es_ES) translation included
+* Spanish (es_ES) translation of what visitors see, of the block and of part of the settings
 
 The plugin shows nothing and contacts no other site until you add a feed source.
 
@@ -87,6 +87,10 @@ A new install has neither, and contacts no other site.
 = How do I change the number of posts? =
 
 Set "Number of Posts" on the feed source. Each "Load More" click loads another batch of that size.
+
+= Which languages are available? =
+
+English and Spanish (es_ES). The Spanish translation covers everything visitors see, the Posts Grid block and part of the settings screens, which are otherwise in English. It is bundled with the plugin and was tested on WordPress 7.1. Older WordPress versions, tested with 5.3, do not load a translation bundled with a plugin and show English until a wordpress.org language pack exists.
 
 = New posts don't appear right away =
 
