@@ -5,6 +5,20 @@ All notable changes to REST Posts Embedder will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.11.2] - 2026-11-30
+
+### Changed
+- Failed feed requests are written to the PHP error log only when `WP_DEBUG` is on. Administrators still see the failure message where the feed is shown.
+- Custom CSS is stripped of tags again where it is printed, not only when it is saved.
+- The wordpress.org edition has no default endpoint: a feed there always names its source or its endpoint. The self-hosted edition is unchanged.
+- The notice shown to administrators above a feed uses the class `embed-posts-admin-notice` instead of `embed-posts-demo-notice`.
+
+### Removed
+- `settings_init()` and `sanitize_endpoint_url()`, which registered two settings in a group no form used.
+
+### Fixed
+- `uninstall.php` no longer wraps its own functions in `function_exists()`; its routines are closures.
+
 ## [3.11.1] - 2026-11-30
 
 ### Fixed

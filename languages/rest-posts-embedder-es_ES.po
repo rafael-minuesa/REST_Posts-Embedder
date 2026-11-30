@@ -1,9 +1,9 @@
 # Spanish (Spain) translation for REST Posts Embedder.
 msgid ""
 msgstr ""
-"Project-Id-Version: REST Posts Embedder 3.11.1\n"
+"Project-Id-Version: REST Posts Embedder 3.11.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/rest-posts-embedder\n"
-"POT-Creation-Date: 2026-11-30T09:52:24+00:00\n"
+"POT-Creation-Date: 2026-11-30T10:41:47+00:00\n"
 "PO-Revision-Date: 2026-09-15 00:00+0000\n"
 "Last-Translator: Rafael Minuesa\n"
 "Language-Team: Spanish (Spain)\n"
@@ -148,16 +148,16 @@ msgstr "Longitud máxima del extracto predeterminada, en caracteres (0-%1$d). Us
 msgid "Your account is not allowed to edit CSS on this site, so this field cannot be changed. The other settings can."
 msgstr "Tu cuenta no tiene permiso para editar CSS en este sitio, así que este campo no se puede cambiar. Los demás ajustes sí."
 
-#: plugin.php:141
+#: plugin.php:140
 msgid "Default Source"
 msgstr "Fuente predeterminada"
 
 # --- Demo feed ---
-#: plugin.php:177
+#: plugin.php:179
 msgid "ProWoos Demo Feed"
 msgstr "Feed de demostración de ProWoos"
 
-#: plugin.php:334
+#: plugin.php:330
 msgid "Settings"
 msgstr "Ajustes"
 
@@ -220,71 +220,71 @@ msgid "No posts found."
 msgstr "No se han encontrado entradas."
 
 #. translators: %s: error message.
-#: shortcodes/functions.php:606
+#: shortcodes/functions.php:620
 #, php-format
 msgid "Unable to fetch posts. Error: %s. Please check your endpoint URL in the plugin settings."
 msgstr "No se han podido obtener las entradas. Error: %s. Comprueba la URL del endpoint en los ajustes del plugin."
 
 #. translators: %d: HTTP status code.
-#: shortcodes/functions.php:623
+#: shortcodes/functions.php:637
 #, php-format
 msgid "Unable to fetch posts. Server returned HTTP error %d. Please verify the endpoint URL is correct."
 msgstr "No se han podido obtener las entradas. El servidor devolvió el error HTTP %d. Verifica que la URL del endpoint sea correcta."
 
-#: shortcodes/functions.php:633
+#: shortcodes/functions.php:647
 msgid "Unable to parse response from API. Invalid JSON received."
 msgstr "No se ha podido procesar la respuesta de la API. JSON no válido."
 
-#: shortcodes/functions.php:980 shortcodes/local.php:216
+#: shortcodes/functions.php:994 shortcodes/local.php:216
 msgid "Untitled"
 msgstr "Sin título"
 
 # Front-end byline date format. English drops to a plain Spanish date.
 # msgid runtime:  jS \of F Y   ->  "8th of June 2026"
 # msgstr runtime: j \d\e F Y   ->  "8 de junio 2026"
-#: shortcodes/functions.php:984
+#: shortcodes/functions.php:998
 msgctxt "embedded post date format"
 msgid "jS \\of F Y"
 msgstr "j \\d\\e F Y"
 
-#: shortcodes/functions.php:1053 shortcodes/local.php:239
+#: shortcodes/functions.php:1067 shortcodes/local.php:239
 msgid "Unknown Author"
 msgstr "Autor desconocido"
 
 #. translators: 1: date the post was last modified, 2: author name.
-#: shortcodes/functions.php:1082 shortcodes/local.php:245
+#: shortcodes/functions.php:1096 shortcodes/local.php:245
 #, php-format
 msgid "%1$s, by %2$s"
 msgstr "%1$s, por %2$s"
 
 #. translators: %s: author name.
-#: shortcodes/functions.php:1085 shortcodes/local.php:248
+#: shortcodes/functions.php:1099 shortcodes/local.php:248
 #, php-format
 msgid "by %s"
 msgstr "por %s"
 
-#: shortcodes/functions.php:1104 shortcodes/local.php:271
+#: shortcodes/functions.php:1118 shortcodes/local.php:271
 msgid "Read more..."
 msgstr "Leer más..."
 
 # --- 3.7.0: Load More button ---
-#: shortcodes/functions.php:1174
+#: shortcodes/functions.php:1188
 msgid "Load More"
 msgstr "Cargar más"
 
-#: shortcodes/functions.php:1250
+#: shortcodes/functions.php:1264
 msgid "Invalid request."
 msgstr "Solicitud no válida."
 
-#: shortcodes/functions.php:1283
+#: shortcodes/functions.php:1297
 msgid "This feed has expired. Please refresh the page."
 msgstr "Esta fuente ha caducado. Actualiza la página."
 
-#: shortcodes/functions.php:1312 shortcodes/functions.php:1447
+#: shortcodes/functions.php:1326 shortcodes/functions.php:1463
 msgid "Could not load more posts. Please try again."
 msgstr "No se han podido cargar más entradas. Inténtalo de nuevo."
 
-#: shortcodes/functions.php:1446
+#: shortcodes/functions.php:1462
 msgid "Loading…"
 msgstr "Cargando…"
 
