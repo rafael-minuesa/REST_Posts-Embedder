@@ -4,7 +4,7 @@ Donate link: https://prowoos.com/
 Tags: rest api, embed posts, posts grid, shortcode, load more
 Requires at least: 5.3
 Tested up to: 7.1
-Stable tag: 3.11.0
+Stable tag: 3.11.1
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -97,6 +97,14 @@ English and Spanish (es_ES). The Spanish translation covers everything visitors 
 Feeds are cached for one hour by default. Change the duration, or clear the cache, under Settings → REST Posts Embedder → Cache Management.
 
 == Changelog ==
+
+= 3.11.1 =
+* Custom CSS can be changed only by users who are allowed to edit CSS in WordPress.
+* Load More buttons of a shortcode without a source stop working when the site's default endpoint changes.
+* Installing two copies of the plugin on one site no longer causes an error, and deleting one keeps the settings while the other is installed.
+* The Spanish translation now covers everything visitors see and the Posts Grid block.
+* The "External services" section describes the requests in more detail.
+* The license file holds the GPL version 2 text.
 
 = 3.11.0 =
 * A new install has no feed source and contacts no other site until you add one. Existing sites keep their sources.
