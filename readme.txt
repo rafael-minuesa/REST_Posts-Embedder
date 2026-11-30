@@ -4,7 +4,7 @@ Donate link: https://prowoos.com/
 Tags: rest api, embed posts, posts grid, shortcode, load more
 Requires at least: 5.3
 Tested up to: 7.1
-Stable tag: 3.10.0
+Stable tag: 3.11.0
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -91,6 +91,13 @@ Set "Number of Posts" on the feed source. Each "Load More" click loads another b
 Feeds are cached for one hour by default. Change the duration, or clear the cache, under Settings → REST Posts Embedder → Cache Management.
 
 == Changelog ==
+
+= 3.11.0 =
+* A new install has no feed source and contacts no other site. The ProWoos demo feed is added only when you click "Add the demo feed" under Settings → REST Posts Embedder. Existing sites keep their sources.
+* A shortcode on a site without a feed source shows a notice to administrators and nothing to visitors.
+* Settings are stored under the plugin's own prefix. Existing settings are carried over by the update.
+* Text domain renamed to `rest-posts-embedder`.
+* Stricter escaping of post cards and sanitizing of the settings forms.
 
 = 3.10.0 =
 * New Grid layout (image on top, date, title, excerpt, "Read More"), next to the existing Classic layout. Choose it on the Styling tab, per feed source, or with `layout="grid"`.

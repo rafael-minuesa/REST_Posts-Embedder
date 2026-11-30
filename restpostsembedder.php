@@ -5,7 +5,7 @@
  * Plugin URI:  https://github.com/rafael-minuesa/REST_Posts-Embedder
  * Author:      Rafael Minuesa
  * Author URI:  https://www.linkedin.com/in/rafaelminuesa/
- * Version:     3.10.0
+ * Version:     3.11.0
  * Requires at least: 5.3
  * Requires PHP: 7.4
  * Update URI:  https://prowoos.com/wp-content/uploads/rpe-updates/restpostsembedder.json
@@ -27,7 +27,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 // Define plugin constants
 if ( ! defined( 'REST_POSTS_EMBEDDER_VERSION' ) ) {
-	define( 'REST_POSTS_EMBEDDER_VERSION', '3.10.0' );
+	define( 'REST_POSTS_EMBEDDER_VERSION', '3.11.0' );
 }
 // Demo feed of English ProWoos posts (prowoos.com filters by language with
 // ?lang=). Since 3.11.0 a site uses it only after an administrator adds it
