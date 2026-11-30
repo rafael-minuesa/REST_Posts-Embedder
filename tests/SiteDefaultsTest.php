@@ -2,6 +2,8 @@
 
 use function RestPostsEmbedder\add_demo_feed;
 use function RestPostsEmbedder\default_sources;
+use function RestPostsEmbedder\demo_feed_enabled;
+use function RestPostsEmbedder\forget_unused_demo_endpoint;
 use function RestPostsEmbedder\get_default_endpoint;
 use function RestPostsEmbedder\get_sources;
 use function RestPostsEmbedder\rest_posts_embedder_activate;
@@ -132,6 +134,97 @@ class SiteDefaultsTest extends WP_UnitTestCase {
 
     public static function shortcodes() {
         return array('bare' => array('[posts_embedder]'), 'default source' => array('[posts_embedder source="default"]'));
+    }
+
+    /** @dataProvider demo_withdrawals */
+    public function test_withdrawing_the_demo_source_stops_the_demo_feed_everywhere($change) {
+        $this->forget_stored_defaults();
+        add_demo_feed();
+        $sources = get_sources();
+        if (null === $change) {
+            $sources = array();
+        } else {
+            $sources['default'] = array_merge($sources['default'], $change);
+        }
+        update_option('rest_posts_embedder_sources', $sources);
+
+        $this->assertFalse(demo_feed_enabled());
+        $this->assertSame('', get_default_endpoint());
+        $this->assertSame('', do_shortcode('[posts_embedder]'), 'Visitors see nothing.');
+        $this->assertNotContains(REST_POSTS_EMBEDDER_DEFAULT_ENDPOINT, $this->filtered);
+        $this->assertCount(0, $this->requests);
+
+        wp_set_current_user(self::factory()->user->create(array('role' => 'administrator')));
+        $this->assertStringContainsString('No feed source yet.', do_shortcode('[posts_embedder]'));
+    }
+
+    public static function demo_withdrawals() {
+        return array(
+            'source deleted' => array(null),
+            'source disabled' => array(array('enabled' => false)),
+            'source points elsewhere' => array(array('endpoint' => self::ENDPOINT)),
+        );
+    }
+
+    public function test_enabling_the_demo_source_again_restores_the_bare_shortcode() {
+        $this->forget_stored_defaults();
+        add_demo_feed();
+        $sources = get_sources();
+        $sources['default']['enabled'] = false;
+        update_option('rest_posts_embedder_sources', $sources);
+        forget_unused_demo_endpoint();
+        $this->assertSame('', get_default_endpoint());
+
+        $sources['default']['enabled'] = true;
+        update_option('rest_posts_embedder_sources', $sources);
+        $this->assertSame(REST_POSTS_EMBEDDER_DEFAULT_ENDPOINT, get_default_endpoint());
+        $this->assertStringContainsString('A remote post', do_shortcode('[posts_embedder]'));
+    }
+
+    public function test_deleting_the_demo_source_in_the_settings_removes_it_for_good() {
+        $this->forget_stored_defaults();
+        rest_posts_embedder_activate();
+        add_demo_feed();
+        wp_set_current_user(self::factory()->user->create(array('role' => 'administrator')));
+        $_POST = wp_slash(array(
+            'source_nonce' => wp_create_nonce('rest_posts_embedder_manage_source'),
+            'delete_source' => '1',
+            'source_id' => 'default',
+        ));
+        \RestPostsEmbedder\Admin\handle_source_actions();
+        $_POST = array();
+
+        $this->assertSame(array(), get_option('rest_posts_embedder_sources'));
+        $this->assertFalse(get_option('rest_posts_embedder_endpoint'), 'The stored demo endpoint goes with its source.');
+
+        // Deactivating and activating again brings nothing back.
+        rest_posts_embedder_activate();
+        $this->assertSame(array(), get_sources());
+        $this->assertSame('', get_default_endpoint());
+        wp_set_current_user(0);
+        $this->assertSame('', do_shortcode('[posts_embedder]'));
+        $this->assertCount(0, $this->requests);
+    }
+
+    public function test_activation_does_not_bring_back_a_demo_source_deleted_before_3_11_1() {
+        // As 3.11.0 left it: the source is gone, the endpoint is still stored.
+        update_option('rest_posts_embedder_sources', array());
+        update_option('rest_posts_embedder_endpoint', REST_POSTS_EMBEDDER_DEFAULT_ENDPOINT);
+        rest_posts_embedder_activate();
+        $this->assertSame(array(), get_sources());
+        $this->assertSame('', get_default_endpoint());
+        $this->assertSame('', do_shortcode('[posts_embedder]'));
+        $this->assertCount(0, $this->requests);
+    }
+
+    public function test_a_default_endpoint_of_the_site_own_is_kept_when_the_demo_source_goes() {
+        update_option('rest_posts_embedder_sources', array());
+        update_option('rest_posts_embedder_endpoint', self::ENDPOINT);
+        add_demo_feed();
+        update_option('rest_posts_embedder_sources', array());
+        forget_unused_demo_endpoint();
+        $this->assertSame(self::ENDPOINT, get_default_endpoint());
+        $this->assertStringContainsString('A remote post', do_shortcode('[posts_embedder]'));
     }
 
     public function test_activation_stores_the_same_defaults_a_site_gets_without_it() {

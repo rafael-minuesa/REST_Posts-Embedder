@@ -356,6 +356,12 @@ function rest_posts_embedder( $atts = array() ) {
 	if ( ! $is_local && '' === $bound_source && ! $endpoint_given && '' === trim( (string) $atts['endpoint'] ) ) {
 		return render_no_source_notice();
 	}
+	// A feed without a source is bound to where its endpoint came from, so its
+	// Load More button stops when the site's default endpoint changes or is
+	// removed, while a button with an endpoint of its own keeps working.
+	if ( ! $is_local && '' === $bound_source ) {
+		$bound_revision = $endpoint_given ? INLINE_ENDPOINT_REVISION : default_endpoint_revision();
+	}
 	// Feeds still stored with the legacy demo endpoint (all languages) get the
 	// current demo endpoint (English only).
 	if ( is_demo_endpoint( $endpoint ) ) {
@@ -670,6 +676,31 @@ function source_revision( $source ) {
 }
 
 /**
+ * Revision of a feed that uses the shortcode's own endpoint attribute.
+ *
+ * @since 3.11.1
+ */
+const INLINE_ENDPOINT_REVISION = 'inline';
+
+/**
+ * Start of the revision of a feed that uses the site's default endpoint.
+ *
+ * @since 3.11.1
+ */
+const DEFAULT_ENDPOINT_REVISION_PREFIX = 'default:';
+
+/**
+ * Revision of the feed of a shortcode without a source or endpoint: changes
+ * when the site's default endpoint changes or stops being available.
+ *
+ * @since 3.11.1
+ * @return string
+ */
+function default_endpoint_revision() {
+	return DEFAULT_ENDPOINT_REVISION_PREFIX . md5( \RestPostsEmbedder\get_default_endpoint() );
+}
+
+/**
  * Transient name of the known number of pages for a feed.
  *
  * @since 3.9.0
@@ -753,7 +784,19 @@ function is_load_more_context_current( $context ) {
 
 	if ( array_key_exists( 'source', $context ) ) {
 		if ( '' === $context['source'] ) {
-			return true; // Not bound to a source.
+			$revision = ( isset( $context['revision'] ) && is_string( $context['revision'] ) ) ? $context['revision'] : '';
+			if ( INLINE_ENDPOINT_REVISION === $revision ) {
+				return true; // The shortcode's own endpoint attribute.
+			}
+			if ( 0 === strpos( $revision, DEFAULT_ENDPOINT_REVISION_PREFIX ) ) {
+				// The shortcode without a source: only while the site's default
+				// endpoint is the one the button was rendered with.
+				return default_endpoint_revision() === $revision;
+			}
+			// A button from 3.11.0 or earlier, which did not record where its
+			// endpoint came from. One for the demo feed works only while the
+			// site still has the demo feed.
+			return ! is_demo_endpoint( $context['endpoint'] ) || \RestPostsEmbedder\demo_feed_enabled();
 		}
 		$source = isset( $sources[ $context['source'] ] ) ? $sources[ $context['source'] ] : null;
 		return is_array( $source )

@@ -116,6 +116,7 @@ function handle_source_actions() {
 		if ( '' !== $source_id ) {
 			unset( $sources[ $source_id ] );
 			update_option( 'rest_posts_embedder_sources', $sources );
+			\RestPostsEmbedder\forget_unused_demo_endpoint();
 			add_settings_error(
 				'rest_posts_embedder_messages',
 				'source_deleted',
@@ -175,6 +176,7 @@ function handle_source_actions() {
 		);
 
 		update_option( 'rest_posts_embedder_sources', $sources );
+		\RestPostsEmbedder\forget_unused_demo_endpoint();
 		add_settings_error(
 			'rest_posts_embedder_messages',
 			'source_saved',
