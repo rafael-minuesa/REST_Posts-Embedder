@@ -1,5 +1,5 @@
 === REST Posts Embedder ===
-Contributors: rafaelminuesa
+Contributors: rafaelminuesa, prowoos
 Donate link: https://prowoos.com/
 Tags: rest api, embed posts, posts grid, shortcode, block
 Requires at least: 5.3
