@@ -63,9 +63,18 @@ When `source` is set, the source's endpoint and post count are used and the `end
 
 == External services ==
 
-This plugin fetches posts from other WordPress sites through their public REST API. It contacts only the sites you configure.
+This plugin shows posts from other WordPress sites, which it reads through their public REST API. It has no service of its own and contacts only the sites named on your site, in one of two places.
 
-* **The sites you add as feed sources.** When a page shows a feed, and the feed is not in the cache, your server requests the posts from the REST API endpoint you entered for that source (for example `https://example.com/wp-json/wp/v2/posts`). The request carries the query of the feed (number of posts, page, and the filters in your endpoint) and your server's IP address, as any HTTP request does. No data about your visitors is sent. Visitors' browsers load the featured images directly from the source site. Each source site has its own terms and privacy policy.
+* A feed source that an administrator adds under Settings → REST Posts Embedder.
+* The `endpoint` attribute of a `[posts_embedder]` shortcode, which anyone who can edit a post or page on your site can write.
+
+A new install has neither, and contacts no other site.
+
+**What your server sends.** When a page shows a feed that is not in the cache, or a visitor clicks "Load More", your server requests the posts from that site's REST API endpoint (for example `https://example.com/wp-json/wp/v2/posts`). The request carries the query of the feed (number of posts, page number and the filters in the endpoint), your server's IP address, and the standard WordPress user agent, which contains your WordPress version and your site's address. It carries nothing about the visitor. Results are cached, for one hour by default, so most page views send no request.
+
+**What visitors' browsers send.** The cards link to the posts and show their featured images at the addresses the source site gives, which can be on that site or on a media host or CDN it uses. A visitor's browser loads those images directly, so the host of the images receives the visitor's IP address and the usual browser request headers, such as the user agent and the referring page.
+
+**Terms and privacy.** Each source site, and the host of its images, is run by its own owner under its own terms of use and privacy policy. Check them for every site you add, and mention the embedded content in your own privacy policy where your law asks for it.
 
 == Installation ==
 
