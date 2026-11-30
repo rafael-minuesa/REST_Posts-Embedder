@@ -216,7 +216,7 @@ function render_demo_notice() {
 		. esc_html__( 'Settings → REST Posts Embedder', 'rest-posts-embedder' )
 		. '</a>';
 
-	return '<div class="embed-posts-demo-notice" role="note">'
+	return '<div class="embed-posts-admin-notice" role="note">'
 		. '<p><strong>' . esc_html__( 'Demo feed.', 'rest-posts-embedder' ) . '</strong> '
 		. esc_html__( 'These sample posts come from ProWoos and are shown for demonstration only.', 'rest-posts-embedder' )
 		. '</p>'
@@ -225,7 +225,7 @@ function render_demo_notice() {
 			esc_html__( 'To show your own posts, add a feed source in %s and use the shortcode shown for it.', 'rest-posts-embedder' ),
 			$settings_link
 		) . '</p>'
-		. '<p class="embed-posts-demo-notice-meta">' . esc_html__( 'Only administrators see this notice.', 'rest-posts-embedder' ) . '</p>'
+		. '<p class="embed-posts-admin-notice-meta">' . esc_html__( 'Only administrators see this notice.', 'rest-posts-embedder' ) . '</p>'
 		. '</div>';
 }
 // self-hosted-build-only:end
@@ -248,7 +248,7 @@ function render_no_source_notice() {
 		. esc_html__( 'Settings → REST Posts Embedder', 'rest-posts-embedder' )
 		. '</a>';
 
-	return '<div class="embed-posts-demo-notice" role="note">'
+	return '<div class="embed-posts-admin-notice" role="note">'
 		. '<p><strong>' . esc_html__( 'No feed source yet.', 'rest-posts-embedder' ) . '</strong> '
 		. sprintf(
 			/* translators: %s: link to the plugin settings page. */
@@ -256,7 +256,7 @@ function render_no_source_notice() {
 			$settings_link
 		)
 		. '</p>'
-		. '<p class="embed-posts-demo-notice-meta">' . esc_html__( 'Only administrators see this notice.', 'rest-posts-embedder' ) . '</p>'
+		. '<p class="embed-posts-admin-notice-meta">' . esc_html__( 'Only administrators see this notice.', 'rest-posts-embedder' ) . '</p>'
 		. '</div>';
 }
 
@@ -556,6 +556,20 @@ function columns_style( $columns, $columns_tablet ) {
 }
 
 /**
+ * Record why a feed could not be fetched, on sites that have debugging on.
+ *
+ * @since 3.11.2
+ * @param string $message What failed. Endpoints in it have no query string.
+ * @return void
+ */
+function log_fetch_failure( $message ) {
+	if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
+		// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- Only with WP_DEBUG, so a site owner can see why a feed is empty.
+		error_log( $message );
+	}
+}
+
+/**
  * Fetch a single page of posts from a REST endpoint.
  *
  * @since 3.7.0
@@ -600,7 +614,7 @@ function fetch_posts_page( $endpoint, $count, $page ) {
 
 	if ( is_wp_error( $response ) ) {
 		$error_message = $response->get_error_message();
-		error_log( 'REST Posts Embedder Error: ' . $error_message . ' | Endpoint: ' . redact_url( $endpoint ) );
+		log_fetch_failure( 'REST Posts Embedder Error: ' . $error_message . ' | Endpoint: ' . redact_url( $endpoint ) );
 		$result['error'] = sprintf(
 			/* translators: %s: error message. */
 			esc_html__( 'Unable to fetch posts. Error: %s. Please check your endpoint URL in the plugin settings.', 'rest-posts-embedder' ),
@@ -616,7 +630,7 @@ function fetch_posts_page( $endpoint, $count, $page ) {
 		// rest_post_invalid_page_number. That is the normal end of a feed that
 		// shrank, not a fault, and anyone can trigger it, so it is not logged.
 		if ( ! ( 400 === $result['status'] && $page > 1 ) ) {
-			error_log( 'REST Posts Embedder HTTP Error: ' . $response_code . ' | Endpoint: ' . redact_url( $endpoint ) );
+			log_fetch_failure( 'REST Posts Embedder HTTP Error: ' . $response_code . ' | Endpoint: ' . redact_url( $endpoint ) );
 		}
 		$result['error'] = sprintf(
 			/* translators: %d: HTTP status code. */
@@ -629,7 +643,7 @@ function fetch_posts_page( $endpoint, $count, $page ) {
 	$remote_posts = json_decode( wp_remote_retrieve_body( $response ) );
 
 	if ( json_last_error() !== JSON_ERROR_NONE ) {
-		error_log( 'REST Posts Embedder JSON Error: ' . json_last_error_msg() );
+		log_fetch_failure( 'REST Posts Embedder JSON Error: ' . json_last_error_msg() );
 		$result['error'] = esc_html__( 'Unable to parse response from API. Invalid JSON received.', 'rest-posts-embedder' );
 		return $result;
 	}
@@ -1416,7 +1430,9 @@ function build_inline_css() {
 	// Add custom CSS if provided
 	$custom_css = get_option( 'rest_posts_embedder_custom_css', '' );
 	if ( ! empty( $custom_css ) ) {
-		$inline_css .= "\n\n/* Custom CSS */\n" . $custom_css;
+		// Stripped when saved, and again here: it is printed inside a style
+		// element.
+		$inline_css .= "\n\n/* Custom CSS */\n" . wp_strip_all_tags( $custom_css );
 	}
 
 	return $inline_css;

@@ -25,11 +25,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-// The plugin exists in two editions with different folder names, the
-// self-hosted one (restpostsembedder) and the wordpress.org one
-// (rest-posts-embedder). They share their code and settings, so only one can
-// run. When a copy is already running, this one stays out of the way: it
-// refuses to be activated and tells administrators what to do. Everything
+// A site can hold two copies of this plugin in different folders, for
+// example one installed from a zip next to one installed from the plugin
+// directory. They share their code and settings, so only one can run. When
+// a copy is already running, this one stays out of the way: it refuses to
+// be activated and tells administrators what to do. Everything
 // else lives in plugin.php, because PHP declares the functions of a file
 // before it runs the file's first line.
 if ( defined( 'REST_POSTS_EMBEDDER_FILE' ) ) {

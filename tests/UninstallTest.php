@@ -74,7 +74,6 @@ class UninstallTest extends WP_UnitTestCase {
 
     public function test_every_registered_setting_is_covered() {
         global $wp_registered_settings;
-        \RestPostsEmbedder\Admin\settings_init();
         \RestPostsEmbedder\Admin\styling_init();
         \RestPostsEmbedder\Admin\cache_init();
         $registered = array();

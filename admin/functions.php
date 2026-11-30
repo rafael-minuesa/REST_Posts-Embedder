@@ -900,35 +900,6 @@ function render_cache_management() {
 }
 
 /**
- * Register plugin settings and their sanitization callbacks.
- *
- * @since 1.0.0
- * @return void
- */
-function settings_init() {
-	register_setting(
-		'rest_posts_embedder_settings_group',
-		'rest_posts_embedder_endpoint',
-		array(
-			'type'              => 'string',
-			'sanitize_callback' => 'RestPostsEmbedder\\Admin\\sanitize_endpoint_url',
-			'default'           => '',
-		)
-	);
-
-	register_setting(
-		'rest_posts_embedder_settings_group',
-		'rest_posts_embedder_count',
-		array(
-			'type'              => 'number',
-			'sanitize_callback' => 'RestPostsEmbedder\\Admin\\sanitize_posts_count',
-			'default'           => REST_POSTS_EMBEDDER_DEFAULT_COUNT,
-		)
-	);
-}
-add_action( 'admin_init', 'RestPostsEmbedder\\Admin\\settings_init' );
-
-/**
  * Register styling settings.
  *
  * @since 3.0.1
@@ -1070,39 +1041,6 @@ function sanitize_layout_setting( $value ) {
  */
 function sanitize_cache_custom_hours( $value ) {
 	return max( 1, min( 168, absint( $value ) ) );
-}
-
-/**
- * Sanitize and validate the REST API endpoint URL.
- *
- * @since 2.8.1
- * @param string $value The endpoint URL to sanitize.
- * @return string The sanitized URL or default value if invalid.
- */
-function sanitize_endpoint_url( $value ) {
-	$url = esc_url_raw( $value );
-
-	if ( empty( $url ) ) {
-		add_settings_error(
-			'rest_posts_embedder_endpoint',
-			'invalid_url',
-			__( 'Error: Please enter a valid URL for the REST API endpoint.', 'rest-posts-embedder' ),
-			'error'
-		);
-		return get_option( 'rest_posts_embedder_endpoint', '' );
-	}
-
-	// Check if URL contains wp-json (WordPress REST API indicator)
-	if ( strpos( $url, 'wp-json' ) === false ) {
-		add_settings_error(
-			'rest_posts_embedder_endpoint',
-			'not_rest_api',
-			__( 'Warning: The URL does not appear to be a WordPress REST API endpoint. Make sure it contains "wp-json" and returns valid JSON data.', 'rest-posts-embedder' ),
-			'warning'
-		);
-	}
-
-	return $url;
 }
 
 /**
