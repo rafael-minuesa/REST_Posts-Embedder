@@ -97,7 +97,7 @@ Feeds are cached for one hour by default. Change the duration, or clear the cach
 = 3.11.0 =
 * A new install has no feed source and contacts no other site until you add one. Existing sites keep their sources.
 * A shortcode on a site without a feed source shows a notice to administrators and nothing to visitors.
-* Settings are stored under the plugin's own prefix. Existing settings are carried over by the update.
+* Settings are stored under the plugin's own prefix.
 * Text domain renamed to `rest-posts-embedder`.
 * Stricter escaping of post cards and sanitizing of the settings forms.
 
