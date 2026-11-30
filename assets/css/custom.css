@@ -246,7 +246,7 @@
 }
 
 /* Notice above a feed (shown to administrators only) */
-.embed-posts-demo-notice {
+.embed-posts-admin-notice {
     margin: 0 0 1em;
     padding: 0.75em 1em;
     border-left: 4px solid #dba617;
@@ -256,20 +256,20 @@
     line-height: 1.5;
 }
 
-.embed-posts-demo-notice p {
+.embed-posts-admin-notice p {
     margin: 0 0 0.4em;
 }
 
-.embed-posts-demo-notice p:last-child {
+.embed-posts-admin-notice p:last-child {
     margin-bottom: 0;
 }
 
-.embed-posts-demo-notice a {
+.embed-posts-admin-notice a {
     color: #2271b1;
     text-decoration: underline;
 }
 
-.embed-posts-demo-notice .embed-posts-demo-notice-meta {
+.embed-posts-admin-notice .embed-posts-admin-notice-meta {
     font-size: 0.9em;
     opacity: 0.75;
 }

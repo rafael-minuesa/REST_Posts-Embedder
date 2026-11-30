@@ -121,30 +121,32 @@ add_action( 'plugins_loaded', 'RestPostsEmbedder\\rest_posts_embedder_load_textd
 /**
  * Feed sources a site starts with before it has saved any.
  *
- * A site that already has the single endpoint of versions before 3.0 gets it
- * as its "Default Source". Any other site starts without a source: the plugin
- * contacts no other site until an administrator adds one.
+ * A site starts without a source: the plugin contacts no other site until
+ * an administrator adds one.
  *
  * @since 3.9.0
  * @since 3.11.0 No source by default.
  * @return array Sources keyed by ID.
  */
 function default_sources() {
+	// self-hosted-build-only:start
+	// A site that still has the single endpoint of versions before 3.0 gets
+	// it as its "Default Source".
 	$old_endpoint = get_option( 'rest_posts_embedder_endpoint', '' );
-	if ( ! is_string( $old_endpoint ) || '' === $old_endpoint ) {
-		return array();
+	if ( is_string( $old_endpoint ) && '' !== $old_endpoint ) {
+		return array(
+			'default' => array(
+				'id'             => 'default',
+				'name'           => __( 'Default Source', 'rest-posts-embedder' ),
+				'endpoint'       => $old_endpoint,
+				'count'          => get_option( 'rest_posts_embedder_count', REST_POSTS_EMBEDDER_DEFAULT_COUNT ),
+				'excerpt_length' => REST_POSTS_EMBEDDER_DEFAULT_EXCERPT_LENGTH,
+				'enabled'        => true,
+			),
+		);
 	}
-
-	return array(
-		'default' => array(
-			'id'             => 'default',
-			'name'           => __( 'Default Source', 'rest-posts-embedder' ),
-			'endpoint'       => $old_endpoint,
-			'count'          => get_option( 'rest_posts_embedder_count', REST_POSTS_EMBEDDER_DEFAULT_COUNT ),
-			'excerpt_length' => REST_POSTS_EMBEDDER_DEFAULT_EXCERPT_LENGTH,
-			'enabled'        => true,
-		),
-	);
+	// self-hosted-build-only:end
+	return array();
 }
 
 // self-hosted-build-only:start
@@ -252,29 +254,23 @@ function get_sources() {
 }
 
 /**
- * The current site's default endpoint, for a shortcode without a source.
- *
- * In the self-hosted build a stored endpoint of the sample feed counts only
- * while the site has an enabled source for it, so removing that source stops
- * every request to it.
+ * The endpoint of a shortcode that names neither a source nor an endpoint.
  *
  * @since 3.9.0
- * @since 3.11.0 Empty on a site where the option was never stored, instead
- *               of a sample feed.
- * @since 3.11.1 Empty when it is the sample feed and no enabled source uses it.
+ * @since 3.11.0 Empty on a site that stored none.
  * @return string Endpoint URL, or '' when the site has none.
  */
 function get_default_endpoint() {
-	$endpoint = get_option( 'rest_posts_embedder_endpoint', '' );
-	if ( ! is_string( $endpoint ) || '' === $endpoint ) {
-		return '';
-	}
 	// self-hosted-build-only:start
-	if ( Shortcodes\is_demo_endpoint( $endpoint ) && ! demo_feed_enabled() ) {
-		return '';
+	// A default endpoint is stored by versions before 3.0 and by the demo
+	// feed. The demo endpoint counts only while the site has an enabled
+	// source for it, so removing that source stops every request to it.
+	$endpoint = get_option( 'rest_posts_embedder_endpoint', '' );
+	if ( is_string( $endpoint ) && '' !== $endpoint && ( ! Shortcodes\is_demo_endpoint( $endpoint ) || demo_feed_enabled() ) ) {
+		return $endpoint;
 	}
 	// self-hosted-build-only:end
-	return $endpoint;
+	return '';
 }
 
 /**

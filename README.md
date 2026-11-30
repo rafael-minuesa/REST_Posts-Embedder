@@ -81,4 +81,4 @@ To move a site from the self-hosted edition to the wordpress.org edition:
 3. Install and activate the wordpress.org edition.
 4. Delete the self-hosted edition. The feed sources and settings stay.
 
-Shortcodes, blocks and feed sources work unchanged. A source that uses the ProWoos demo feed keeps working as an ordinary feed source.
+Blocks, feed sources and shortcodes with a `source` or `endpoint` attribute work unchanged. A source that uses the ProWoos demo feed keeps working as an ordinary feed source. The wordpress.org edition has no default endpoint, so a bare `[posts_embedder]` that showed the demo feed, or the single endpoint of versions before 3.0, shows nothing there: give it the `source` attribute of the feed it should show.
