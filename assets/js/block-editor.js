@@ -115,7 +115,10 @@
                     : __('A feed source set up in the plugin settings. Its number of posts is set there.', 'rest-posts-embedder'),
                 onChange: function (value) { setAttributes({ source: value }); }
             }),
-            data.settingsUrl ? el(ExternalLink, { href: data.settingsUrl }, __('Manage feed sources', 'rest-posts-embedder')) : null,
+            // In a block of its own, so it keeps a gap to the control below.
+            data.settingsUrl ? el('p', { style: { marginTop: 0, marginBottom: '16px' } },
+                el(ExternalLink, { href: data.settingsUrl }, __('Manage feed sources', 'rest-posts-embedder'))
+            ) : null,
             isLocal ? el(RangeControl, {
                 label: __('Number of posts', 'rest-posts-embedder'),
                 help: __('Per batch. "Load More" shows the next batch.', 'rest-posts-embedder'),
