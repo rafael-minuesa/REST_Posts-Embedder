@@ -1,7 +1,7 @@
 # Spanish (Spain) translation for REST Posts Embedder.
 msgid ""
 msgstr ""
-"Project-Id-Version: REST Posts Embedder 3.11.2\n"
+"Project-Id-Version: REST Posts Embedder 3.11.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/rest-posts-embedder\n"
 "POT-Creation-Date: 2026-11-30T10:41:47+00:00\n"
 "PO-Revision-Date: 2026-09-15 00:00+0000\n"

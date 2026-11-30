@@ -1,15 +1,15 @@
 === REST Posts Embedder ===
 Contributors: rafaelminuesa
 Donate link: https://prowoos.com/
-Tags: rest api, embed posts, posts grid, shortcode, load more
+Tags: rest api, embed posts, posts grid, shortcode, block
 Requires at least: 5.3
 Tested up to: 7.1
-Stable tag: 3.11.2
+Stable tag: 3.11.3
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Show posts from any WordPress site on your own site, using the WordPress REST API and a shortcode.
+Display posts from WordPress sites in a responsive grid. Save feed sources, embed them with a block or shortcode, and let readers load more posts.
 
 == Description ==
 
@@ -96,7 +96,17 @@ English and Spanish (es_ES). The Spanish translation covers everything visitors 
 
 Feeds are cached for one hour by default. Change the duration, or clear the cache, under Settings → REST Posts Embedder → Cache Management.
 
+== Screenshots ==
+
+1. The Grid layout displays featured images, excerpts and a Load More button.
+2. Choose a feed and adjust its display in the Posts Grid block with a live preview.
+3. Save a feed's REST API endpoint, batch size and layout, then copy its shortcode.
+
 == Changelog ==
+
+= 3.11.3 =
+* Posts Grid block: fixed the spacing under the "Manage feed sources" link in the sidebar.
+* Screenshots and a new short description in the readme.
 
 = 3.11.2 =
 * Failed feed requests are written to the error log only when WP_DEBUG is on.
