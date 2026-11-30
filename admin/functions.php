@@ -193,6 +193,26 @@ function handle_source_actions() {
 }
 
 /**
+ * Sanitize the Custom CSS setting when the Styling form is saved.
+ *
+ * WordPress lets only users with the edit_css capability write CSS (not the
+ * administrators of a site in a network, and nobody when
+ * DISALLOW_UNFILTERED_HTML is set). Such a user can save the other styling
+ * settings, and the CSS that is stored stays as it is.
+ *
+ * @since 3.11.1
+ * @param mixed $css Submitted CSS.
+ * @return string CSS to store.
+ */
+function sanitize_custom_css( $css ) {
+	if ( ! current_user_can( 'edit_css' ) ) {
+		$stored = get_option( 'rest_posts_embedder_custom_css', '' );
+		return is_string( $stored ) ? $stored : '';
+	}
+	return is_string( $css ) ? wp_strip_all_tags( $css ) : '';
+}
+
+/**
  * Handle cache clearing action.
  *
  * @since 2.9.0
@@ -783,7 +803,10 @@ function render_styling_settings() {
 						<textarea id="rest_posts_embedder_custom_css"
 								  name="rest_posts_embedder_custom_css"
 								  rows="10"
-								  class="large-text code"><?php echo esc_textarea( get_option( 'rest_posts_embedder_custom_css', '' ) ); ?></textarea>
+								  class="large-text code"<?php disabled( ! current_user_can( 'edit_css' ) ); ?>><?php echo esc_textarea( get_option( 'rest_posts_embedder_custom_css', '' ) ); ?></textarea>
+						<?php if ( ! current_user_can( 'edit_css' ) ) : ?>
+							<p class="description"><strong><?php esc_html_e( 'Your account is not allowed to edit CSS on this site, so this field cannot be changed. The other settings can.', 'rest-posts-embedder' ); ?></strong></p>
+						<?php endif; ?>
 						<p class="description">
 							<?php esc_html_e( 'Add your custom CSS here. It will be applied to all embedded posts. Do not include <style> tags.', 'rest-posts-embedder' ); ?>
 						</p>
@@ -987,7 +1010,7 @@ function styling_init() {
 		'rest_posts_embedder_custom_css',
 		array(
 			'type'              => 'string',
-			'sanitize_callback' => 'wp_strip_all_tags',
+			'sanitize_callback' => 'RestPostsEmbedder\\Admin\\sanitize_custom_css',
 			'default'           => '',
 		)
 	);
