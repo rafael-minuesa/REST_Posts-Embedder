@@ -169,6 +169,7 @@ function resolve_source_id( $sources, $requested ) {
 	return '';
 }
 
+// self-hosted-build-only:start
 /**
  * Whether an endpoint is the bundled ProWoos demo feed.
  *
@@ -227,6 +228,7 @@ function render_demo_notice() {
 		. '<p class="embed-posts-demo-notice-meta">' . esc_html__( 'Only administrators see this notice.', 'rest-posts-embedder' ) . '</p>'
 		. '</div>';
 }
+// self-hosted-build-only:end
 
 /**
  * Notice shown instead of a feed that has no endpoint, to administrators only.
@@ -362,11 +364,13 @@ function rest_posts_embedder( $atts = array() ) {
 	if ( ! $is_local && '' === $bound_source ) {
 		$bound_revision = $endpoint_given ? INLINE_ENDPOINT_REVISION : default_endpoint_revision();
 	}
+	// self-hosted-build-only:start
 	// Feeds still stored with the legacy demo endpoint (all languages) get the
 	// current demo endpoint (English only).
 	if ( is_demo_endpoint( $endpoint ) ) {
 		$endpoint = REST_POSTS_EMBEDDER_DEFAULT_ENDPOINT;
 	}
+	// self-hosted-build-only:end
 	$count = absint( $atts['count'] );
 	$count = ( $count > 0 && $count <= REST_POSTS_EMBEDDER_MAX_COUNT ) ? $count : REST_POSTS_EMBEDDER_DEFAULT_COUNT;
 
@@ -424,9 +428,15 @@ function rest_posts_embedder( $atts = array() ) {
 		return '<p>' . esc_html__( 'Invalid endpoint URL.', 'rest-posts-embedder' ) . '</p>';
 	}
 
-	// Administrators get a notice above the demo feed. Prepended to every
-	// return below, never cached.
-	$demo_notice = is_demo_endpoint( $endpoint ) ? render_demo_notice() : '';
+	// Notice for administrators, prepended to every return below and never
+	// cached.
+	$admin_notice = '';
+	// self-hosted-build-only:start
+	// Administrators get a notice above the demo feed.
+	if ( is_demo_endpoint( $endpoint ) ) {
+		$admin_notice = render_demo_notice();
+	}
+	// self-hosted-build-only:end
 
 	// Create a unique cache key. Includes excerpt length so changing it busts
 	// the cache, a schema version so older cached HTML (without the Load More
@@ -444,7 +454,7 @@ function rest_posts_embedder( $atts = array() ) {
 	// Try to get cached posts
 	$cached_posts = get_transient( $cache_key );
 	if ( false !== $cached_posts ) {
-		return $demo_notice . $cached_posts;
+		return $admin_notice . $cached_posts;
 	}
 
 	// Nothing cached, so a request is needed. Reject URLs WordPress considers
@@ -452,20 +462,20 @@ function rest_posts_embedder( $atts = array() ) {
 	// wp_safe_remote_get() applies the same check to the request and to every
 	// redirect; doing it here as well gives the visitor a clear message.
 	if ( ! wp_http_validate_url( $endpoint ) ) {
-		return $demo_notice . '<p>' . esc_html__( 'Invalid endpoint URL.', 'rest-posts-embedder' ) . '</p>';
+		return $admin_notice . '<p>' . esc_html__( 'Invalid endpoint URL.', 'rest-posts-embedder' ) . '</p>';
 	}
 
 	// Fetch the first page.
 	$fetch = fetch_posts_page( $endpoint, $count, 1 );
 	if ( ! empty( $fetch['error'] ) ) {
-		return $demo_notice . '<p>' . $fetch['error'] . '</p>';
+		return $admin_notice . '<p>' . $fetch['error'] . '</p>';
 	}
 
 	remember_page_bound( $endpoint, $count, $fetch['total_pages'], \RestPostsEmbedder\Admin\get_cache_expiration() );
 
 	$remote_posts = $fetch['posts'];
 	if ( empty( $remote_posts ) || ! is_array( $remote_posts ) ) {
-		return $demo_notice . '<p>' . esc_html__( 'No posts found.', 'rest-posts-embedder' ) . '</p>';
+		return $admin_notice . '<p>' . esc_html__( 'No posts found.', 'rest-posts-embedder' ) . '</p>';
 	}
 
 	// Render the grid.
@@ -496,7 +506,7 @@ function rest_posts_embedder( $atts = array() ) {
 	$cache_expiration = \RestPostsEmbedder\Admin\get_cache_expiration();
 	set_transient( $cache_key, $allposts, $cache_expiration );
 
-	return $demo_notice . $allposts;
+	return $admin_notice . $allposts;
 }
 
 /**
@@ -793,10 +803,15 @@ function is_load_more_context_current( $context ) {
 				// endpoint is the one the button was rendered with.
 				return default_endpoint_revision() === $revision;
 			}
+			// self-hosted-build-only:start
 			// A button from 3.11.0 or earlier, which did not record where its
 			// endpoint came from. One for the demo feed works only while the
 			// site still has the demo feed.
-			return ! is_demo_endpoint( $context['endpoint'] ) || \RestPostsEmbedder\demo_feed_enabled();
+			if ( is_demo_endpoint( $context['endpoint'] ) && ! \RestPostsEmbedder\demo_feed_enabled() ) {
+				return false;
+			}
+			// self-hosted-build-only:end
+			return true;
 		}
 		$source = isset( $sources[ $context['source'] ] ) ? $sources[ $context['source'] ] : null;
 		return is_array( $source )
@@ -805,7 +820,9 @@ function is_load_more_context_current( $context ) {
 			&& source_revision( $source ) === $context['revision'];
 	}
 
-	// Context from 3.8.0 or earlier.
+	// self-hosted-build-only:start
+	// Context from 3.8.0 or earlier. A wordpress.org install never ran those
+	// versions, and every context its build writes records a source.
 	$normalize = function ( $endpoint ) {
 		$endpoint = esc_url_raw( (string) $endpoint, array( 'http', 'https' ) );
 		return is_demo_endpoint( $endpoint ) ? REST_POSTS_EMBEDDER_DEFAULT_ENDPOINT : $endpoint;
@@ -821,7 +838,11 @@ function is_load_more_context_current( $context ) {
 			return true;
 		}
 	}
-	return $normalize( \RestPostsEmbedder\get_default_endpoint() ) === $endpoint;
+	if ( $normalize( \RestPostsEmbedder\get_default_endpoint() ) === $endpoint ) {
+		return true;
+	}
+	// self-hosted-build-only:end
+	return false;
 }
 
 /**

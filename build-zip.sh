@@ -5,6 +5,7 @@
 #   ./build-zip.sh           self-hosted build, with the prowoos.com update checker
 #                            → /tmp/restpostsembedder-X.Y.Z.zip
 #   ./build-zip.sh --wporg   wordpress.org build, without the update checker
+#                            and without the ProWoos demo feed
 #                            → /tmp/rest-posts-embedder-X.Y.Z-wporg.zip
 #
 # The self-hosted zip keeps restpostsembedder/restpostsembedder.php, the folder
@@ -87,11 +88,26 @@ if [[ "$FLAVOR" == "wporg" ]]; then
     # readme.txt is the wordpress.org readme; these two describe the
     # self-hosted build.
     rm "$STAGED/README.md" "$STAGED/CHANGELOG.md"
-    # The translation template names the main file.
-    sed -i "s/^#: restpostsembedder\.php/#: $WPORG_SLUG.php/" "$STAGED/languages/$WPORG_SLUG.pot"
+    # The translation template lists the strings and file names of the code
+    # that is left, so it is made again from the staged files.
+    command -v wp > /dev/null || { echo "Error: WP-CLI (wp) is needed to rebuild the translation template" >&2; exit 1; }
+    (cd "$STAGED" && wp i18n make-pot . "languages/$WPORG_SLUG.pot" --domain="$WPORG_SLUG" --slug="$WPORG_SLUG" > /dev/null)
+    # Translations of strings that are no longer in the code go too.
+    for PO in "$STAGED"/languages/*.po; do
+        msgmerge --quiet --no-fuzzy-matching --no-wrap -o "$PO.merged" "$PO" "$STAGED/languages/$WPORG_SLUG.pot"
+        msgattrib --translated --no-obsolete --no-wrap -o "$PO" "$PO.merged"
+        rm "$PO.merged"
+        msgfmt --check -o "${PO%.po}.mo" "$PO"
+    done
 
     if grep -rniE 'Update URI|update[-_]checker|self-hosted-build-only|update_plugins|plugins_api|rpe-updates|load_plugin_textdomain|embed_posts_|rpe_lm_|rest_posts_embedder_update_data' "$STAGED" --include='*.php'; then
         echo "Error: self-hosted code is left in the wordpress.org build (lines above)" >&2
+        exit 1
+    fi
+    # The demo feed is self-hosted only: no code, string or readme text of it,
+    # and no prowoos.com endpoint, may reach the wordpress.org build.
+    if grep -rniE 'demo[ _]feed|is_demo_endpoint|demo_notice\(|DEMO_ENDPOINT|REST_POSTS_EMBEDDER_DEFAULT_ENDPOINT|prowoos\.com/wp-json|ProWoos Demo' "$STAGED" --include='*.php' --include='*.js' --include='*.css' --include='*.pot' --include='*.po' --include='readme.txt'; then
+        echo "Error: the demo feed is left in the wordpress.org build (lines above)" >&2
         exit 1
     fi
 fi
