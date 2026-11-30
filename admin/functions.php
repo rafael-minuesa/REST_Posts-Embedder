@@ -93,6 +93,7 @@ function handle_source_actions() {
 		return;
 	}
 
+	// self-hosted-build-only:start
 	// Add the demo feed, on request only: the plugin contacts prowoos.com for
 	// it from then on.
 	if ( isset( $_POST['add_demo_feed'] ) ) {
@@ -103,6 +104,7 @@ function handle_source_actions() {
 		add_settings_error( 'rest_posts_embedder_messages', 'demo_feed_added', __( 'Demo feed added.', 'rest-posts-embedder' ), 'success' );
 		return;
 	}
+	// self-hosted-build-only:end
 
 	$sources = \RestPostsEmbedder\get_sources();
 
@@ -116,7 +118,9 @@ function handle_source_actions() {
 		if ( '' !== $source_id ) {
 			unset( $sources[ $source_id ] );
 			update_option( 'rest_posts_embedder_sources', $sources );
+			// self-hosted-build-only:start
 			\RestPostsEmbedder\forget_unused_demo_endpoint();
+			// self-hosted-build-only:end
 			add_settings_error(
 				'rest_posts_embedder_messages',
 				'source_deleted',
@@ -176,7 +180,9 @@ function handle_source_actions() {
 		);
 
 		update_option( 'rest_posts_embedder_sources', $sources );
+		// self-hosted-build-only:start
 		\RestPostsEmbedder\forget_unused_demo_endpoint();
+		// self-hosted-build-only:end
 		add_settings_error(
 			'rest_posts_embedder_messages',
 			'source_saved',
@@ -297,6 +303,7 @@ function settings_page_html() {
 function render_sources_list() {
 	$sources = \RestPostsEmbedder\get_sources();
 
+	// self-hosted-build-only:start
 	// Explain the demo feed while any part of the site still uses it.
 	$bare_shortcode_is_demo = \RestPostsEmbedder\Shortcodes\is_demo_endpoint( \RestPostsEmbedder\get_default_endpoint() );
 	$demo_in_use            = $bare_shortcode_is_demo;
@@ -305,6 +312,7 @@ function render_sources_list() {
 			$demo_in_use = true;
 		}
 	}
+	// self-hosted-build-only:end
 	?>
 	<div class="wrap">
 		<h2><?php esc_html_e( 'Manage Feed Sources', 'rest-posts-embedder' ); ?>
@@ -313,6 +321,7 @@ function render_sources_list() {
 			</a>
 		</h2>
 
+		<?php // self-hosted-build-only:start ?>
 		<?php if ( $demo_in_use ) : ?>
 			<div class="notice notice-warning inline" style="padding: 5px 15px;">
 				<h3><?php esc_html_e( 'About the Demo Feed', 'rest-posts-embedder' ); ?></h3>
@@ -353,6 +362,7 @@ function render_sources_list() {
 				</form>
 			</div>
 		<?php endif; ?>
+		<?php // self-hosted-build-only:end ?>
 
 		<div class="notice notice-info" style="padding: 15px;">
 			<h3><?php esc_html_e( 'How to Get Your REST API Endpoint URL', 'rest-posts-embedder' ); ?></h3>
@@ -409,9 +419,11 @@ function render_sources_list() {
 						<tr>
 							<td>
 								<strong><?php echo esc_html( $source['name'] ); ?></strong>
+								<?php // self-hosted-build-only:start ?>
 								<?php if ( \RestPostsEmbedder\Shortcodes\is_demo_endpoint( $source['endpoint'] ) ) : ?>
 									<span style="display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 3px; background: #dba617; color: #1d2327; font-size: 11px; line-height: 18px; font-weight: 600;"><?php esc_html_e( 'Demo', 'rest-posts-embedder' ); ?></span>
 								<?php endif; ?>
+								<?php // self-hosted-build-only:end ?>
 							</td>
 							<td><code><?php echo esc_html( $source['id'] ); ?></code></td>
 							<td><?php echo esc_html( strlen( $source['endpoint'] ) > 50 ? substr( $source['endpoint'], 0, 50 ) . '...' : $source['endpoint'] ); ?></td>
@@ -516,9 +528,11 @@ function render_source_form( $source_id ) {
 						<input type="url" id="source_endpoint" name="source_endpoint" value="<?php echo esc_attr( $source['endpoint'] ); ?>"
 							   class="large-text" required>
 						<p class="description"><?php esc_html_e( 'Full REST API endpoint URL (e.g., https://example.com/wp-json/wp/v2/posts?_embed)', 'rest-posts-embedder' ); ?></p>
+						<?php // self-hosted-build-only:start ?>
 						<?php if ( ! $is_new && \RestPostsEmbedder\Shortcodes\is_demo_endpoint( $source['endpoint'] ) ) : ?>
 							<p class="description"><strong><?php esc_html_e( 'This is the ProWoos demo feed. Replace it with the endpoint of the site whose posts you want to show.', 'rest-posts-embedder' ); ?></strong></p>
 						<?php endif; ?>
+						<?php // self-hosted-build-only:end ?>
 					</td>
 				</tr>
 				<tr>

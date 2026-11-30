@@ -29,6 +29,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 if ( ! defined( 'REST_POSTS_EMBEDDER_VERSION' ) ) {
 	define( 'REST_POSTS_EMBEDDER_VERSION', '3.11.0' );
 }
+// self-hosted-build-only:start
+// The wordpress.org build has no demo feed: it contacts only the sites an
+// administrator enters as feed sources.
 // Demo feed of English ProWoos posts (prowoos.com filters by language with
 // ?lang=). Since 3.11.0 a site uses it only after an administrator adds it
 // with the "Add the demo feed" button; sites that had it before keep it.
@@ -42,6 +45,7 @@ if ( ! defined( 'REST_POSTS_EMBEDDER_DEFAULT_ENDPOINT' ) ) {
 if ( ! defined( 'REST_POSTS_EMBEDDER_LEGACY_DEMO_ENDPOINT' ) ) {
 	define( 'REST_POSTS_EMBEDDER_LEGACY_DEMO_ENDPOINT', 'https://prowoos.com/wp-json/wp/v2/posts?_embed' );
 }
+// self-hosted-build-only:end
 if ( ! defined( 'REST_POSTS_EMBEDDER_DEFAULT_COUNT' ) ) {
 	define( 'REST_POSTS_EMBEDDER_DEFAULT_COUNT', 5 );
 }
@@ -137,7 +141,7 @@ add_action( 'plugins_loaded', 'RestPostsEmbedder\\rest_posts_embedder_load_textd
  * contacts no other site until an administrator adds one.
  *
  * @since 3.9.0
- * @since 3.11.0 No demo feed by default.
+ * @since 3.11.0 No source by default.
  * @return array Sources keyed by ID.
  */
 function default_sources() {
@@ -158,6 +162,7 @@ function default_sources() {
 	);
 }
 
+// self-hosted-build-only:start
 /**
  * Add the ProWoos demo feed to this site, on an administrator's request.
  *
@@ -239,6 +244,7 @@ function forget_unused_demo_endpoint() {
 	}
 	delete_option( 'rest_posts_embedder_endpoint' );
 }
+// self-hosted-build-only:end
 
 /**
  * The current site's feed sources.
@@ -263,13 +269,14 @@ function get_sources() {
 /**
  * The current site's default endpoint, for a shortcode without a source.
  *
- * A stored demo endpoint counts only while the site has an enabled demo feed
- * source, so removing that source stops every request to the demo site.
+ * In the self-hosted build a stored endpoint of the sample feed counts only
+ * while the site has an enabled source for it, so removing that source stops
+ * every request to it.
  *
  * @since 3.9.0
  * @since 3.11.0 Empty on a site where the option was never stored, instead
- *               of the demo feed.
- * @since 3.11.1 Empty when it is the demo feed and no enabled source uses it.
+ *               of a sample feed.
+ * @since 3.11.1 Empty when it is the sample feed and no enabled source uses it.
  * @return string Endpoint URL, or '' when the site has none.
  */
 function get_default_endpoint() {
@@ -277,9 +284,11 @@ function get_default_endpoint() {
 	if ( ! is_string( $endpoint ) || '' === $endpoint ) {
 		return '';
 	}
+	// self-hosted-build-only:start
 	if ( Shortcodes\is_demo_endpoint( $endpoint ) && ! demo_feed_enabled() ) {
 		return '';
 	}
+	// self-hosted-build-only:end
 	return $endpoint;
 }
 
@@ -300,7 +309,7 @@ function rest_posts_embedder_activate() {
 	}
 
 	// Keep old options for backward compatibility. No default endpoint is
-	// stored: see add_demo_feed().
+	// stored.
 	if ( ! get_option( 'rest_posts_embedder_count' ) ) {
 		add_option( 'rest_posts_embedder_count', REST_POSTS_EMBEDDER_DEFAULT_COUNT );
 	}
