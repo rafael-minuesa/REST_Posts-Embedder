@@ -106,7 +106,7 @@ if [[ "$FLAVOR" == "wporg" ]]; then
     fi
     # The demo feed is self-hosted only: no code, string or readme text of it,
     # and no prowoos.com endpoint, may reach the wordpress.org build.
-    if grep -rniE 'demo[ _]feed|is_demo_endpoint|demo_notice\(|DEMO_ENDPOINT|REST_POSTS_EMBEDDER_DEFAULT_ENDPOINT|prowoos\.com/wp-json|ProWoos Demo' "$STAGED" --include='*.php' --include='*.js' --include='*.css' --include='*.pot' --include='*.po' --include='readme.txt'; then
+    if grep -rniE 'demo[ _]feed|is_demo_endpoint|demo_notice\(|DEMO_ENDPOINT|REST_POSTS_EMBEDDER_DEFAULT_ENDPOINT|prowoos\.com/wp-json|ProWoos Demo' "$STAGED" --include='*.php' --include='*.js' --include='*.css' --include='*.pot' --include='*.po' --include='*.json' --include='readme.txt'; then
         echo "Error: the demo feed is left in the wordpress.org build (lines above)" >&2
         exit 1
     fi
