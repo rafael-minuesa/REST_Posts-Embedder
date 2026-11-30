@@ -98,12 +98,16 @@ class LayoutTest extends WP_Ajax_UnitTestCase {
         );
     }
 
-    public function test_classic_button_keeps_its_3_9_0_token_and_context() {
+    public function test_classic_button_has_no_layout_in_its_token_and_context() {
+        // Since 3.11.1 the feed of the shortcode without a source records the
+        // site's default endpoint as its revision. Buttons rendered before
+        // keep their stored context.
+        $revision = 'default:' . md5(self::ENDPOINT);
         $html = do_shortcode('[posts_embedder]');
         $token = $this->token($html);
-        $this->assertSame(md5('v3_||' . self::ENDPOINT . '|2|40'), $token);
+        $this->assertSame(md5('v3_|' . $revision . '|' . self::ENDPOINT . '|2|40'), $token);
         $this->assertSame(
-            array('endpoint' => self::ENDPOINT, 'count' => 2, 'excerpt_length' => 40, 'source' => '', 'revision' => ''),
+            array('endpoint' => self::ENDPOINT, 'count' => 2, 'excerpt_length' => 40, 'source' => '', 'revision' => $revision),
             get_option('rest_posts_embedder_lm_' . $token)
         );
     }

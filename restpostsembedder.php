@@ -199,6 +199,48 @@ function add_demo_feed() {
 }
 
 /**
+ * Whether this site shows the ProWoos demo feed: it has an enabled feed
+ * source that fetches the demo endpoint.
+ *
+ * Deleting that source, disabling it or pointing it at another site ends the
+ * site's use of the demo feed everywhere, see get_default_endpoint().
+ *
+ * @since 3.11.1
+ * @return bool
+ */
+function demo_feed_enabled() {
+	foreach ( get_sources() as $source ) {
+		if ( is_array( $source ) && ! empty( $source['enabled'] ) && isset( $source['endpoint'] ) && Shortcodes\is_demo_endpoint( $source['endpoint'] ) ) {
+			return true;
+		}
+	}
+	return false;
+}
+
+/**
+ * Remove the stored default endpoint when it is the demo feed and no feed
+ * source uses the demo feed any more.
+ *
+ * Called after the sources change. A demo source that is only disabled keeps
+ * the stored endpoint, so enabling it again restores the feed of the
+ * shortcode without a source.
+ *
+ * @since 3.11.1
+ * @return void
+ */
+function forget_unused_demo_endpoint() {
+	if ( ! Shortcodes\is_demo_endpoint( get_option( 'rest_posts_embedder_endpoint', '' ) ) ) {
+		return;
+	}
+	foreach ( get_sources() as $source ) {
+		if ( is_array( $source ) && isset( $source['endpoint'] ) && Shortcodes\is_demo_endpoint( $source['endpoint'] ) ) {
+			return;
+		}
+	}
+	delete_option( 'rest_posts_embedder_endpoint' );
+}
+
+/**
  * The current site's feed sources.
  *
  * Activation stores the defaults for the site it runs on only. On a
@@ -221,14 +263,24 @@ function get_sources() {
 /**
  * The current site's default endpoint, for a shortcode without a source.
  *
+ * A stored demo endpoint counts only while the site has an enabled demo feed
+ * source, so removing that source stops every request to the demo site.
+ *
  * @since 3.9.0
  * @since 3.11.0 Empty on a site where the option was never stored, instead
  *               of the demo feed.
+ * @since 3.11.1 Empty when it is the demo feed and no enabled source uses it.
  * @return string Endpoint URL, or '' when the site has none.
  */
 function get_default_endpoint() {
 	$endpoint = get_option( 'rest_posts_embedder_endpoint', '' );
-	return is_string( $endpoint ) ? $endpoint : '';
+	if ( ! is_string( $endpoint ) || '' === $endpoint ) {
+		return '';
+	}
+	if ( Shortcodes\is_demo_endpoint( $endpoint ) && ! demo_feed_enabled() ) {
+		return '';
+	}
+	return $endpoint;
 }
 
 /**
@@ -240,7 +292,10 @@ function get_default_endpoint() {
  * @return void
  */
 function rest_posts_embedder_activate() {
-	if ( empty( get_option( 'rest_posts_embedder_sources', array() ) ) ) {
+	// Only a site that never stored its sources gets the defaults. An empty
+	// list is a site that deleted them all, and it stays empty.
+	$stored_sources = get_option( 'rest_posts_embedder_sources', null );
+	if ( null === $stored_sources || false === $stored_sources ) {
 		update_option( 'rest_posts_embedder_sources', default_sources() );
 	}
 

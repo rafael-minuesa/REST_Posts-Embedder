@@ -129,7 +129,7 @@ class LoadMoreTest extends WP_Ajax_UnitTestCase {
             $match
         ));
         $this->assertSame(
-            array('endpoint' => self::ENDPOINT, 'count' => 2, 'excerpt_length' => 200, 'source' => '', 'revision' => ''),
+            array('endpoint' => self::ENDPOINT, 'count' => 2, 'excerpt_length' => 200, 'source' => '', 'revision' => 'default:' . md5(self::ENDPOINT)),
             get_option('rest_posts_embedder_lm_' . $match[1])
         );
 
@@ -433,6 +433,49 @@ class LoadMoreTest extends WP_Ajax_UnitTestCase {
         $this->assertTrue(\RestPostsEmbedder\Shortcodes\is_load_more_context_current(
             array('endpoint' => REST_POSTS_EMBEDDER_LEGACY_DEMO_ENDPOINT, 'count' => 5, 'excerpt_length' => 200)
         ));
+    }
+
+    public function test_button_of_the_bare_shortcode_expires_when_the_demo_feed_is_removed() {
+        delete_option('rest_posts_embedder_sources');
+        delete_option('rest_posts_embedder_endpoint');
+        \RestPostsEmbedder\add_demo_feed();
+        add_filter('rest_posts_embedder_endpoint', function ($endpoint) {
+            return REST_POSTS_EMBEDDER_DEFAULT_ENDPOINT === $endpoint ? self::ENDPOINT : $endpoint;
+        });
+        $token = $this->rendered_token();
+        $context = get_option('rest_posts_embedder_lm_' . $token);
+        $this->assertSame('', $context['source']);
+        $this->assertSame('default:' . md5(REST_POSTS_EMBEDDER_DEFAULT_ENDPOINT), $context['revision']);
+        $this->assertTrue($this->load_more(array('token' => $token, 'page' => '2'))['success']);
+        $this->requests = array();
+
+        // The administrator deletes the demo source.
+        update_option('rest_posts_embedder_sources', array());
+        $this->assert_expired($token);
+
+        // A button rendered by 3.11.0 did not record where its endpoint came from.
+        $this->assertFalse(\RestPostsEmbedder\Shortcodes\is_load_more_context_current(
+            array('endpoint' => REST_POSTS_EMBEDDER_DEFAULT_ENDPOINT, 'count' => 5, 'excerpt_length' => 200, 'source' => '', 'revision' => '')
+        ));
+        $this->assertTrue(\RestPostsEmbedder\Shortcodes\is_load_more_context_current(
+            array('endpoint' => self::ENDPOINT, 'count' => 5, 'excerpt_length' => 200, 'source' => '', 'revision' => '')
+        ));
+    }
+
+    public function test_button_of_the_bare_shortcode_expires_when_the_default_endpoint_changes() {
+        $token = $this->rendered_token();
+        $this->assertTrue($this->load_more(array('token' => $token, 'page' => '2'))['success']);
+        $this->requests = array();
+        update_option('rest_posts_embedder_endpoint', 'https://93.184.216.34/moved/wp-json/wp/v2/posts');
+        $this->assert_expired($token);
+    }
+
+    public function test_button_of_an_inline_endpoint_does_not_depend_on_the_site_default() {
+        $html = do_shortcode('[posts_embedder endpoint="' . self::ENDPOINT . '"]');
+        $this->assertSame(1, preg_match('/data-token="([^"]*)"/', $html, $match), 'Load More button missing.');
+        $this->assertSame('inline', get_option('rest_posts_embedder_lm_' . $match[1])['revision']);
+        delete_option('rest_posts_embedder_endpoint');
+        $this->assertTrue($this->load_more(array('token' => $match[1], 'page' => '2'))['success']);
     }
 
     /** @dataProvider logged_failures */
