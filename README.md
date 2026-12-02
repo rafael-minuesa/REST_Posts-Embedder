@@ -4,7 +4,7 @@
 # REST_Posts-Embedder
 Show posts from any WordPress site on your own site, using the WordPress REST API and a shortcode.
 
-Requires WordPress 5.3+ and PHP 7.4+. Tested up to WordPress 7.1.
+Requires WordPress 5.3+ and PHP 7.4+. Tested up to WordPress 7.2.
 
 ## Demo feed
 
