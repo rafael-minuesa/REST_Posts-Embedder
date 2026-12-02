@@ -70,6 +70,8 @@ if [[ "$FLAVOR" == "wporg" ]]; then
     # another server: drop the update checker, the block that loads it and the
     # Update URI header.
     rm "$STAGED/includes/class-update-checker.php"
+    # The [prowoos_posts_grid] alias is for sites that update from prowoos.com.
+    rm "$STAGED/shortcodes/posts-grid-alias.php"
     rmdir "$STAGED/includes" 2>/dev/null || true
     sed -i '/^ \* Update URI: /d' "$STAGED/restpostsembedder.php"
     # wordpress.org expects the main file to carry the name of the folder.
@@ -92,16 +94,30 @@ if [[ "$FLAVOR" == "wporg" ]]; then
     # that is left, so it is made again from the staged files.
     command -v wp > /dev/null || { echo "Error: WP-CLI (wp) is needed to rebuild the translation template" >&2; exit 1; }
     (cd "$STAGED" && wp i18n make-pot . "languages/$WPORG_SLUG.pot" --domain="$WPORG_SLUG" --slug="$WPORG_SLUG" > /dev/null)
-    # Translations of strings that are no longer in the code go too.
-    for PO in "$STAGED"/languages/*.po; do
-        msgmerge --quiet --no-fuzzy-matching --no-wrap -o "$PO.merged" "$PO" "$STAGED/languages/$WPORG_SLUG.pot"
-        msgattrib --translated --no-obsolete --no-wrap -o "$PO" "$PO.merged"
-        rm "$PO.merged"
-        msgfmt --check -o "${PO%.po}.mo" "$PO"
-    done
+    # wordpress.org serves translations from translate.wordpress.org and does
+    # not accept translation files in the plugin: only the template stays.
+    find "$STAGED/languages" -type f ! -name "$WPORG_SLUG.pot" -delete
 
     if grep -rniE 'Update URI|update[-_]checker|self-hosted-build-only|update_plugins|plugins_api|rpe-updates|load_plugin_textdomain|embed_posts_|rpe_lm_|rest_posts_embedder_update_data' "$STAGED" --include='*.php'; then
         echo "Error: self-hosted code is left in the wordpress.org build (lines above)" >&2
+        exit 1
+    fi
+    # wordpress.org does not accept a field that stores CSS, a shortcode
+    # without the plugin's prefix, or translation files.
+    if grep -rnE "Custom CSS|sanitize_custom_css|get_option\( 'rest_posts_embedder_custom_css'|prowoos_posts_grid|posts_grid_alias" "$STAGED" --include='*.php' --include='*.js' --include='*.pot'; then
+        echo "Error: Custom CSS or the Posts Grid alias is left in the wordpress.org build (lines above)" >&2
+        exit 1
+    fi
+    if grep -rnE "add_shortcode\(" "$STAGED" --include='*.php' | grep -v "add_shortcode( 'rest_posts_embedder'"; then
+        echo "Error: a shortcode without the rest_posts_embedder prefix is left in the wordpress.org build (lines above)" >&2
+        exit 1
+    fi
+    if grep -rnE '\[posts_embedder' "$STAGED"; then
+        echo "Error: the old shortcode name is left in the wordpress.org build (lines above)" >&2
+        exit 1
+    fi
+    if find "$STAGED" -type f \( -name '*.po' -o -name '*.mo' -o -name '*.l10n.php' -o -path '*/languages/*.json' \) | grep .; then
+        echo "Error: translation files are left in the wordpress.org build (files above)" >&2
         exit 1
     fi
     # The demo feed is self-hosted only: no code, string or readme text of it,

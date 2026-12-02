@@ -89,7 +89,7 @@ class LayoutTest extends WP_Ajax_UnitTestCase {
         // Captured from 3.9.0; the container gained only its layout class.
         $this->assertSame(
             file_get_contents(__DIR__ . '/fixtures/classic-feed.html'),
-            do_shortcode('[posts_embedder]')
+            do_shortcode('[rest_posts_embedder]')
         );
         $posts = json_decode(file_get_contents(__DIR__ . '/fixtures/feed.json'));
         $this->assertSame(
@@ -103,7 +103,7 @@ class LayoutTest extends WP_Ajax_UnitTestCase {
         // site's default endpoint as its revision. Buttons rendered before
         // keep their stored context.
         $revision = 'default:' . md5(self::ENDPOINT);
-        $html = do_shortcode('[posts_embedder]');
+        $html = do_shortcode('[rest_posts_embedder]');
         $token = $this->token($html);
         $this->assertSame(md5('v3_|' . $revision . '|' . self::ENDPOINT . '|2|40'), $token);
         $this->assertSame(
@@ -122,7 +122,7 @@ class LayoutTest extends WP_Ajax_UnitTestCase {
         $this->register_test_layout();
         update_option('rest_posts_embedder_layout', $site);
         $this->save_source($source);
-        $html = do_shortcode('[posts_embedder source="my-feed" layout="' . $attribute . '"]');
+        $html = do_shortcode('[rest_posts_embedder source="my-feed" layout="' . $attribute . '"]');
         $this->assertStringContainsString('embed-posts-layout-' . $expected . '"', $html);
         $this->assertSame('test' === $expected ? 2 : 0, substr_count($html, 'class="test-card"'));
     }
@@ -142,7 +142,7 @@ class LayoutTest extends WP_Ajax_UnitTestCase {
 
     public function test_template_receives_card_data_and_nothing_else() {
         $this->register_test_layout();
-        $html = do_shortcode('[posts_embedder layout="test"]');
+        $html = do_shortcode('[rest_posts_embedder layout="test"]');
         $this->assertStringContainsString('data-scope="template,card"', $html, 'Only $card (and the path) may be in scope.');
         $this->assertStringContainsString('<h4>Caf&eacute; &amp; &lt;em&gt;tips&lt;/em&gt;</h4>', $html);
         $this->assertStringContainsString('<time data-ts="1772965800">8th of March 2026</time>', $html);
@@ -157,19 +157,19 @@ class LayoutTest extends WP_Ajax_UnitTestCase {
 
     public function test_each_layout_is_cached_separately() {
         $this->register_test_layout();
-        $classic = do_shortcode('[posts_embedder]');
-        $test = do_shortcode('[posts_embedder layout="test"]');
+        $classic = do_shortcode('[rest_posts_embedder]');
+        $test = do_shortcode('[rest_posts_embedder layout="test"]');
         $this->assertNotSame($classic, $test);
         $this->assertSame(2, $this->requests);
-        $this->assertSame($test, do_shortcode('[posts_embedder layout="test"]'));
-        $this->assertSame($classic, do_shortcode('[posts_embedder]'));
+        $this->assertSame($test, do_shortcode('[rest_posts_embedder layout="test"]'));
+        $this->assertSame($classic, do_shortcode('[rest_posts_embedder]'));
         $this->assertSame(2, $this->requests);
     }
 
     public function test_load_more_appends_posts_in_the_feed_layout() {
         $this->register_test_layout();
-        $classic_token = $this->token(do_shortcode('[posts_embedder]'));
-        $token = $this->token(do_shortcode('[posts_embedder layout="test"]'));
+        $classic_token = $this->token(do_shortcode('[rest_posts_embedder]'));
+        $token = $this->token(do_shortcode('[rest_posts_embedder layout="test"]'));
         $this->assertNotSame($classic_token, $token);
         $this->assertSame('test', get_option('rest_posts_embedder_lm_' . $token)['layout']);
 
@@ -185,7 +185,7 @@ class LayoutTest extends WP_Ajax_UnitTestCase {
 
     public function test_button_of_an_unregistered_layout_falls_back_to_the_site_layout() {
         $this->register_test_layout();
-        $token = $this->token(do_shortcode('[posts_embedder layout="test"]'));
+        $token = $this->token(do_shortcode('[rest_posts_embedder layout="test"]'));
         remove_all_filters('rest_posts_embedder_layouts');
 
         $response = $this->load_more($token);
@@ -199,7 +199,7 @@ class LayoutTest extends WP_Ajax_UnitTestCase {
             return $layouts;
         });
         $this->assertSame(array('classic'), array_keys(get_layouts()));
-        $this->assertStringContainsString('<article class="embed-posts">', do_shortcode('[posts_embedder layout="bad"]'));
+        $this->assertStringContainsString('<article class="embed-posts">', do_shortcode('[rest_posts_embedder layout="bad"]'));
     }
 
     public static function broken_registrations() {
@@ -229,7 +229,7 @@ class LayoutTest extends WP_Ajax_UnitTestCase {
             $seen[] = $layout;
             return $html;
         }, 10, 3);
-        do_shortcode('[posts_embedder layout="test"]');
+        do_shortcode('[rest_posts_embedder layout="test"]');
         $this->assertSame(array('test', 'test'), $seen);
     }
 

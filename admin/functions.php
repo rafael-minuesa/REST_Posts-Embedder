@@ -192,6 +192,7 @@ function handle_source_actions() {
 	}
 }
 
+// self-hosted-build-only:start
 /**
  * Sanitize the Custom CSS setting when the Styling form is saved.
  *
@@ -211,6 +212,7 @@ function sanitize_custom_css( $css ) {
 	}
 	return is_string( $css ) ? wp_strip_all_tags( $css ) : '';
 }
+// self-hosted-build-only:end
 
 /**
  * Handle cache clearing action.
@@ -355,7 +357,7 @@ function render_sources_list() {
 						printf(
 							/* translators: %s: example shortcode. */
 							esc_html__( 'Place the shortcode shown for that source on any page, for example %s.', 'rest-posts-embedder' ),
-							'<code>[posts_embedder source="your-source-id"]</code>'
+							'<code>[rest_posts_embedder source="your-source-id"]</code>'
 						);
 					?>
 						</li>
@@ -366,7 +368,7 @@ function render_sources_list() {
 						printf(
 							/* translators: %s: the shortcode without attributes. */
 							esc_html__( 'The shortcode without a source, %s, always shows the demo feed.', 'rest-posts-embedder' ),
-							'<code>[posts_embedder]</code>'
+							'<code>[rest_posts_embedder]</code>'
 						);
 					?>
 						</p>
@@ -407,13 +409,13 @@ function render_sources_list() {
 		</div>
 
 		<p><?php esc_html_e( 'Configure multiple REST API feed sources. Use the source ID in your shortcode to display posts from different sources.', 'rest-posts-embedder' ); ?></p>
-		<p><strong><?php esc_html_e( 'Example:', 'rest-posts-embedder' ); ?></strong> <code>[posts_embedder source="source-id"]</code></p>
+		<p><strong><?php esc_html_e( 'Example:', 'rest-posts-embedder' ); ?></strong> <code>[rest_posts_embedder source="source-id"]</code></p>
 		<p>
 		<?php
 			printf(
 				/* translators: 1: shortcode for this site's posts, 2: list of attributes. */
 				esc_html__( 'To show posts from this site, no source is needed: use %1$s. It accepts %2$s.', 'rest-posts-embedder' ),
-				'<code>[posts_embedder source="this-site"]</code>',
+				'<code>[rest_posts_embedder source="this-site"]</code>',
 				'<code>category</code>, <code>tag</code>, <code>orderby</code>, <code>order</code>, <code>offset</code>'
 			);
 		?>
@@ -631,7 +633,7 @@ function render_source_form( $source_id ) {
 
 			<?php if ( ! $is_new ) : ?>
 				<p><strong><?php esc_html_e( 'Shortcode:', 'rest-posts-embedder' ); ?></strong>
-				   <code>[posts_embedder source="<?php echo esc_attr( $source['id'] ); ?>"]</code></p>
+				   <code>[rest_posts_embedder source="<?php echo esc_attr( $source['id'] ); ?>"]</code></p>
 			<?php endif; ?>
 
 			<p class="submit">
@@ -795,6 +797,7 @@ function render_styling_settings() {
 						</p>
 					</td>
 				</tr>
+				<?php // self-hosted-build-only:start ?>
 				<tr valign="top">
 					<th scope="row">
 						<label for="rest_posts_embedder_custom_css"><?php esc_html_e( 'Custom CSS', 'rest-posts-embedder' ); ?></label>
@@ -817,6 +820,7 @@ function render_styling_settings() {
 						</p>
 					</td>
 				</tr>
+				<?php // self-hosted-build-only:end ?>
 			</table>
 			<?php submit_button( esc_html__( 'Save Styling Settings', 'rest-posts-embedder' ) ); ?>
 		</form>
@@ -976,6 +980,7 @@ function styling_init() {
 		)
 	);
 
+	// self-hosted-build-only:start
 	register_setting(
 		'rest_posts_embedder_styling_group',
 		'rest_posts_embedder_custom_css',
@@ -985,6 +990,7 @@ function styling_init() {
 			'default'           => '',
 		)
 	);
+	// self-hosted-build-only:end
 }
 add_action( 'admin_init', 'RestPostsEmbedder\\Admin\\styling_init' );
 

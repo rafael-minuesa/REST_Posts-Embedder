@@ -59,11 +59,16 @@ class ShortcodeTest extends WP_UnitTestCase {
         return $query;
     }
 
+    public function test_the_name_before_3_12_renders_the_same_feed() {
+        $this->assertSame(do_shortcode('[rest_posts_embedder]'), do_shortcode('[posts_embedder]'));
+        $this->assertStringContainsString('<h3>A remote post</h3>', do_shortcode('[posts_embedder]'));
+    }
+
     public function test_registered_shortcode_uses_defaults_and_caches_success() {
-        $html = do_shortcode('[posts_embedder]');
+        $html = do_shortcode('[rest_posts_embedder]');
         $this->assertStringContainsString('<h3>A remote post</h3>', $html);
         $this->assertStringContainsString('<p>Alpha beta gamma delta.</p>', $html);
-        $this->assertSame($html, do_shortcode('[posts_embedder]'));
+        $this->assertSame($html, do_shortcode('[rest_posts_embedder]'));
         $this->assertSame(array('per_page' => '5', 'page' => '1', '_embed' => '1'), $this->request_query());
         $this->assertTrue($this->requests[0]['args']['reject_unsafe_urls']);
         $this->assertTrue($this->requests[0]['args']['sslverify']);
@@ -72,7 +77,7 @@ class ShortcodeTest extends WP_UnitTestCase {
 
     /** @dataProvider counts */
     public function test_shortcode_sanitizes_count($raw, $expected) {
-        do_shortcode('[posts_embedder count="' . $raw . '"]');
+        do_shortcode('[rest_posts_embedder count="' . $raw . '"]');
         $this->assertSame((string) $expected, $this->request_query()['per_page']);
     }
 
@@ -120,19 +125,19 @@ class ShortcodeTest extends WP_UnitTestCase {
             'name' => 'My feed', 'enabled' => true, 'endpoint' => self::ENDPOINT,
             'count' => '7', 'excerpt_length' => 10,
         )));
-        $html = do_shortcode('[posts_embedder source="MY-FEED!" endpoint="javascript:alert(1)" count="19"]');
+        $html = do_shortcode('[rest_posts_embedder source="MY-FEED!" endpoint="javascript:alert(1)" count="19"]');
         $this->assertSame('7', $this->request_query()['per_page']);
         $this->assertStringContainsString('<p>Alpha…</p>', $html);
-        $overridden = do_shortcode('[posts_embedder source="my-feed" excerpt_length="0"]');
+        $overridden = do_shortcode('[rest_posts_embedder source="my-feed" excerpt_length="0"]');
         $this->assertStringContainsString('<p>Alpha beta gamma delta.</p>', $overridden);
     }
 
     public function test_unknown_and_disabled_sources_do_not_fetch() {
-        $this->assertStringContainsString('Feed source &quot;missing&quot; not found.', do_shortcode('[posts_embedder source="MISSING!"]'));
+        $this->assertStringContainsString('Feed source &quot;missing&quot; not found.', do_shortcode('[rest_posts_embedder source="MISSING!"]'));
         update_option('rest_posts_embedder_sources', array('disabled' => array(
             'name' => '<script>alert(1)</script>', 'enabled' => false,
         )));
-        $html = do_shortcode('[posts_embedder source="disabled"]');
+        $html = do_shortcode('[rest_posts_embedder source="disabled"]');
         $this->assertStringContainsString('&lt;script&gt;alert(1)&lt;/script&gt;', $html);
         $this->assertStringNotContainsString('<script>', $html);
         $this->assertCount(0, $this->requests);
@@ -176,7 +181,7 @@ class ShortcodeTest extends WP_UnitTestCase {
             )),
         );
         $this->response = $this->response_for(array($post));
-        $html = do_shortcode('[posts_embedder]');
+        $html = do_shortcode('[rest_posts_embedder]');
         $this->assertStringContainsString('&lt;script&gt;', $html);
         $this->assertStringContainsString('&lt;img src=x onerror=alert(3)&gt;', $html);
         $this->assertStringNotContainsString('javascript:', $html);
@@ -191,7 +196,7 @@ class ShortcodeTest extends WP_UnitTestCase {
         $post->featured_media = 1;
         $post->_embedded = (object) array('wp:featuredmedia' => array((object) array('source_url' => 'javascript:alert(1)')));
         $this->response = $this->response_for(array($post));
-        $html = do_shortcode('[posts_embedder]');
+        $html = do_shortcode('[rest_posts_embedder]');
         $this->assertStringNotContainsString('<img', $html);
         $this->assertStringNotContainsString('javascript:', $html);
     }
@@ -203,7 +208,7 @@ class ShortcodeTest extends WP_UnitTestCase {
             . '<iframe src="https://example.org"></iframe><img src="x" onerror="alert(3)">'
             . '<a href="javascript:alert(4)">bad link</a></p>';
         $this->response = $this->response_for(array($post));
-        $html = do_shortcode('[posts_embedder excerpt_length="0"]');
+        $html = do_shortcode('[rest_posts_embedder excerpt_length="0"]');
         $this->assertStringContainsString('<strong>reader</strong>', $html);
         $this->assertStringContainsString('<a href="https://example.org/safe">safe link</a>', $html);
         $this->assertStringNotContainsString('javascript:', $html);
@@ -214,7 +219,7 @@ class ShortcodeTest extends WP_UnitTestCase {
         $post = $this->post();
         $post->excerpt->rendered = '<p>&lt;img src=x onerror=alert(1)&gt; more words here</p>';
         $this->response = $this->response_for(array($post));
-        $html = do_shortcode('[posts_embedder excerpt_length="35"]');
+        $html = do_shortcode('[rest_posts_embedder excerpt_length="35"]');
         $this->assertStringContainsString('&lt;img src=x onerror=alert(1)&gt; more…', $html);
         $this->assertSame(0, $this->html_xpath($html)->query('//img')->length);
     }
@@ -256,13 +261,13 @@ class ShortcodeTest extends WP_UnitTestCase {
     /** @dataProvider transport_errors */
     public function test_unreachable_endpoints_escape_errors_and_allow_retry($message) {
         $this->response = new WP_Error('http_request_failed', $message);
-        $html = do_shortcode('[posts_embedder]');
+        $html = do_shortcode('[rest_posts_embedder]');
         $this->assertSame('<p>Unable to fetch posts. Error: ' . esc_html($message)
             . '. Please check your endpoint URL in the plugin settings.</p>', $html);
         $this->assertStringNotContainsString('<script>', $html);
         $this->assertStringNotContainsString('embed-posts-load-more', $html);
         $this->response = $this->response_for(array($this->post()));
-        $this->assertStringContainsString('<h3>A remote post</h3>', do_shortcode('[posts_embedder]'));
+        $this->assertStringContainsString('<h3>A remote post</h3>', do_shortcode('[rest_posts_embedder]'));
         $this->assertCount(2, $this->requests, 'A failed response must not poison the cache.');
     }
 
@@ -279,7 +284,7 @@ class ShortcodeTest extends WP_UnitTestCase {
     public function test_http_error_statuses_are_reported_without_rendering_response_body($status) {
         $this->response = $this->response_for(array($this->post()), $status);
         $this->assertSame('<p>Unable to fetch posts. Server returned HTTP error ' . $status
-            . '. Please verify the endpoint URL is correct.</p>', do_shortcode('[posts_embedder]'));
+            . '. Please verify the endpoint URL is correct.</p>', do_shortcode('[rest_posts_embedder]'));
         $this->assertCount(1, $this->requests);
     }
 
@@ -290,9 +295,9 @@ class ShortcodeTest extends WP_UnitTestCase {
     /** @dataProvider invalid_json */
     public function test_invalid_json_is_reported_and_not_cached($body) {
         $this->response['body'] = $body;
-        $this->assertSame('<p>Unable to parse response from API. Invalid JSON received.</p>', do_shortcode('[posts_embedder]'));
+        $this->assertSame('<p>Unable to parse response from API. Invalid JSON received.</p>', do_shortcode('[rest_posts_embedder]'));
         $this->response = $this->response_for(array($this->post()));
-        $this->assertStringContainsString('<h3>A remote post</h3>', do_shortcode('[posts_embedder]'));
+        $this->assertStringContainsString('<h3>A remote post</h3>', do_shortcode('[rest_posts_embedder]'));
         $this->assertCount(2, $this->requests);
     }
 
@@ -303,7 +308,7 @@ class ShortcodeTest extends WP_UnitTestCase {
     /** @dataProvider empty_or_non_list_json */
     public function test_empty_or_non_list_json_has_no_posts($body) {
         $this->response['body'] = $body;
-        $this->assertSame('<p>No posts found.</p>', do_shortcode('[posts_embedder]'));
+        $this->assertSame('<p>No posts found.</p>', do_shortcode('[rest_posts_embedder]'));
         $this->assertCount(1, $this->requests);
     }
 

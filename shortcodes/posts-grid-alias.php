@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Render [prowoos_posts_grid] as a posts_embedder feed.
+ * Render [prowoos_posts_grid] as a rest_posts_embedder feed.
  *
  * Supported: posts, columns, columns_tablet, category, excerpt_length (words,
  * as in ProWoos Posts Grid), orderby, order and offset, plus load_more. The

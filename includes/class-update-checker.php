@@ -173,7 +173,7 @@ class REST_Posts_Embedder_Update_Checker {
 			'last_updated'  => isset( $remote['updated'] ) ? $remote['updated'] : '',
 			'download_link' => isset( $remote['package'] ) ? $remote['package'] : '',
 			'sections'      => array(
-				'description' => 'Embed posts from any WordPress site via the REST API using the [posts_embedder] shortcode. Locale-aware byline, featured images, multi-source support, and a configurable endpoint.',
+				'description' => 'Embed posts from any WordPress site via the REST API using the [rest_posts_embedder] shortcode. Locale-aware byline, featured images, multi-source support, and a configurable endpoint.',
 				'changelog'   => $changelog,
 			),
 		);

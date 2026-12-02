@@ -114,7 +114,7 @@ class SourceIdTest extends WP_UnitTestCase {
         $this->assertSame('東京', $sources[$id]['name']);
 
         // The shortcode shown for it works.
-        $this->assertStringContainsString('A remote post', do_shortcode('[posts_embedder source="' . $id . '"]'));
+        $this->assertStringContainsString('A remote post', do_shortcode('[rest_posts_embedder source="' . $id . '"]'));
 
         // A second one saved in the same second gets its own ID.
         $this->save('大阪');
@@ -147,7 +147,7 @@ class SourceIdTest extends WP_UnitTestCase {
 
     public function test_shortcode_of_a_source_stored_by_an_earlier_version_renders() {
         update_option('rest_posts_embedder_sources', array(self::LEGACY_ID => $this->source(self::LEGACY_ID, '東京')));
-        $html = do_shortcode('[posts_embedder source="' . self::LEGACY_ID . '"]');
+        $html = do_shortcode('[rest_posts_embedder source="' . self::LEGACY_ID . '"]');
         $this->assertStringContainsString('A remote post', $html);
         $this->assertStringNotContainsString('not found', $html);
         $this->assertSame(1, $this->requests);

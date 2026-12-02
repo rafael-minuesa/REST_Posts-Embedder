@@ -2,7 +2,7 @@
 /**
  * "This site" feeds: posts of the site itself, read with WP_Query.
  *
- * [posts_embedder source="this-site"] renders this site's published posts
+ * [rest_posts_embedder source="this-site"] renders this site's published posts
  * with the same layouts and Load More button as a remote feed. They are not
  * cached: a query is cheap, and a newly published post shows at once.
  *

@@ -67,12 +67,12 @@ class CacheTest extends WP_UnitTestCase {
     }
 
     public function test_cached_html_is_not_reused_for_another_locale() {
-        $english = do_shortcode('[posts_embedder]');
+        $english = do_shortcode('[rest_posts_embedder]');
         $this->assertStringContainsString('Read more...', $english);
         $this->assertStringContainsString('data-locale="en_US"', $english);
 
         $this->assertTrue(switch_to_locale('es_ES'));
-        $spanish = do_shortcode('[posts_embedder]');
+        $spanish = do_shortcode('[rest_posts_embedder]');
         $this->assertStringContainsString('Leer más...', $spanish);
         $this->assertStringNotContainsString('Read more...', $spanish);
         $this->assertStringContainsString('Cargar más', $spanish);
@@ -80,9 +80,9 @@ class CacheTest extends WP_UnitTestCase {
         $this->assertSame(2, $this->requests);
 
         // Each locale keeps its own entry.
-        $this->assertSame($spanish, do_shortcode('[posts_embedder]'));
+        $this->assertSame($spanish, do_shortcode('[rest_posts_embedder]'));
         restore_previous_locale();
-        $this->assertSame($english, do_shortcode('[posts_embedder]'));
+        $this->assertSame($english, do_shortcode('[rest_posts_embedder]'));
         $this->assertSame(2, $this->requests);
     }
 
@@ -91,7 +91,7 @@ class CacheTest extends WP_UnitTestCase {
         update_option('home', 'https://feed.invalid');
         update_option('rest_posts_embedder_endpoint', self::UNRESOLVABLE);
         $this->assertNotFalse(wp_http_validate_url(self::UNRESOLVABLE));
-        $cached = do_shortcode('[posts_embedder]');
+        $cached = do_shortcode('[rest_posts_embedder]');
         $this->assertStringContainsString('A remote post', $cached);
         $this->assertSame(1, $this->requests);
 
@@ -99,19 +99,19 @@ class CacheTest extends WP_UnitTestCase {
         update_option('home', 'http://example.org');
         $this->assertFalse(wp_http_validate_url(self::UNRESOLVABLE));
 
-        $this->assertSame($cached, do_shortcode('[posts_embedder]'));
+        $this->assertSame($cached, do_shortcode('[rest_posts_embedder]'));
         $this->assertSame(1, $this->requests);
     }
 
     public function test_uncached_feed_with_unresolvable_hostname_is_rejected_without_http() {
         update_option('rest_posts_embedder_endpoint', self::UNRESOLVABLE);
-        $html = do_shortcode('[posts_embedder]');
+        $html = do_shortcode('[rest_posts_embedder]');
         $this->assertStringContainsString('Invalid endpoint URL.', $html);
         $this->assertSame(0, $this->requests);
 
         // The rejection is not cached: the feed works again once the name resolves.
         update_option('home', 'https://feed.invalid');
-        $this->assertStringContainsString('A remote post', do_shortcode('[posts_embedder]'));
+        $this->assertStringContainsString('A remote post', do_shortcode('[rest_posts_embedder]'));
         $this->assertSame(1, $this->requests);
     }
 
@@ -152,7 +152,7 @@ class CacheTest extends WP_UnitTestCase {
             $expirations[] = $expiration;
             return $expiration;
         });
-        do_shortcode('[posts_embedder]');
+        do_shortcode('[rest_posts_embedder]');
         $this->assertSame(array(HOUR_IN_SECONDS), $expirations);
     }
 
