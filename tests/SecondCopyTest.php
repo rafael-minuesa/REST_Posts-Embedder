@@ -45,14 +45,14 @@ class SecondCopyTest extends WP_UnitTestCase {
 
     public function test_second_copy_stays_out_of_the_way_and_tells_administrators() {
         $this->assertSame(dirname(__DIR__) . '/restpostsembedder.php', REST_POSTS_EMBEDDER_FILE);
-        $shortcode = $GLOBALS['shortcode_tags']['posts_embedder'];
+        $shortcode = $GLOBALS['shortcode_tags']['rest_posts_embedder'];
         wp_set_current_user(self::factory()->user->create(array('role' => 'editor')));
         $before = $this->notices();
 
         require $this->file;
 
         $this->assertSame(dirname(__DIR__) . '/restpostsembedder.php', REST_POSTS_EMBEDDER_FILE);
-        $this->assertSame($shortcode, $GLOBALS['shortcode_tags']['posts_embedder']);
+        $this->assertSame($shortcode, $GLOBALS['shortcode_tags']['rest_posts_embedder']);
         $this->assertSame($before, $this->notices(), 'Only users who manage plugins see the notice.');
 
         $admin = self::factory()->user->create(array('role' => 'administrator'));

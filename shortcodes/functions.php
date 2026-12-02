@@ -297,7 +297,7 @@ function rest_posts_embedder( $atts = array() ) {
 			'load_more'      => '',
 		),
 		$atts,
-		'posts_embedder'
+		'rest_posts_embedder'
 	);
 
 	// A feed of this site's own posts (source="this-site").
@@ -768,7 +768,7 @@ function remember_page_bound( $endpoint, $count, $total_pages, $ttl ) {
  * @return int|false Number of pages, or false when it could not be fetched.
  */
 function learn_page_bound( $endpoint, $count ) {
-	$failed_key = page_bound_key( $endpoint, $count ) . '_f';
+	$failed_key = 'rest_posts_embedder_tpf_' . md5( \RestPostsEmbedder\Admin\get_cache_generation() . '|' . $endpoint . '|' . $count );
 	if ( false !== get_transient( $failed_key ) ) {
 		return false;
 	}
@@ -1386,7 +1386,7 @@ function rest_posts_embedder_load_more() {
 
 /**
  * Build the CSS generated from the styling settings: grid columns, image
- * visibility per viewport and the site's custom CSS.
+ * visibility per viewport and, in the self-hosted build, the site's custom CSS.
  *
  * @since 3.9.0
  * @return string CSS.
@@ -1427,6 +1427,7 @@ function build_inline_css() {
     }
     ';
 
+	// self-hosted-build-only:start
 	// Add custom CSS if provided
 	$custom_css = get_option( 'rest_posts_embedder_custom_css', '' );
 	if ( ! empty( $custom_css ) ) {
@@ -1434,6 +1435,7 @@ function build_inline_css() {
 		// element.
 		$inline_css .= "\n\n/* Custom CSS */\n" . wp_strip_all_tags( $custom_css );
 	}
+	// self-hosted-build-only:end
 
 	return $inline_css;
 }

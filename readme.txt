@@ -4,7 +4,7 @@ Donate link: https://prowoos.com/
 Tags: rest api, embed posts, posts grid, shortcode, block
 Requires at least: 5.3
 Tested up to: 7.1
-Stable tag: 3.11.3
+Stable tag: 3.12.0
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -33,11 +33,11 @@ The plugin shows nothing and contacts no other site until you add a feed source.
 
 1. Go to Settings → REST Posts Embedder → Feed Sources and click "Add New Source".
 2. Enter a name and the REST API endpoint of the site whose posts you want to show, for example `https://example.com/wp-json/wp/v2/posts`.
-3. Save, then place the shortcode shown for that source on any page or post, for example `[posts_embedder source="my-feed_1757923200"]`.
+3. Save, then place the shortcode shown for that source on any page or post, for example `[rest_posts_embedder source="my-feed_1757923200"]`.
 
 To show a single category or tag, add it to the endpoint, for example `https://example.com/wp-json/wp/v2/posts?categories=12` or `https://example.com/wp-json/wp/v2/posts?tags=34`. The Feed Sources tab explains how to find category and tag IDs.
 
-`[posts_embedder]` without a `source` or `endpoint` attribute shows nothing to visitors. Administrators see a notice that points to the settings.
+`[rest_posts_embedder]` without a `source` or `endpoint` attribute shows nothing to visitors. Administrators see a notice that points to the settings.
 
 = Shortcode attributes =
 
@@ -51,7 +51,7 @@ To show a single category or tag, add it to the endpoint, for example `https://e
 * `columns_tablet` is the number of columns on tablets (1 to 5), for layouts with a tablet step such as Grid. The default is the smaller of `columns` and 2.
 * `category`, `tag`, `orderby`, `order` and `offset` filter and sort a `source="this-site"` feed: category or tag slugs (comma-separated), `date`, `modified`, `title` or `comment_count`, `DESC` or `ASC`, and the number of posts to skip.
 
-`[posts_embedder source="this-site"]` shows this site's own published posts, with the same layouts and Load More button. It is not cached, so a new post shows at once.
+`[rest_posts_embedder source="this-site"]` shows this site's own published posts, with the same layouts and Load More button. It is not cached, so a new post shows at once.
 
 `[prowoos_posts_grid]`, the shortcode of the merged ProWoos Posts Grid plugin, keeps working as a "This site" feed in the Grid layout, without a Load More button unless `load_more="yes"`.
 
@@ -66,7 +66,7 @@ When `source` is set, the source's endpoint and post count are used and the `end
 This plugin shows posts from other WordPress sites, which it reads through their public REST API. It has no service of its own and contacts only the sites named on your site, in one of two places.
 
 * A feed source that an administrator adds under Settings → REST Posts Embedder.
-* The `endpoint` attribute of a `[posts_embedder]` shortcode, which anyone who can edit a post or page on your site can write.
+* The `endpoint` attribute of a `[rest_posts_embedder]` shortcode, which anyone who can edit a post or page on your site can write.
 
 A new install has neither, and contacts no other site.
 
@@ -104,17 +104,20 @@ Feeds are cached for one hour by default. Change the duration, or clear the cach
 
 == Changelog ==
 
+= 3.12.0 =
+* The shortcode is now `[rest_posts_embedder]`.
+* Removed the Custom CSS field. Use Appearance > Customize > Additional CSS.
+* Translations are delivered by translate.wordpress.org.
+
 = 3.11.3 =
 * Posts Grid block: fixed the spacing under the "Manage feed sources" link in the sidebar.
 * Screenshots and a new short description in the readme.
 
 = 3.11.2 =
 * Failed feed requests are written to the error log only when WP_DEBUG is on.
-* Custom CSS is stripped of tags again where it is printed.
 * Code cleanup in the uninstaller and the settings.
 
 = 3.11.1 =
-* Custom CSS can be changed only by users who are allowed to edit CSS in WordPress.
 * Load More buttons of a shortcode without a source stop working when the site's default endpoint changes.
 * Installing two copies of the plugin on one site no longer causes an error, and deleting one keeps the settings while the other is installed.
 * The Spanish translation now covers everything visitors see and the Posts Grid block.
@@ -160,7 +163,7 @@ Feeds are cached for one hour by default. Change the duration, or clear the cach
 
 = 3.7.0 =
 * Added a "Load More" button (localized "Cargar más") at the bottom of each feed; it loads the next page of posts via AJAX and appends them without a page reload.
-* Added per-feed excerpt length, in characters: each feed source has its own Excerpt Length field, plus a global default on the Styling tab. Use 0 to show the full excerpt. Can be overridden inline with [posts_embedder excerpt_length="150"].
+* Added per-feed excerpt length, in characters: each feed source has its own Excerpt Length field, plus a global default on the Styling tab. Use 0 to show the full excerpt. Can be overridden inline with [rest_posts_embedder excerpt_length="150"].
 * The source "Number of Posts" setting is now the per-batch size (posts loaded per "Load More" click).
 * Each fetched page is cached separately so repeated clicks don't re-hit the remote site.
 

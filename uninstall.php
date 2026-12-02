@@ -78,6 +78,8 @@ $rest_posts_embedder_uninstall_site = static function ( $keep_shared ) {
 		'rest_posts_embedder_columns_mobile',
 		'rest_posts_embedder_show_images_desktop',
 		'rest_posts_embedder_show_images_mobile',
+		// Stored by the self-hosted edition only; removed here too for a site
+		// that moved from it.
 		'rest_posts_embedder_custom_css',
 		// Cache settings.
 		'rest_posts_embedder_cache_expiration',

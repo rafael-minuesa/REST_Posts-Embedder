@@ -79,7 +79,7 @@ class RenderingTest extends WP_UnitTestCase {
         // The result must not depend on PHP's default timezone either.
         // phpcs:ignore WordPress.DateTime.RestrictedFunctions.timezone_change_date_default_timezone_set
         date_default_timezone_set($php_timezone);
-        $this->assertSame($expected . ', by Ada', $this->byline(do_shortcode('[posts_embedder]')));
+        $this->assertSame($expected . ', by Ada', $this->byline(do_shortcode('[rest_posts_embedder]')));
     }
 
     public static function display_timezones() {
@@ -99,7 +99,7 @@ class RenderingTest extends WP_UnitTestCase {
         } else {
             $this->posts[0]->modified_gmt = $modified_gmt;
         }
-        $this->assertSame('by Ada', $this->byline(do_shortcode('[posts_embedder]')));
+        $this->assertSame('by Ada', $this->byline(do_shortcode('[rest_posts_embedder]')));
     }
 
     public static function unusable_dates() {
@@ -125,7 +125,7 @@ class RenderingTest extends WP_UnitTestCase {
         $mutate($broken);
         $this->posts = array($broken, $this->post('Good post'));
 
-        $html = do_shortcode('[posts_embedder]');
+        $html = do_shortcode('[rest_posts_embedder]');
 
         $this->assertSame(2, substr_count($html, '<article class="embed-posts">'));
         // The post after the malformed one is complete.
@@ -178,14 +178,14 @@ class RenderingTest extends WP_UnitTestCase {
 
     public function test_feed_items_that_are_not_posts_are_skipped() {
         $this->posts = array(null, 'text', 5, array('a', 'b'), true, $this->post('Good post'));
-        $html = do_shortcode('[posts_embedder]');
+        $html = do_shortcode('[rest_posts_embedder]');
         $this->assertSame(1, substr_count($html, '<article class="embed-posts">'));
         $this->assertStringContainsString('<h3>Good post</h3>', $html);
     }
 
     public function test_feed_without_any_post_object_has_no_posts() {
         $this->posts = array(null, 'text', 5);
-        $this->assertStringContainsString('No posts found.', do_shortcode('[posts_embedder]'));
+        $this->assertStringContainsString('No posts found.', do_shortcode('[rest_posts_embedder]'));
     }
 
     /** @dataProvider image_settings */

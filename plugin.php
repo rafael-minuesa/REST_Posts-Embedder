@@ -340,13 +340,22 @@ require plugin_dir_path( REST_POSTS_EMBEDDER_FILE ) . 'admin/functions.php';
 require plugin_dir_path( REST_POSTS_EMBEDDER_FILE ) . 'shortcodes/layouts.php';
 require plugin_dir_path( REST_POSTS_EMBEDDER_FILE ) . 'shortcodes/functions.php';
 require plugin_dir_path( REST_POSTS_EMBEDDER_FILE ) . 'shortcodes/local.php';
+// self-hosted-build-only:start
+// [prowoos_posts_grid], the shortcode of the ProWoos Posts Grid plugin, for
+// sites that moved from it. The wordpress.org build has no such alias.
 require plugin_dir_path( REST_POSTS_EMBEDDER_FILE ) . 'shortcodes/posts-grid-alias.php';
+// self-hosted-build-only:end
 
 // Block editor block
 require plugin_dir_path( REST_POSTS_EMBEDDER_FILE ) . 'blocks/posts-grid.php';
 
 // Register shortcode
+add_shortcode( 'rest_posts_embedder', 'RestPostsEmbedder\\Shortcodes\\rest_posts_embedder' );
+// self-hosted-build-only:start
+// [posts_embedder] was the shortcode before 3.12.0. Pages written with it keep
+// working on the sites that update from prowoos.com.
 add_shortcode( 'posts_embedder', 'RestPostsEmbedder\\Shortcodes\\rest_posts_embedder' );
+// self-hosted-build-only:end
 
 // AJAX handler for the "Load More" button (front-end, available to logged-out
 // visitors too). It fetches the next page of posts using a server-issued token

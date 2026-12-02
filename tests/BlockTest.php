@@ -51,7 +51,7 @@ class BlockTest extends WP_UnitTestCase {
     public function test_block_output_matches_the_shortcode() {
         $attributes = array('count' => 2, 'columns' => 3, 'excerptUnit' => 'words', 'excerptLength' => 3, 'order' => 'ASC');
         $block = do_blocks('<!-- wp:restpostsembedder/posts-grid ' . wp_json_encode($attributes) . ' /-->');
-        $shortcode = do_shortcode('[posts_embedder source="this-site" layout="grid" count="2" columns="3" excerpt_words="3" order="ASC" orderby="date" offset="0"]');
+        $shortcode = do_shortcode('[rest_posts_embedder source="this-site" layout="grid" count="2" columns="3" excerpt_words="3" order="ASC" orderby="date" offset="0"]');
         $this->assertSame('<div class="wp-block-restpostsembedder-posts-grid">' . $shortcode . '</div>', $block);
         $this->assertStringContainsString('<p>one two three…</p>', $block);
     }

@@ -44,19 +44,19 @@ class GridLayoutTest extends WP_UnitTestCase {
     public function test_grid_markup() {
         $this->assertSame(
             file_get_contents(__DIR__ . '/fixtures/grid-feed.html'),
-            do_shortcode('[posts_embedder layout="grid"]')
+            do_shortcode('[rest_posts_embedder layout="grid"]')
         );
     }
 
     public function test_grid_can_be_the_site_layout() {
         update_option('rest_posts_embedder_layout', 'grid');
-        $html = do_shortcode('[posts_embedder]');
+        $html = do_shortcode('[rest_posts_embedder]');
         $this->assertStringContainsString('embed-posts-layout-grid', $html);
         $this->assertSame(2, substr_count($html, '<article class="embed-posts-card">'));
     }
 
     public function test_grid_card_shows_the_date_in_the_display_timezone() {
-        $html = do_shortcode('[posts_embedder layout="grid"]');
+        $html = do_shortcode('[rest_posts_embedder layout="grid"]');
         // modified_gmt 10:30 UTC is 11:30 in Madrid in March.
         $this->assertStringContainsString('<time class="embed-posts-card-date" datetime="2026-03-08T11:30:00+01:00">8th of March 2026</time>', $html);
         // The second fixture post has no valid date: no empty <time>.
@@ -64,7 +64,7 @@ class GridLayoutTest extends WP_UnitTestCase {
     }
 
     public function test_grid_card_without_image_or_excerpt_omits_them() {
-        $html = do_shortcode('[posts_embedder layout="grid"]');
+        $html = do_shortcode('[rest_posts_embedder layout="grid"]');
         $this->assertSame(1, substr_count($html, 'class="embed-posts-card-image"'));
         // Decorative: the title right below carries the link text.
         $this->assertStringContainsString('aria-hidden="true" tabindex="-1"><img src="https://example.org/uploads/cafe.jpg"', $html);
@@ -74,7 +74,7 @@ class GridLayoutTest extends WP_UnitTestCase {
     /** @dataProvider column_attributes */
     public function test_column_attributes_become_wrapper_variables($columns, $tablet, $style) {
         $this->assertSame($style, columns_style($columns, $tablet));
-        $html = do_shortcode('[posts_embedder layout="grid" columns="' . $columns . '" columns_tablet="' . $tablet . '"]');
+        $html = do_shortcode('[rest_posts_embedder layout="grid" columns="' . $columns . '" columns_tablet="' . $tablet . '"]');
         $wrapper = '' === $style ? '<div class="embed-posts-wrapper">' : '<div class="embed-posts-wrapper" style="' . $style . '">';
         $this->assertStringContainsString($wrapper, $html);
     }
@@ -93,17 +93,17 @@ class GridLayoutTest extends WP_UnitTestCase {
     }
 
     public function test_column_attributes_apply_to_classic_too() {
-        $html = do_shortcode('[posts_embedder columns="4"]');
+        $html = do_shortcode('[rest_posts_embedder columns="4"]');
         $this->assertStringContainsString('<div class="embed-posts-wrapper" style="--rpe-cols: 4; --rpe-cols-tablet: 2;">', $html);
         $this->assertStringContainsString('<article class="embed-posts">', $html);
     }
 
     public function test_each_column_setting_is_cached_separately() {
-        $three = do_shortcode('[posts_embedder layout="grid" columns="3"]');
-        $four = do_shortcode('[posts_embedder layout="grid" columns="4"]');
+        $three = do_shortcode('[rest_posts_embedder layout="grid" columns="3"]');
+        $four = do_shortcode('[rest_posts_embedder layout="grid" columns="4"]');
         $this->assertNotSame($three, $four);
         $this->assertSame(2, $this->requests);
-        $this->assertSame($three, do_shortcode('[posts_embedder layout="grid" columns="3"]'));
+        $this->assertSame($three, do_shortcode('[rest_posts_embedder layout="grid" columns="3"]'));
         $this->assertSame(2, $this->requests);
     }
 
@@ -128,7 +128,7 @@ class GridLayoutTest extends WP_UnitTestCase {
 
     /** @dataProvider word_counts */
     public function test_excerpt_in_words_wins_over_characters($attributes, $excerpt) {
-        $html = do_shortcode('[posts_embedder layout="grid" ' . $attributes . ']');
+        $html = do_shortcode('[rest_posts_embedder layout="grid" ' . $attributes . ']');
         $this->assertStringContainsString('<div class="embed-posts-card-excerpt">' . $excerpt . '</div>', $html);
     }
 
@@ -143,8 +143,8 @@ class GridLayoutTest extends WP_UnitTestCase {
     }
 
     public function test_excerpt_in_words_is_cached_separately_and_kept_by_load_more() {
-        $chars = do_shortcode('[posts_embedder layout="grid"]');
-        $words = do_shortcode('[posts_embedder layout="grid" excerpt_words="2"]');
+        $chars = do_shortcode('[rest_posts_embedder layout="grid"]');
+        $words = do_shortcode('[rest_posts_embedder layout="grid" excerpt_words="2"]');
         $this->assertNotSame($chars, $words);
         $this->assertSame(2, $this->requests);
         $this->assertSame(1, preg_match('/data-token="([^"]*)"/', $words, $match));

@@ -14,17 +14,17 @@ The plugin shows nothing and contacts no other site until you add a feed source.
 
 1. Go to **Settings → REST Posts Embedder → Feed Sources** and click **Add New Source**.
 2. Enter a name and the REST API endpoint of the site whose posts you want to show, for example `https://example.com/wp-json/wp/v2/posts`.
-3. Save, then place the shortcode shown for that source on any page or post, for example `[posts_embedder source="my-feed_1757923200"]`.
+3. Save, then place the shortcode shown for that source on any page or post, for example `[rest_posts_embedder source="my-feed_1757923200"]`.
 
 To show a single category or tag, add it to the endpoint, for example `?categories=12` or `?tags=34`.
 
-`[posts_embedder]` without a `source` attribute shows the demo feed once you have added it, and nothing before that.
+`[rest_posts_embedder]` without a `source` attribute shows the demo feed once you have added it, and nothing before that. `[posts_embedder]`, the shortcode's name before 3.12.0, still works in the self-hosted edition.
 
 ## Usage
 
 ```
-[posts_embedder source="my-feed-id"]
-[posts_embedder endpoint="https://example.com/wp-json/wp/v2/posts" count="6" excerpt_length="150"]
+[rest_posts_embedder source="my-feed-id"]
+[rest_posts_embedder endpoint="https://example.com/wp-json/wp/v2/posts" count="6" excerpt_length="150"]
 ```
 
 ### Shortcode attributes
@@ -52,7 +52,7 @@ The **Posts Grid** block (Widgets category) does the same as the shortcode, with
 
 ### Posts from this site
 
-`[posts_embedder source="this-site"]` shows this site's own published posts, read from its database instead of a REST API. It works with every layout, the column attributes and Load More, and accepts `category`, `tag`, `orderby`, `order` and `offset`. It is not cached, so a new post shows at once. Cards show the publication date, and links open in the same tab. On a multilingual site (WC Multilang, Polylang) each language shows its own posts, on the page and in Load More.
+`[rest_posts_embedder source="this-site"]` shows this site's own published posts, read from its database instead of a REST API. It works with every layout, the column attributes and Load More, and accepts `category`, `tag`, `orderby`, `order` and `offset`. It is not cached, so a new post shows at once. Cards show the publication date, and links open in the same tab. On a multilingual site (WC Multilang, Polylang) each language shows its own posts, on the page and in Load More.
 
 ### ProWoos Posts Grid shortcode
 
@@ -81,4 +81,8 @@ To move a site from the self-hosted edition to the wordpress.org edition:
 3. Install and activate the wordpress.org edition.
 4. Delete the self-hosted edition. The feed sources and settings stay.
 
-Blocks, feed sources and shortcodes with a `source` or `endpoint` attribute work unchanged. A source that uses the ProWoos demo feed keeps working as an ordinary feed source. The wordpress.org edition has no default endpoint, so a bare `[posts_embedder]` that showed the demo feed, or the single endpoint of versions before 3.0, shows nothing there: give it the `source` attribute of the feed it should show.
+Blocks and feed sources work unchanged. A source that uses the ProWoos demo feed keeps working as an ordinary feed source. Three things differ in the wordpress.org edition, so change them before step 2:
+
+- The shortcode is `[rest_posts_embedder]` only. The self-hosted edition also accepts the older `[posts_embedder]` and the `[prowoos_posts_grid]` alias; rename both in your pages.
+- There is no default endpoint, so a bare shortcode that showed the demo feed, or the single endpoint of versions before 3.0, shows nothing there: give it the `source` attribute of the feed it should show.
+- There is no Custom CSS field. Copy your CSS from the Styling tab to Appearance > Customize > Additional CSS.

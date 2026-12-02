@@ -78,7 +78,7 @@ class LoadMoreTest extends WP_Ajax_UnitTestCase {
 
     /** Render the feed and return the Load More button's token. */
     private function rendered_token() {
-        $html = do_shortcode('[posts_embedder]');
+        $html = do_shortcode('[rest_posts_embedder]');
         $this->assertSame(1, preg_match('/data-token="([^"]*)"/', $html, $match), 'Load More button missing.');
         $this->requests = array();
         return $match[1];
@@ -122,7 +122,7 @@ class LoadMoreTest extends WP_Ajax_UnitTestCase {
     }
 
     public function test_button_is_rendered_only_when_more_pages_exist() {
-        $html = do_shortcode('[posts_embedder]');
+        $html = do_shortcode('[rest_posts_embedder]');
         $this->assertSame(1, preg_match(
             '#<button type="button" class="embed-posts-load-more" data-token="([a-f0-9]{32})" data-page="1" data-total-pages="3" data-locale="en_US">Load More</button>#',
             $html,
@@ -136,20 +136,20 @@ class LoadMoreTest extends WP_Ajax_UnitTestCase {
         foreach (array(1, 0) as $total_pages) {
             update_option('rest_posts_embedder_cache_generation', wp_generate_uuid4());
             $this->total_pages = $total_pages;
-            $this->assertStringNotContainsString('embed-posts-load-more', do_shortcode('[posts_embedder]'));
+            $this->assertStringNotContainsString('embed-posts-load-more', do_shortcode('[rest_posts_embedder]'));
         }
     }
 
     /** @dataProvider load_more_off_values */
     public function test_load_more_attribute_hides_the_button($value) {
-        $with = do_shortcode('[posts_embedder]');
-        $without = do_shortcode('[posts_embedder load_more="' . $value . '"]');
+        $with = do_shortcode('[rest_posts_embedder]');
+        $without = do_shortcode('[rest_posts_embedder load_more="' . $value . '"]');
         $this->assertStringContainsString('embed-posts-load-more', $with);
         $this->assertStringNotContainsString('embed-posts-load-more', $without);
         $this->assertStringContainsString('<div class="embed-posts-wrapper">', $without);
         // Cached apart: the next feed with the button still gets it.
-        $this->assertStringContainsString('embed-posts-load-more', do_shortcode('[posts_embedder load_more="yes"]'));
-        $this->assertStringNotContainsString('embed-posts-load-more', do_shortcode('[posts_embedder load_more="' . $value . '"]'));
+        $this->assertStringContainsString('embed-posts-load-more', do_shortcode('[rest_posts_embedder load_more="yes"]'));
+        $this->assertStringNotContainsString('embed-posts-load-more', do_shortcode('[rest_posts_embedder load_more="' . $value . '"]'));
     }
 
     public static function load_more_off_values() {
@@ -307,7 +307,7 @@ class LoadMoreTest extends WP_Ajax_UnitTestCase {
     /** Render a named source and return its button's token. */
     private function source_token() {
         $this->save_source();
-        $html = do_shortcode('[posts_embedder source="my-feed"]');
+        $html = do_shortcode('[rest_posts_embedder source="my-feed"]');
         $this->assertSame(1, preg_match('/data-token="([^"]*)"/', $html, $match), 'Load More button missing.');
         $this->requests = array();
         return $match[1];
@@ -422,7 +422,7 @@ class LoadMoreTest extends WP_Ajax_UnitTestCase {
             return REST_POSTS_EMBEDDER_DEFAULT_ENDPOINT === $endpoint ? self::ENDPOINT : $endpoint;
         });
 
-        $html = do_shortcode('[posts_embedder source="default"]');
+        $html = do_shortcode('[rest_posts_embedder source="default"]');
         $this->assertSame(1, preg_match('/data-token="([^"]*)"/', $html, $match), 'Load More button missing.');
         $this->assertSame('default', get_option('rest_posts_embedder_lm_' . $match[1])['source']);
         $response = $this->load_more(array('token' => $match[1], 'page' => '2'));
@@ -471,7 +471,7 @@ class LoadMoreTest extends WP_Ajax_UnitTestCase {
     }
 
     public function test_button_of_an_inline_endpoint_does_not_depend_on_the_site_default() {
-        $html = do_shortcode('[posts_embedder endpoint="' . self::ENDPOINT . '"]');
+        $html = do_shortcode('[rest_posts_embedder endpoint="' . self::ENDPOINT . '"]');
         $this->assertSame(1, preg_match('/data-token="([^"]*)"/', $html, $match), 'Load More button missing.');
         $this->assertSame('inline', get_option('rest_posts_embedder_lm_' . $match[1])['revision']);
         delete_option('rest_posts_embedder_endpoint');
@@ -483,7 +483,7 @@ class LoadMoreTest extends WP_Ajax_UnitTestCase {
         update_option('rest_posts_embedder_endpoint', self::ENDPOINT . '?api_key=SECRET-KEY&signature=SECRET-SIG');
         $log = $this->capture_error_log();
         $this->failure = $failure;
-        $html = do_shortcode('[posts_embedder]');
+        $html = do_shortcode('[rest_posts_embedder]');
         $this->assertStringContainsString('Unable to fetch posts.', $html);
 
         $logged = file_get_contents($log);

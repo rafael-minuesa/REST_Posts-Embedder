@@ -83,11 +83,11 @@ class SiteDefaultsTest extends WP_UnitTestCase {
 
     public function test_site_without_a_source_contacts_no_other_site() {
         $this->forget_stored_defaults();
-        $this->assertSame('', do_shortcode('[posts_embedder]'), 'Visitors see nothing.');
-        $this->assertStringContainsString('not found', do_shortcode('[posts_embedder source="default"]'));
+        $this->assertSame('', do_shortcode('[rest_posts_embedder]'), 'Visitors see nothing.');
+        $this->assertStringContainsString('not found', do_shortcode('[rest_posts_embedder source="default"]'));
 
         wp_set_current_user(self::factory()->user->create(array('role' => 'administrator')));
-        $html = do_shortcode('[posts_embedder]');
+        $html = do_shortcode('[rest_posts_embedder]');
         $this->assertStringContainsString('No feed source yet.', $html);
         $this->assertStringContainsString('options-general.php?page=rest-posts-embedder-settings', $html);
 
@@ -133,7 +133,7 @@ class SiteDefaultsTest extends WP_UnitTestCase {
     }
 
     public static function shortcodes() {
-        return array('bare' => array('[posts_embedder]'), 'default source' => array('[posts_embedder source="default"]'));
+        return array('bare' => array('[rest_posts_embedder]'), 'default source' => array('[rest_posts_embedder source="default"]'));
     }
 
     /** @dataProvider demo_withdrawals */
@@ -150,12 +150,12 @@ class SiteDefaultsTest extends WP_UnitTestCase {
 
         $this->assertFalse(demo_feed_enabled());
         $this->assertSame('', get_default_endpoint());
-        $this->assertSame('', do_shortcode('[posts_embedder]'), 'Visitors see nothing.');
+        $this->assertSame('', do_shortcode('[rest_posts_embedder]'), 'Visitors see nothing.');
         $this->assertNotContains(REST_POSTS_EMBEDDER_DEFAULT_ENDPOINT, $this->filtered);
         $this->assertCount(0, $this->requests);
 
         wp_set_current_user(self::factory()->user->create(array('role' => 'administrator')));
-        $this->assertStringContainsString('No feed source yet.', do_shortcode('[posts_embedder]'));
+        $this->assertStringContainsString('No feed source yet.', do_shortcode('[rest_posts_embedder]'));
     }
 
     public static function demo_withdrawals() {
@@ -178,7 +178,7 @@ class SiteDefaultsTest extends WP_UnitTestCase {
         $sources['default']['enabled'] = true;
         update_option('rest_posts_embedder_sources', $sources);
         $this->assertSame(REST_POSTS_EMBEDDER_DEFAULT_ENDPOINT, get_default_endpoint());
-        $this->assertStringContainsString('A remote post', do_shortcode('[posts_embedder]'));
+        $this->assertStringContainsString('A remote post', do_shortcode('[rest_posts_embedder]'));
     }
 
     public function test_deleting_the_demo_source_in_the_settings_removes_it_for_good() {
@@ -202,7 +202,7 @@ class SiteDefaultsTest extends WP_UnitTestCase {
         $this->assertSame(array(), get_sources());
         $this->assertSame('', get_default_endpoint());
         wp_set_current_user(0);
-        $this->assertSame('', do_shortcode('[posts_embedder]'));
+        $this->assertSame('', do_shortcode('[rest_posts_embedder]'));
         $this->assertCount(0, $this->requests);
     }
 
@@ -213,7 +213,7 @@ class SiteDefaultsTest extends WP_UnitTestCase {
         rest_posts_embedder_activate();
         $this->assertSame(array(), get_sources());
         $this->assertSame('', get_default_endpoint());
-        $this->assertSame('', do_shortcode('[posts_embedder]'));
+        $this->assertSame('', do_shortcode('[rest_posts_embedder]'));
         $this->assertCount(0, $this->requests);
     }
 
@@ -224,7 +224,7 @@ class SiteDefaultsTest extends WP_UnitTestCase {
         update_option('rest_posts_embedder_sources', array());
         forget_unused_demo_endpoint();
         $this->assertSame(self::ENDPOINT, get_default_endpoint());
-        $this->assertStringContainsString('A remote post', do_shortcode('[posts_embedder]'));
+        $this->assertStringContainsString('A remote post', do_shortcode('[rest_posts_embedder]'));
     }
 
     public function test_activation_stores_the_same_defaults_a_site_gets_without_it() {
@@ -251,7 +251,7 @@ class SiteDefaultsTest extends WP_UnitTestCase {
     public function test_site_that_deleted_all_its_sources_keeps_none() {
         update_option('rest_posts_embedder_sources', array());
         $this->assertSame(array(), get_sources());
-        $this->assertStringContainsString('not found', do_shortcode('[posts_embedder source="default"]'));
+        $this->assertStringContainsString('not found', do_shortcode('[rest_posts_embedder source="default"]'));
         $this->assertCount(0, $this->requests);
     }
 
@@ -272,12 +272,12 @@ class SiteDefaultsTest extends WP_UnitTestCase {
             $this->assertFalse(get_option('rest_posts_embedder_sources'), 'The new site has nothing stored.');
             $this->assertSame(array(), get_sources());
             $this->assertSame('', get_default_endpoint());
-            $this->assertSame('', do_shortcode('[posts_embedder]'));
+            $this->assertSame('', do_shortcode('[rest_posts_embedder]'));
             add_demo_feed();
             $this->assert_demo_defaults();
             update_option('rest_posts_embedder_cache_generation', wp_generate_uuid4());
-            $this->assertStringContainsString('A remote post', do_shortcode('[posts_embedder]'));
-            $this->assertStringContainsString('A remote post', do_shortcode('[posts_embedder source="default"]'));
+            $this->assertStringContainsString('A remote post', do_shortcode('[rest_posts_embedder]'));
+            $this->assertStringContainsString('A remote post', do_shortcode('[rest_posts_embedder source="default"]'));
         } finally {
             restore_current_blog();
         }

@@ -3,7 +3,7 @@
  * "Posts Grid" block for the block editor.
  *
  * A dynamic block: the server renders it through the same code as the
- * [posts_embedder] shortcode, so it has every layout, source and Load More.
+ * [rest_posts_embedder] shortcode, so it has every layout, source and Load More.
  * The editor script is plain JavaScript with no build step.
  *
  * @package rest-posts-embedder

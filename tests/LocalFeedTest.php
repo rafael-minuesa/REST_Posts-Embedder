@@ -78,13 +78,13 @@ class LocalFeedTest extends WP_Ajax_UnitTestCase {
     }
 
     public function test_feed_shows_published_posts_newest_first() {
-        $html = do_shortcode('[posts_embedder source="this-site" count="3"]');
+        $html = do_shortcode('[rest_posts_embedder source="this-site" count="3"]');
         $this->assertSame(array('Post 1', 'Post 2', 'Post 3'), $this->titles($html));
         $this->assertStringContainsString('<div class="embed-posts-container embed-posts-layout-classic">', $html);
     }
 
     public function test_source_id_is_case_insensitive() {
-        $this->assertSame(array('Post 1'), $this->titles(do_shortcode('[posts_embedder source="This-Site" count="1"]')));
+        $this->assertSame(array('Post 1'), $this->titles(do_shortcode('[rest_posts_embedder source="This-Site" count="1"]')));
     }
 
     public function test_only_public_posts_are_shown() {
@@ -97,18 +97,18 @@ class LocalFeedTest extends WP_Ajax_UnitTestCase {
         // Even for an administrator, who could read the drafts.
         $admin = self::factory()->user->create(array('role' => 'administrator'));
         wp_set_current_user($admin);
-        $titles = $this->titles(do_shortcode('[posts_embedder source="this-site" count="20"]'));
+        $titles = $this->titles(do_shortcode('[rest_posts_embedder source="this-site" count="20"]'));
         $this->assertSame(array('Post 1', 'Post 2', 'Post 3', 'Post 4', 'Post 5'), $titles);
     }
 
     public function test_sticky_posts_keep_their_date_order() {
         stick_post($this->posts[5]);
-        $this->assertSame(array('Post 1', 'Post 2'), $this->titles(do_shortcode('[posts_embedder source="this-site" count="2"]')));
+        $this->assertSame(array('Post 1', 'Post 2'), $this->titles(do_shortcode('[rest_posts_embedder source="this-site" count="2"]')));
     }
 
     /** @dataProvider queries */
     public function test_query_attributes($attributes, $expected) {
-        $this->assertSame($expected, $this->titles(do_shortcode('[posts_embedder source="this-site" count="20" ' . $attributes . ']')));
+        $this->assertSame($expected, $this->titles(do_shortcode('[rest_posts_embedder source="this-site" count="20" ' . $attributes . ']')));
     }
 
     public static function queries() {
@@ -124,7 +124,7 @@ class LocalFeedTest extends WP_Ajax_UnitTestCase {
     }
 
     public function test_unknown_category_has_no_posts() {
-        $this->assertStringContainsString('No posts found.', do_shortcode('[posts_embedder source="this-site" category="nope"]'));
+        $this->assertStringContainsString('No posts found.', do_shortcode('[rest_posts_embedder source="this-site" category="nope"]'));
     }
 
     /** @dataProvider raw_queries */
@@ -147,33 +147,33 @@ class LocalFeedTest extends WP_Ajax_UnitTestCase {
     }
 
     public function test_card_shows_this_site_post_data() {
-        $html = do_shortcode('[posts_embedder source="this-site" count="1" excerpt_length="30"]');
+        $html = do_shortcode('[rest_posts_embedder source="this-site" count="1" excerpt_length="30"]');
         $link = get_permalink($this->posts[1]);
         // Same tab: no target attribute anywhere.
         $this->assertStringNotContainsString('target=', $html);
         $this->assertStringContainsString('<a href="' . esc_url($link) . '">', $html);
         // Publication date in the site's timezone and date format.
         update_option('date_format', 'j. F Y');
-        $html = do_shortcode('[posts_embedder source="this-site" count="1" excerpt_length="30"]');
+        $html = do_shortcode('[rest_posts_embedder source="this-site" count="1" excerpt_length="30"]');
         $this->assertStringContainsString('19. March 2026, by <a href="' . esc_url(get_author_posts_url(get_post_field('post_author', $this->posts[1]))) . '">Ana López</a>', $html);
         $this->assertStringContainsString('<p>Content of post 1. Alpha beta…</p>', $html);
     }
 
     public function test_grid_card_gets_iso_date_and_manual_excerpt() {
         wp_update_post(array('ID' => $this->posts[1], 'post_excerpt' => 'Hand-written <em>summary</em>.'));
-        $html = do_shortcode('[posts_embedder source="this-site" count="1" layout="grid" excerpt_length="0"]');
+        $html = do_shortcode('[rest_posts_embedder source="this-site" count="1" layout="grid" excerpt_length="0"]');
         $this->assertStringContainsString('<time class="embed-posts-card-date" datetime="2026-03-19T11:30:00+01:00">March 19, 2026</time>', $html);
         $this->assertStringContainsString('<div class="embed-posts-card-excerpt"><p>Hand-written <em>summary</em>.</p>', $html);
     }
 
     public function test_excerpt_in_words() {
-        $html = do_shortcode('[posts_embedder source="this-site" count="1" excerpt_words="4" excerpt_length="500"]');
+        $html = do_shortcode('[rest_posts_embedder source="this-site" count="1" excerpt_words="4" excerpt_length="500"]');
         $this->assertStringContainsString('<p>Content of post 1.…</p>', $html);
     }
 
     public function test_title_is_escaped() {
         wp_update_post(array('ID' => $this->posts[1], 'post_title' => 'Tips <script>alert(1)</script> & tricks'));
-        $html = do_shortcode('[posts_embedder source="this-site" count="1"]');
+        $html = do_shortcode('[rest_posts_embedder source="this-site" count="1"]');
         $this->assertStringNotContainsString('<script>', $html);
         $this->assertStringContainsString('Tips alert(1) &amp; tricks', $html);
     }
@@ -188,20 +188,20 @@ class LocalFeedTest extends WP_Ajax_UnitTestCase {
             ),
         ));
         set_post_thumbnail($this->posts[1], $attachment);
-        $html = do_shortcode('[posts_embedder source="this-site" count="1"]');
+        $html = do_shortcode('[rest_posts_embedder source="this-site" count="1"]');
         $this->assertMatchesRegularExpression('#<img src="[^"]*/2026/03/cafe-1024x640\.jpg" srcset="[^"]*cafe-300x188\.jpg 300w[^"]*" sizes="[^"]+" alt="Post 1" loading="lazy" />#', $html);
     }
 
     public function test_new_posts_show_at_once() {
-        $before = do_shortcode('[posts_embedder source="this-site" count="1"]');
+        $before = do_shortcode('[rest_posts_embedder source="this-site" count="1"]');
         self::factory()->post->create(array('post_title' => 'Just published'));
-        $after = do_shortcode('[posts_embedder source="this-site" count="1"]');
+        $after = do_shortcode('[rest_posts_embedder source="this-site" count="1"]');
         $this->assertSame(array('Post 1'), $this->titles($before));
         $this->assertSame(array('Just published'), $this->titles($after));
     }
 
     public function test_load_more_pages_through_the_feed() {
-        $html = do_shortcode('[posts_embedder source="this-site" count="2" layout="grid"]');
+        $html = do_shortcode('[rest_posts_embedder source="this-site" count="2" layout="grid"]');
         $this->assertStringContainsString('data-total-pages="3"', $html);
         $token = $this->token($html);
         $context = get_option('rest_posts_embedder_lm_' . $token);
@@ -224,7 +224,7 @@ class LocalFeedTest extends WP_Ajax_UnitTestCase {
     }
 
     public function test_load_more_keeps_offset_and_filters() {
-        $html = do_shortcode('[posts_embedder source="this-site" count="1" category="tips" offset="1"]');
+        $html = do_shortcode('[rest_posts_embedder source="this-site" count="1" category="tips" offset="1"]');
         // tips has Posts 3, 4, 5; one skipped leaves two pages.
         $this->assertSame(array('Post 4'), $this->titles($html));
         $this->assertStringContainsString('data-total-pages="2"', $html);
@@ -251,7 +251,7 @@ class LocalFeedTest extends WP_Ajax_UnitTestCase {
 
         // The page itself is a front-end request.
         remove_filter('wp_doing_ajax', '__return_true');
-        $html = do_shortcode('[posts_embedder source="this-site" count="1"]');
+        $html = do_shortcode('[rest_posts_embedder source="this-site" count="1"]');
         add_filter('wp_doing_ajax', '__return_true');
 
         // German posts are 1, 3 and 5.
@@ -271,12 +271,12 @@ class LocalFeedTest extends WP_Ajax_UnitTestCase {
     }
 
     public function test_no_button_when_everything_fits() {
-        $this->assertStringNotContainsString('embed-posts-load-more', do_shortcode('[posts_embedder source="this-site" count="5"]'));
+        $this->assertStringNotContainsString('embed-posts-load-more', do_shortcode('[rest_posts_embedder source="this-site" count="5"]'));
     }
 
     public function test_load_more_no_hides_the_button() {
-        $this->assertStringContainsString('embed-posts-load-more', do_shortcode('[posts_embedder source="this-site" count="1"]'));
-        $html = do_shortcode('[posts_embedder source="this-site" count="1" load_more="no"]');
+        $this->assertStringContainsString('embed-posts-load-more', do_shortcode('[rest_posts_embedder source="this-site" count="1"]'));
+        $html = do_shortcode('[rest_posts_embedder source="this-site" count="1" load_more="no"]');
         $this->assertStringNotContainsString('embed-posts-load-more', $html);
         $this->assertCount(1, $this->titles($html));
     }
@@ -286,7 +286,7 @@ class LocalFeedTest extends WP_Ajax_UnitTestCase {
         $page = self::factory()->post->create_and_get(array('post_type' => 'page', 'post_title' => 'Host page'));
         $post = $page; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
         setup_postdata($page);
-        do_shortcode('[posts_embedder source="this-site" count="3"]');
+        do_shortcode('[rest_posts_embedder source="this-site" count="3"]');
         $this->assertSame($page->ID, $post->ID);
         $this->assertSame('Host page', get_the_title());
     }
@@ -296,11 +296,11 @@ class LocalFeedTest extends WP_Ajax_UnitTestCase {
             $args['post__not_in'] = array($this->posts[1]);
             return $args;
         });
-        $this->assertSame(array('Post 2'), $this->titles(do_shortcode('[posts_embedder source="this-site" count="1"]')));
+        $this->assertSame(array('Post 2'), $this->titles(do_shortcode('[rest_posts_embedder source="this-site" count="1"]')));
         remove_all_filters('rest_posts_embedder_local_query_args');
     }
 
     public function test_unknown_source_is_still_reported() {
-        $this->assertStringContainsString('Feed source &quot;this-site-2&quot; not found.', do_shortcode('[posts_embedder source="this-site-2"]'));
+        $this->assertStringContainsString('Feed source &quot;this-site-2&quot; not found.', do_shortcode('[rest_posts_embedder source="this-site-2"]'));
     }
 }

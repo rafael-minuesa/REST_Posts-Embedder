@@ -5,6 +5,20 @@ All notable changes to REST Posts Embedder will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.12.0] - 2026-12-02
+
+Changes asked for by the wordpress.org plugin review.
+
+### Changed
+- **The shortcode is `[rest_posts_embedder]`.** The self-hosted edition still accepts `[posts_embedder]`, so existing pages keep working; the wordpress.org edition has only the new name. The settings screens and the documentation show the new name.
+- The `shortcode_atts_posts_embedder` filter is now `shortcode_atts_rest_posts_embedder`.
+- The transient that remembers a failed page count request is named `rest_posts_embedder_tpf_<hash>` (was `rest_posts_embedder_tp_<hash>_f`).
+
+### Removed (wordpress.org edition only)
+- The Custom CSS field. wordpress.org does not accept plugins that store CSS; use Appearance > Customize > Additional CSS there. The self-hosted edition keeps the field.
+- The `[prowoos_posts_grid]` shortcode alias.
+- The Spanish translation files. wordpress.org delivers translations from translate.wordpress.org.
+
 ## [3.11.3] - 2026-11-30
 
 ### Fixed
