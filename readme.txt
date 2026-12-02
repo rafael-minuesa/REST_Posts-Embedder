@@ -25,7 +25,6 @@ REST Posts Embedder displays posts from any WordPress site as a responsive grid 
 * Posts Grid block for the block editor
 * Excerpt length per feed
 * Built-in caching, with a button to clear it
-* Spanish (es_ES) translation of what visitors see, of the block and of part of the settings
 
 The plugin shows nothing and contacts no other site until you add a feed source.
 
@@ -52,8 +51,6 @@ To show a single category or tag, add it to the endpoint, for example `https://e
 * `category`, `tag`, `orderby`, `order` and `offset` filter and sort a `source="this-site"` feed: category or tag slugs (comma-separated), `date`, `modified`, `title` or `comment_count`, `DESC` or `ASC`, and the number of posts to skip.
 
 `[rest_posts_embedder source="this-site"]` shows this site's own published posts, with the same layouts and Load More button. It is not cached, so a new post shows at once.
-
-`[prowoos_posts_grid]`, the shortcode of the merged ProWoos Posts Grid plugin, keeps working as a "This site" feed in the Grid layout, without a Load More button unless `load_more="yes"`.
 
 `load_more="no"` hides the Load More button of any feed.
 
@@ -90,7 +87,7 @@ Set "Number of Posts" on the feed source. Each "Load More" click loads another b
 
 = Which languages are available? =
 
-English and Spanish (es_ES). The Spanish translation covers everything visitors see, the Posts Grid block and part of the settings screens, which are otherwise in English. It is bundled with the plugin and was tested on WordPress 7.1. Older WordPress versions, tested with 5.3, do not load a translation bundled with a plugin and show English until a wordpress.org language pack exists.
+The plugin is in English and ready for translation. Translations are made at translate.wordpress.org and WordPress installs them by itself.
 
 = New posts don't appear right away =
 
@@ -120,7 +117,6 @@ Feeds are cached for one hour by default. Change the duration, or clear the cach
 = 3.11.1 =
 * Load More buttons of a shortcode without a source stop working when the site's default endpoint changes.
 * Installing two copies of the plugin on one site no longer causes an error, and deleting one keeps the settings while the other is installed.
-* The Spanish translation now covers everything visitors see and the Posts Grid block.
 * The "External services" section describes the requests in more detail.
 * The license file holds the GPL version 2 text.
 
@@ -138,7 +134,6 @@ Feeds are cached for one hour by default. Change the duration, or clear the cach
 * New `excerpt_words` attribute for an excerpt length in words.
 * New `load_more="no"` attribute to hide the Load More button.
 * New Posts Grid block for the block editor, with a live preview.
-* The ProWoos Posts Grid plugin is merged in: `[prowoos_posts_grid]` keeps working once that plugin is deactivated.
 
 = 3.9.0 =
 * Security: Load More buttons stop working once their feed source is disabled, deleted or pointed elsewhere, and requests past the end of a feed no longer reach the remote site.
@@ -172,7 +167,7 @@ Feeds are cached for one hour by default. Change the duration, or clear the cach
 
 = 3.6.0 =
 * Fixed "Unknown Author": the request now forces _embed and the author link reads the correct REST field.
-* Added Spanish (es_ES) translation and a locale-aware byline ("8 de junio 2026, por Autor").
+* Added a locale-aware byline ("8 de junio 2026, por Autor").
 * Security: restricted the shortcode endpoint to http/https and hardened admin input handling.
 
 = 3.5.2 =

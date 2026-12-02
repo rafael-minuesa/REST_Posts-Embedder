@@ -1386,7 +1386,7 @@ function rest_posts_embedder_load_more() {
 
 /**
  * Build the CSS generated from the styling settings: grid columns, image
- * visibility per viewport and, in the self-hosted build, the site's custom CSS.
+ * visibility per viewport.
  *
  * @since 3.9.0
  * @return string CSS.
