@@ -3,7 +3,7 @@ Contributors: rafaelminuesa, prowoos
 Donate link: https://prowoos.com/
 Tags: rest api, embed posts, posts grid, shortcode, block
 Requires at least: 5.3
-Tested up to: 7.1
+Tested up to: 7.2
 Stable tag: 3.12.0
 Requires PHP: 7.4
 License: GPLv2 or later
@@ -105,6 +105,7 @@ Feeds are cached for one hour by default. Change the duration, or clear the cach
 * The shortcode is now `[rest_posts_embedder]`.
 * Removed the Custom CSS field. Use Appearance > Customize > Additional CSS.
 * Translations are delivered by translate.wordpress.org.
+* Tested up to WordPress 7.2.
 
 = 3.11.3 =
 * Posts Grid block: fixed the spacing under the "Manage feed sources" link in the sidebar.
