@@ -1426,8 +1426,8 @@ function build_inline_css() {
         ' . ( ! $show_images_mobile ? '.embed-posts img, .embed-posts-card-image { display: none !important; }' : '' ) . '
     }
     ';
-
 	// self-hosted-build-only:start
+
 	// Add custom CSS if provided
 	$custom_css = get_option( 'rest_posts_embedder_custom_css', '' );
 	if ( ! empty( $custom_css ) ) {
