@@ -7,8 +7,8 @@ class SecondCopyTest extends WP_UnitTestCase {
 
     public function set_up() {
         parent::set_up();
-        $this->folder = get_temp_dir() . 'rest-posts-embedder';
-        $this->file = $this->folder . '/rest-posts-embedder.php';
+        $this->folder = get_temp_dir() . 'prowoos-rest-posts-embedder';
+        $this->file = $this->folder . '/prowoos-rest-posts-embedder.php';
         if (!is_dir($this->folder)) {
             mkdir($this->folder);
         }
@@ -61,7 +61,7 @@ class SecondCopyTest extends WP_UnitTestCase {
         }
         wp_set_current_user($admin);
         $notice = $this->notices();
-        $this->assertStringContainsString('REST Posts Embedder is installed twice, in the folders ' . basename(dirname(__DIR__)) . ' and rest-posts-embedder.', $notice);
+        $this->assertStringContainsString('ProWoos REST Posts Embedder is installed twice, in the folders ' . basename(dirname(__DIR__)) . ' and prowoos-rest-posts-embedder.', $notice);
         $this->assertStringContainsString('Your feed sources and settings are kept', $notice);
     }
 
@@ -71,7 +71,7 @@ class SecondCopyTest extends WP_UnitTestCase {
             do_action('activate_' . plugin_basename($this->file));
             $this->fail('Activation must be refused.');
         } catch (WPDieException $e) {
-            $this->assertStringContainsString('REST Posts Embedder is installed twice', $e->getMessage());
+            $this->assertStringContainsString('ProWoos REST Posts Embedder is installed twice', $e->getMessage());
         }
     }
 

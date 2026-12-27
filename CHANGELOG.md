@@ -1,9 +1,18 @@
 # Changelog
 
-All notable changes to REST Posts Embedder will be documented in this file.
+All notable changes to ProWoos REST Posts Embedder will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [3.12.1] - 2026-12-27
+
+The wordpress.org plugin review asked for a distinctive name.
+
+### Changed
+- **The plugin is now named ProWoos REST Posts Embedder.** The settings screen stays under Settings > REST Posts Embedder, at the same address, and shortcodes, blocks and settings are unchanged.
+- Text domain and language files renamed from `rest-posts-embedder` to `prowoos-rest-posts-embedder`.
+- The wordpress.org edition uses the folder `prowoos-rest-posts-embedder`. The self-hosted edition stays in `restpostsembedder`.
 
 ## [3.12.0] - 2026-12-02
 

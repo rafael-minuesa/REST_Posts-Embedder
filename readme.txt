@@ -1,10 +1,10 @@
-=== REST Posts Embedder ===
+=== ProWoos REST Posts Embedder ===
 Contributors: rafaelminuesa, prowoos
 Donate link: https://prowoos.com/
 Tags: rest api, embed posts, posts grid, shortcode, block
 Requires at least: 5.3
 Tested up to: 7.2
-Stable tag: 3.12.0
+Stable tag: 3.12.1
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -13,7 +13,7 @@ Display posts from WordPress sites in a responsive grid. Save feed sources, embe
 
 == Description ==
 
-REST Posts Embedder displays posts from any WordPress site as a responsive grid of cards. Each feed has its own endpoint, batch size and excerpt length, and visitors can load more posts without reloading the page.
+ProWoos REST Posts Embedder displays posts from any WordPress site as a responsive grid of cards. Each feed has its own endpoint, batch size and excerpt length, and visitors can load more posts without reloading the page.
 
 * Multiple feed sources, each with its own shortcode
 * Filter by category, tag or any other REST API parameter
@@ -100,6 +100,10 @@ Feeds are cached for one hour by default. Change the duration, or clear the cach
 3. Save a feed's REST API endpoint, batch size and layout, then copy its shortcode.
 
 == Changelog ==
+
+= 3.12.1 =
+* The plugin is now named ProWoos REST Posts Embedder.
+* Text domain renamed to `prowoos-rest-posts-embedder`.
 
 = 3.12.0 =
 * The shortcode is now `[rest_posts_embedder]`.

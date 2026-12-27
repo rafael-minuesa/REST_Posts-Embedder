@@ -7,7 +7,7 @@
  * rest_posts_embedder_layouts filter. Every feed resolves its layout from the
  * shortcode attribute, then its source, then the site setting.
  *
- * @package rest-posts-embedder
+ * @package prowoos-rest-posts-embedder
  * @since 3.10.0
  */
 
@@ -31,11 +31,11 @@ const DEFAULT_LAYOUT = 'classic';
 function get_layouts() {
 	$builtin = array(
 		DEFAULT_LAYOUT => array(
-			'label'    => __( 'Classic', 'rest-posts-embedder' ),
+			'label'    => __( 'Classic', 'prowoos-rest-posts-embedder' ),
 			'template' => dirname( __DIR__ ) . '/templates/layouts/classic.php',
 		),
 		'grid'         => array(
-			'label'    => __( 'Grid', 'rest-posts-embedder' ),
+			'label'    => __( 'Grid', 'prowoos-rest-posts-embedder' ),
 			'template' => dirname( __DIR__ ) . '/templates/layouts/grid.php',
 		),
 	);

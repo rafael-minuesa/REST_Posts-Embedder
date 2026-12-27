@@ -542,11 +542,11 @@ class LoadMoreTest extends WP_Ajax_UnitTestCase {
     /** The suite loads the plugin from outside wp-content/plugins; point WordPress at its bundled catalogs. */
     private function use_bundled_catalogs() {
         add_filter('load_textdomain_mofile', function ($mofile, $domain) {
-            return 'rest-posts-embedder' === $domain ? dirname(__DIR__) . '/languages/' . basename($mofile) : $mofile;
+            return 'prowoos-rest-posts-embedder' === $domain ? dirname(__DIR__) . '/languages/' . basename($mofile) : $mofile;
         }, 10, 2);
         add_action('change_locale', function ($locale) {
-            unload_textdomain('rest-posts-embedder');
-            load_textdomain('rest-posts-embedder', "rest-posts-embedder-{$locale}.mo", $locale);
+            unload_textdomain('prowoos-rest-posts-embedder');
+            load_textdomain('prowoos-rest-posts-embedder', "prowoos-rest-posts-embedder-{$locale}.mo", $locale);
         });
     }
 
@@ -564,7 +564,7 @@ class LoadMoreTest extends WP_Ajax_UnitTestCase {
         $this->assertStringNotContainsString('15th of', $spanish['data']['html']);
         // The request's own locale is back in place afterwards.
         $this->assertSame('en_US', determine_locale());
-        $this->assertSame('Read more...', __('Read more...', 'rest-posts-embedder'));
+        $this->assertSame('Read more...', __('Read more...', 'prowoos-rest-posts-embedder'));
 
         // The same page for an English page is a separate cache entry.
         $english = $this->load_more(array('token' => $token, 'page' => '2', 'locale' => 'en_US'));

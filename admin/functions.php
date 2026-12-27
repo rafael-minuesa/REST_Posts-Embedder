@@ -2,7 +2,7 @@
 /**
  * Admin functions for REST Posts Embedder.
  *
- * @package rest-posts-embedder
+ * @package prowoos-rest-posts-embedder
  * @since 1.0.0
  */
 
@@ -20,8 +20,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 function settings_page() {
 	add_options_page(
-		__( 'REST Posts Embedder Settings', 'rest-posts-embedder' ),
-		__( 'REST Posts Embedder', 'rest-posts-embedder' ),
+		__( 'REST Posts Embedder Settings', 'prowoos-rest-posts-embedder' ),
+		__( 'REST Posts Embedder', 'prowoos-rest-posts-embedder' ),
 		'manage_options',
 		'rest-posts-embedder-settings',
 		'RestPostsEmbedder\\Admin\\settings_page_html'
@@ -101,7 +101,7 @@ function handle_source_actions() {
 			return;
 		}
 		\RestPostsEmbedder\add_demo_feed();
-		add_settings_error( 'rest_posts_embedder_messages', 'demo_feed_added', __( 'Demo feed added.', 'rest-posts-embedder' ), 'success' );
+		add_settings_error( 'rest_posts_embedder_messages', 'demo_feed_added', __( 'Demo feed added.', 'prowoos-rest-posts-embedder' ), 'success' );
 		return;
 	}
 	// self-hosted-build-only:end
@@ -124,7 +124,7 @@ function handle_source_actions() {
 			add_settings_error(
 				'rest_posts_embedder_messages',
 				'source_deleted',
-				__( 'Source deleted successfully!', 'rest-posts-embedder' ),
+				__( 'Source deleted successfully!', 'prowoos-rest-posts-embedder' ),
 				'success'
 			);
 		}
@@ -158,7 +158,7 @@ function handle_source_actions() {
 			add_settings_error(
 				'rest_posts_embedder_messages',
 				'invalid_source',
-				__( 'Error: Source name and endpoint are required.', 'rest-posts-embedder' ),
+				__( 'Error: Source name and endpoint are required.', 'prowoos-rest-posts-embedder' ),
 				'error'
 			);
 			return;
@@ -186,7 +186,7 @@ function handle_source_actions() {
 		add_settings_error(
 			'rest_posts_embedder_messages',
 			'source_saved',
-			__( 'Source saved successfully!', 'rest-posts-embedder' ),
+			__( 'Source saved successfully!', 'prowoos-rest-posts-embedder' ),
 			'success'
 		);
 	}
@@ -249,7 +249,7 @@ function handle_cache_clear() {
 	add_settings_error(
 		'rest_posts_embedder_messages',
 		'cache_cleared',
-		__( 'Cache cleared successfully!', 'rest-posts-embedder' ),
+		__( 'Cache cleared successfully!', 'prowoos-rest-posts-embedder' ),
 		'success'
 	);
 }
@@ -289,13 +289,13 @@ function settings_page_html() {
 
 		<h2 class="nav-tab-wrapper">
 			<a href="?page=rest-posts-embedder-settings&tab=sources" class="nav-tab <?php echo 'sources' === $current_tab ? 'nav-tab-active' : ''; ?>">
-				<?php esc_html_e( 'Feed Sources', 'rest-posts-embedder' ); ?>
+				<?php esc_html_e( 'Feed Sources', 'prowoos-rest-posts-embedder' ); ?>
 			</a>
 			<a href="?page=rest-posts-embedder-settings&tab=styling" class="nav-tab <?php echo 'styling' === $current_tab ? 'nav-tab-active' : ''; ?>">
-				<?php esc_html_e( 'Styling', 'rest-posts-embedder' ); ?>
+				<?php esc_html_e( 'Styling', 'prowoos-rest-posts-embedder' ); ?>
 			</a>
 			<a href="?page=rest-posts-embedder-settings&tab=cache" class="nav-tab <?php echo 'cache' === $current_tab ? 'nav-tab-active' : ''; ?>">
-				<?php esc_html_e( 'Cache Management', 'rest-posts-embedder' ); ?>
+				<?php esc_html_e( 'Cache Management', 'prowoos-rest-posts-embedder' ); ?>
 			</a>
 		</h2>
 
@@ -337,26 +337,26 @@ function render_sources_list() {
 	// self-hosted-build-only:end
 	?>
 	<div class="wrap">
-		<h2><?php esc_html_e( 'Manage Feed Sources', 'rest-posts-embedder' ); ?>
+		<h2><?php esc_html_e( 'Manage Feed Sources', 'prowoos-rest-posts-embedder' ); ?>
 			<a href="?page=rest-posts-embedder-settings&tab=sources&edit=new" class="page-title-action">
-				<?php esc_html_e( 'Add New Source', 'rest-posts-embedder' ); ?>
+				<?php esc_html_e( 'Add New Source', 'prowoos-rest-posts-embedder' ); ?>
 			</a>
 		</h2>
 
 		<?php // self-hosted-build-only:start ?>
 		<?php if ( $demo_in_use ) : ?>
 			<div class="notice notice-warning inline" style="padding: 5px 15px;">
-				<h3><?php esc_html_e( 'About the Demo Feed', 'rest-posts-embedder' ); ?></h3>
-				<p><?php esc_html_e( 'This site shows a demo feed of posts fetched from prowoos.com, so you can see how embedded posts look. It is for demonstration only. Sources that use it are marked "Demo" below.', 'rest-posts-embedder' ); ?></p>
-				<p><strong><?php esc_html_e( 'To show your own posts:', 'rest-posts-embedder' ); ?></strong></p>
+				<h3><?php esc_html_e( 'About the Demo Feed', 'prowoos-rest-posts-embedder' ); ?></h3>
+				<p><?php esc_html_e( 'This site shows a demo feed of posts fetched from prowoos.com, so you can see how embedded posts look. It is for demonstration only. Sources that use it are marked "Demo" below.', 'prowoos-rest-posts-embedder' ); ?></p>
+				<p><strong><?php esc_html_e( 'To show your own posts:', 'prowoos-rest-posts-embedder' ); ?></strong></p>
 				<ol>
-					<li><?php esc_html_e( 'Click "Add New Source", or edit the demo source.', 'rest-posts-embedder' ); ?></li>
-					<li><?php esc_html_e( 'Enter the REST API endpoint of the site whose posts you want to show (see the examples on this page) and save.', 'rest-posts-embedder' ); ?></li>
+					<li><?php esc_html_e( 'Click "Add New Source", or edit the demo source.', 'prowoos-rest-posts-embedder' ); ?></li>
+					<li><?php esc_html_e( 'Enter the REST API endpoint of the site whose posts you want to show (see the examples on this page) and save.', 'prowoos-rest-posts-embedder' ); ?></li>
 					<li>
 					<?php
 						printf(
 							/* translators: %s: example shortcode. */
-							esc_html__( 'Place the shortcode shown for that source on any page, for example %s.', 'rest-posts-embedder' ),
+							esc_html__( 'Place the shortcode shown for that source on any page, for example %s.', 'prowoos-rest-posts-embedder' ),
 							'<code>[rest_posts_embedder source="your-source-id"]</code>'
 						);
 					?>
@@ -367,7 +367,7 @@ function render_sources_list() {
 					<?php
 						printf(
 							/* translators: %s: the shortcode without attributes. */
-							esc_html__( 'The shortcode without a source, %s, always shows the demo feed.', 'rest-posts-embedder' ),
+							esc_html__( 'The shortcode without a source, %s, always shows the demo feed.', 'prowoos-rest-posts-embedder' ),
 							'<code>[rest_posts_embedder]</code>'
 						);
 					?>
@@ -376,45 +376,45 @@ function render_sources_list() {
 			</div>
 		<?php else : ?>
 			<div class="notice notice-info inline" style="padding: 5px 15px;">
-				<h3><?php esc_html_e( 'Try the Demo Feed', 'rest-posts-embedder' ); ?></h3>
-				<p><?php esc_html_e( 'To see how embedded posts look before you add your own source, you can add a demo feed of English posts from ProWoos. This site then fetches those posts from prowoos.com whenever the demo feed is shown. You can delete the demo source at any time.', 'rest-posts-embedder' ); ?></p>
+				<h3><?php esc_html_e( 'Try the Demo Feed', 'prowoos-rest-posts-embedder' ); ?></h3>
+				<p><?php esc_html_e( 'To see how embedded posts look before you add your own source, you can add a demo feed of English posts from ProWoos. This site then fetches those posts from prowoos.com whenever the demo feed is shown. You can delete the demo source at any time.', 'prowoos-rest-posts-embedder' ); ?></p>
 				<form method="post" action="">
 					<?php wp_nonce_field( 'rest_posts_embedder_add_demo_feed', 'demo_feed_nonce' ); ?>
-					<p><input type="submit" name="add_demo_feed" class="button button-secondary" value="<?php esc_attr_e( 'Add the demo feed', 'rest-posts-embedder' ); ?>"></p>
+					<p><input type="submit" name="add_demo_feed" class="button button-secondary" value="<?php esc_attr_e( 'Add the demo feed', 'prowoos-rest-posts-embedder' ); ?>"></p>
 				</form>
 			</div>
 		<?php endif; ?>
 		<?php // self-hosted-build-only:end ?>
 
 		<div class="notice notice-info" style="padding: 15px;">
-			<h3><?php esc_html_e( 'How to Get Your REST API Endpoint URL', 'rest-posts-embedder' ); ?></h3>
-			<p><?php esc_html_e( 'To get posts from any WordPress site, use this format:', 'rest-posts-embedder' ); ?></p>
-			<p><strong><?php esc_html_e( 'Basic endpoint:', 'rest-posts-embedder' ); ?></strong></p>
+			<h3><?php esc_html_e( 'How to Get Your REST API Endpoint URL', 'prowoos-rest-posts-embedder' ); ?></h3>
+			<p><?php esc_html_e( 'To get posts from any WordPress site, use this format:', 'prowoos-rest-posts-embedder' ); ?></p>
+			<p><strong><?php esc_html_e( 'Basic endpoint:', 'prowoos-rest-posts-embedder' ); ?></strong></p>
 			<p><code>https://example.com/wp-json/wp/v2/posts?_embed</code></p>
 
-			<p><strong><?php esc_html_e( 'Filter by categories:', 'rest-posts-embedder' ); ?></strong></p>
+			<p><strong><?php esc_html_e( 'Filter by categories:', 'prowoos-rest-posts-embedder' ); ?></strong></p>
 			<p><code>https://example.com/wp-json/wp/v2/posts?categories=111&_embed</code></p>
-			<p class="description"><?php esc_html_e( 'Replace "111" with your category ID. To find category IDs, go to Posts → Categories in the WordPress admin.', 'rest-posts-embedder' ); ?></p>
+			<p class="description"><?php esc_html_e( 'Replace "111" with your category ID. To find category IDs, go to Posts → Categories in the WordPress admin.', 'prowoos-rest-posts-embedder' ); ?></p>
 
-			<p><strong><?php esc_html_e( 'Filter by tags:', 'rest-posts-embedder' ); ?></strong></p>
+			<p><strong><?php esc_html_e( 'Filter by tags:', 'prowoos-rest-posts-embedder' ); ?></strong></p>
 			<p><code>https://example.com/wp-json/wp/v2/posts?tags=222&_embed</code></p>
-			<p class="description"><?php esc_html_e( 'Replace "222" with your tag ID. To find tag IDs, go to Posts → Tags in the WordPress admin.', 'rest-posts-embedder' ); ?></p>
+			<p class="description"><?php esc_html_e( 'Replace "222" with your tag ID. To find tag IDs, go to Posts → Tags in the WordPress admin.', 'prowoos-rest-posts-embedder' ); ?></p>
 
-			<p><strong><?php esc_html_e( 'Combine multiple filters:', 'rest-posts-embedder' ); ?></strong></p>
+			<p><strong><?php esc_html_e( 'Combine multiple filters:', 'prowoos-rest-posts-embedder' ); ?></strong></p>
 			<p><code>https://example.com/wp-json/wp/v2/posts?categories=111&tags=222&_embed</code></p>
-			<p class="description"><?php esc_html_e( 'You can combine categories, tags, and other WordPress REST API parameters.', 'rest-posts-embedder' ); ?></p>
+			<p class="description"><?php esc_html_e( 'You can combine categories, tags, and other WordPress REST API parameters.', 'prowoos-rest-posts-embedder' ); ?></p>
 
-			<p><strong><?php esc_html_e( 'Note:', 'rest-posts-embedder' ); ?></strong>
-			   <?php esc_html_e( 'The ?_embed parameter includes featured images and author information. Always include it for best results.', 'rest-posts-embedder' ); ?></p>
+			<p><strong><?php esc_html_e( 'Note:', 'prowoos-rest-posts-embedder' ); ?></strong>
+			   <?php esc_html_e( 'The ?_embed parameter includes featured images and author information. Always include it for best results.', 'prowoos-rest-posts-embedder' ); ?></p>
 		</div>
 
-		<p><?php esc_html_e( 'Configure multiple REST API feed sources. Use the source ID in your shortcode to display posts from different sources.', 'rest-posts-embedder' ); ?></p>
-		<p><strong><?php esc_html_e( 'Example:', 'rest-posts-embedder' ); ?></strong> <code>[rest_posts_embedder source="source-id"]</code></p>
+		<p><?php esc_html_e( 'Configure multiple REST API feed sources. Use the source ID in your shortcode to display posts from different sources.', 'prowoos-rest-posts-embedder' ); ?></p>
+		<p><strong><?php esc_html_e( 'Example:', 'prowoos-rest-posts-embedder' ); ?></strong> <code>[rest_posts_embedder source="source-id"]</code></p>
 		<p>
 		<?php
 			printf(
 				/* translators: 1: shortcode for this site's posts, 2: list of attributes. */
-				esc_html__( 'To show posts from this site, no source is needed: use %1$s. It accepts %2$s.', 'rest-posts-embedder' ),
+				esc_html__( 'To show posts from this site, no source is needed: use %1$s. It accepts %2$s.', 'prowoos-rest-posts-embedder' ),
 				'<code>[rest_posts_embedder source="this-site"]</code>',
 				'<code>category</code>, <code>tag</code>, <code>orderby</code>, <code>order</code>, <code>offset</code>'
 			);
@@ -422,18 +422,18 @@ function render_sources_list() {
 			</p>
 
 		<?php if ( empty( $sources ) ) : ?>
-			<p><?php esc_html_e( 'No sources configured yet. Click "Add New Source" to create your first feed source.', 'rest-posts-embedder' ); ?></p>
+			<p><?php esc_html_e( 'No sources configured yet. Click "Add New Source" to create your first feed source.', 'prowoos-rest-posts-embedder' ); ?></p>
 		<?php else : ?>
 			<table class="wp-list-table widefat fixed striped">
 				<thead>
 					<tr>
-						<th><?php esc_html_e( 'Name', 'rest-posts-embedder' ); ?></th>
-						<th><?php esc_html_e( 'Source ID', 'rest-posts-embedder' ); ?></th>
-						<th><?php esc_html_e( 'Endpoint', 'rest-posts-embedder' ); ?></th>
-						<th><?php esc_html_e( 'Post Count', 'rest-posts-embedder' ); ?></th>
-						<th><?php esc_html_e( 'Excerpt', 'rest-posts-embedder' ); ?></th>
-						<th><?php esc_html_e( 'Status', 'rest-posts-embedder' ); ?></th>
-						<th><?php esc_html_e( 'Actions', 'rest-posts-embedder' ); ?></th>
+						<th><?php esc_html_e( 'Name', 'prowoos-rest-posts-embedder' ); ?></th>
+						<th><?php esc_html_e( 'Source ID', 'prowoos-rest-posts-embedder' ); ?></th>
+						<th><?php esc_html_e( 'Endpoint', 'prowoos-rest-posts-embedder' ); ?></th>
+						<th><?php esc_html_e( 'Post Count', 'prowoos-rest-posts-embedder' ); ?></th>
+						<th><?php esc_html_e( 'Excerpt', 'prowoos-rest-posts-embedder' ); ?></th>
+						<th><?php esc_html_e( 'Status', 'prowoos-rest-posts-embedder' ); ?></th>
+						<th><?php esc_html_e( 'Actions', 'prowoos-rest-posts-embedder' ); ?></th>
 					</tr>
 				</thead>
 				<tbody>
@@ -443,7 +443,7 @@ function render_sources_list() {
 								<strong><?php echo esc_html( $source['name'] ); ?></strong>
 								<?php // self-hosted-build-only:start ?>
 								<?php if ( \RestPostsEmbedder\Shortcodes\is_demo_endpoint( $source['endpoint'] ) ) : ?>
-									<span style="display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 3px; background: #dba617; color: #1d2327; font-size: 11px; line-height: 18px; font-weight: 600;"><?php esc_html_e( 'Demo', 'rest-posts-embedder' ); ?></span>
+									<span style="display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 3px; background: #dba617; color: #1d2327; font-size: 11px; line-height: 18px; font-weight: 600;"><?php esc_html_e( 'Demo', 'prowoos-rest-posts-embedder' ); ?></span>
 								<?php endif; ?>
 								<?php // self-hosted-build-only:end ?>
 							</td>
@@ -455,27 +455,27 @@ function render_sources_list() {
 								$src_excerpt = isset( $source['excerpt_length'] ) ? (int) $source['excerpt_length'] : (int) get_option( 'rest_posts_embedder_excerpt_length', REST_POSTS_EMBEDDER_DEFAULT_EXCERPT_LENGTH );
 								echo $src_excerpt > 0
 									/* translators: %d: excerpt length in characters. */
-									? esc_html( sprintf( __( '%d chars', 'rest-posts-embedder' ), $src_excerpt ) )
-									: esc_html__( 'Full', 'rest-posts-embedder' );
+									? esc_html( sprintf( __( '%d chars', 'prowoos-rest-posts-embedder' ), $src_excerpt ) )
+									: esc_html__( 'Full', 'prowoos-rest-posts-embedder' );
 								?>
 							</td>
 							<td>
 								<?php if ( $source['enabled'] ) : ?>
-									<span style="color: green;">●</span> <?php esc_html_e( 'Enabled', 'rest-posts-embedder' ); ?>
+									<span style="color: green;">●</span> <?php esc_html_e( 'Enabled', 'prowoos-rest-posts-embedder' ); ?>
 								<?php else : ?>
-									<span style="color: red;">●</span> <?php esc_html_e( 'Disabled', 'rest-posts-embedder' ); ?>
+									<span style="color: red;">●</span> <?php esc_html_e( 'Disabled', 'prowoos-rest-posts-embedder' ); ?>
 								<?php endif; ?>
 							</td>
 							<td>
 								<a href="?page=rest-posts-embedder-settings&tab=sources&edit=<?php echo esc_attr( rawurlencode( $source['id'] ) ); ?>" class="button button-small">
-									<?php esc_html_e( 'Edit', 'rest-posts-embedder' ); ?>
+									<?php esc_html_e( 'Edit', 'prowoos-rest-posts-embedder' ); ?>
 								</a>
 								<form method="post" style="display: inline;">
 									<?php wp_nonce_field( 'rest_posts_embedder_manage_source', 'source_nonce' ); ?>
 									<input type="hidden" name="source_id" value="<?php echo esc_attr( $source['id'] ); ?>">
 									<button type="submit" name="delete_source" class="button button-small button-link-delete"
-											onclick="return confirm('<?php echo esc_js( __( 'Are you sure you want to delete this source?', 'rest-posts-embedder' ) ); ?>');">
-										<?php esc_html_e( 'Delete', 'rest-posts-embedder' ); ?>
+											onclick="return confirm('<?php echo esc_js( __( 'Are you sure you want to delete this source?', 'prowoos-rest-posts-embedder' ) ); ?>');">
+										<?php esc_html_e( 'Delete', 'prowoos-rest-posts-embedder' ); ?>
 									</button>
 								</form>
 							</td>
@@ -515,15 +515,15 @@ function render_source_form( $source_id ) {
 	}
 
 	if ( ! $source && ! $is_new ) {
-		echo '<p>' . esc_html__( 'Source not found.', 'rest-posts-embedder' ) . '</p>';
+		echo '<p>' . esc_html__( 'Source not found.', 'prowoos-rest-posts-embedder' ) . '</p>';
 		return;
 	}
 	?>
 	<div class="wrap">
 		<h2>
-			<a href="?page=rest-posts-embedder-settings&tab=sources">&larr; <?php esc_html_e( 'Back to Sources', 'rest-posts-embedder' ); ?></a>
+			<a href="?page=rest-posts-embedder-settings&tab=sources">&larr; <?php esc_html_e( 'Back to Sources', 'prowoos-rest-posts-embedder' ); ?></a>
 		</h2>
-		<h2><?php echo $is_new ? esc_html__( 'Add New Source', 'rest-posts-embedder' ) : esc_html__( 'Edit Source', 'rest-posts-embedder' ); ?></h2>
+		<h2><?php echo $is_new ? esc_html__( 'Add New Source', 'prowoos-rest-posts-embedder' ) : esc_html__( 'Edit Source', 'prowoos-rest-posts-embedder' ); ?></h2>
 
 		<form method="post" action="?page=rest-posts-embedder-settings&tab=sources">
 			<?php wp_nonce_field( 'rest_posts_embedder_manage_source', 'source_nonce' ); ?>
@@ -534,32 +534,32 @@ function render_source_form( $source_id ) {
 			<table class="form-table">
 				<tr>
 					<th scope="row">
-						<label for="source_name"><?php esc_html_e( 'Source Name', 'rest-posts-embedder' ); ?> <span style="color: red;">*</span></label>
+						<label for="source_name"><?php esc_html_e( 'Source Name', 'prowoos-rest-posts-embedder' ); ?> <span style="color: red;">*</span></label>
 					</th>
 					<td>
 						<input type="text" id="source_name" name="source_name" value="<?php echo esc_attr( $source['name'] ); ?>"
 							   class="regular-text" required>
-						<p class="description"><?php esc_html_e( 'A friendly name for this feed source.', 'rest-posts-embedder' ); ?></p>
+						<p class="description"><?php esc_html_e( 'A friendly name for this feed source.', 'prowoos-rest-posts-embedder' ); ?></p>
 					</td>
 				</tr>
 				<tr>
 					<th scope="row">
-						<label for="source_endpoint"><?php esc_html_e( 'REST API Endpoint', 'rest-posts-embedder' ); ?> <span style="color: red;">*</span></label>
+						<label for="source_endpoint"><?php esc_html_e( 'REST API Endpoint', 'prowoos-rest-posts-embedder' ); ?> <span style="color: red;">*</span></label>
 					</th>
 					<td>
 						<input type="url" id="source_endpoint" name="source_endpoint" value="<?php echo esc_attr( $source['endpoint'] ); ?>"
 							   class="large-text" required>
-						<p class="description"><?php esc_html_e( 'Full REST API endpoint URL (e.g., https://example.com/wp-json/wp/v2/posts?_embed)', 'rest-posts-embedder' ); ?></p>
+						<p class="description"><?php esc_html_e( 'Full REST API endpoint URL (e.g., https://example.com/wp-json/wp/v2/posts?_embed)', 'prowoos-rest-posts-embedder' ); ?></p>
 						<?php // self-hosted-build-only:start ?>
 						<?php if ( ! $is_new && \RestPostsEmbedder\Shortcodes\is_demo_endpoint( $source['endpoint'] ) ) : ?>
-							<p class="description"><strong><?php esc_html_e( 'This is the ProWoos demo feed. Replace it with the endpoint of the site whose posts you want to show.', 'rest-posts-embedder' ); ?></strong></p>
+							<p class="description"><strong><?php esc_html_e( 'This is the ProWoos demo feed. Replace it with the endpoint of the site whose posts you want to show.', 'prowoos-rest-posts-embedder' ); ?></strong></p>
 						<?php endif; ?>
 						<?php // self-hosted-build-only:end ?>
 					</td>
 				</tr>
 				<tr>
 					<th scope="row">
-						<label for="source_count"><?php esc_html_e( 'Number of Posts', 'rest-posts-embedder' ); ?></label>
+						<label for="source_count"><?php esc_html_e( 'Number of Posts', 'prowoos-rest-posts-embedder' ); ?></label>
 					</th>
 					<td>
 						<input type="number" id="source_count" name="source_count" value="<?php echo esc_attr( $source['count'] ); ?>"
@@ -570,7 +570,7 @@ function render_source_form( $source_id ) {
 							<?php
 							printf(
 								/* translators: 1: smallest number of posts, 2: largest number of posts. */
-								esc_html__( 'Number of posts to load per batch (%1$d-%2$d). Each "Load More" click loads another batch.', 'rest-posts-embedder' ),
+								esc_html__( 'Number of posts to load per batch (%1$d-%2$d). Each "Load More" click loads another batch.', 'prowoos-rest-posts-embedder' ),
 								(int) REST_POSTS_EMBEDDER_MIN_COUNT,
 								(int) REST_POSTS_EMBEDDER_MAX_COUNT
 							);
@@ -580,7 +580,7 @@ function render_source_form( $source_id ) {
 				</tr>
 				<tr>
 					<th scope="row">
-						<label for="source_excerpt_length"><?php esc_html_e( 'Excerpt Length', 'rest-posts-embedder' ); ?></label>
+						<label for="source_excerpt_length"><?php esc_html_e( 'Excerpt Length', 'prowoos-rest-posts-embedder' ); ?></label>
 					</th>
 					<td>
 						<input type="number" id="source_excerpt_length" name="source_excerpt_length" value="<?php echo esc_attr( $source['excerpt_length'] ); ?>"
@@ -588,12 +588,12 @@ function render_source_form( $source_id ) {
 							   max="<?php echo (int) REST_POSTS_EMBEDDER_MAX_EXCERPT_LENGTH; ?>"
 							   step="10"
 							   class="small-text">
-						<?php esc_html_e( 'characters', 'rest-posts-embedder' ); ?>
+						<?php esc_html_e( 'characters', 'prowoos-rest-posts-embedder' ); ?>
 						<p class="description">
 							<?php
 							printf(
 								/* translators: 1: largest excerpt length, 2: default excerpt length. */
-								esc_html__( 'Maximum excerpt length for this feed, in characters (0-%1$d). Use 0 to show the full excerpt from the source. Default: %2$d.', 'rest-posts-embedder' ),
+								esc_html__( 'Maximum excerpt length for this feed, in characters (0-%1$d). Use 0 to show the full excerpt from the source. Default: %2$d.', 'prowoos-rest-posts-embedder' ),
 								(int) REST_POSTS_EMBEDDER_MAX_EXCERPT_LENGTH,
 								(int) REST_POSTS_EMBEDDER_DEFAULT_EXCERPT_LENGTH
 							);
@@ -603,45 +603,45 @@ function render_source_form( $source_id ) {
 				</tr>
 				<tr>
 					<th scope="row">
-						<label for="source_layout"><?php esc_html_e( 'Layout', 'rest-posts-embedder' ); ?></label>
+						<label for="source_layout"><?php esc_html_e( 'Layout', 'prowoos-rest-posts-embedder' ); ?></label>
 					</th>
 					<td>
 						<?php $source_layout = isset( $source['layout'] ) ? \RestPostsEmbedder\Shortcodes\sanitize_layout( $source['layout'] ) : ''; ?>
 						<select id="source_layout" name="source_layout">
-							<option value="" <?php selected( $source_layout, '' ); ?>><?php esc_html_e( 'Site default (Styling tab)', 'rest-posts-embedder' ); ?></option>
+							<option value="" <?php selected( $source_layout, '' ); ?>><?php esc_html_e( 'Site default (Styling tab)', 'prowoos-rest-posts-embedder' ); ?></option>
 							<?php foreach ( \RestPostsEmbedder\Shortcodes\get_layouts() as $layout_id => $layout ) : ?>
 								<option value="<?php echo esc_attr( $layout_id ); ?>" <?php selected( $source_layout, $layout_id ); ?>><?php echo esc_html( $layout['label'] ); ?></option>
 							<?php endforeach; ?>
 						</select>
-						<p class="description"><?php esc_html_e( 'How the posts of this feed are displayed. A layout attribute in the shortcode overrides it.', 'rest-posts-embedder' ); ?></p>
+						<p class="description"><?php esc_html_e( 'How the posts of this feed are displayed. A layout attribute in the shortcode overrides it.', 'prowoos-rest-posts-embedder' ); ?></p>
 					</td>
 				</tr>
 				<tr>
 					<th scope="row">
-						<label for="source_enabled"><?php esc_html_e( 'Status', 'rest-posts-embedder' ); ?></label>
+						<label for="source_enabled"><?php esc_html_e( 'Status', 'prowoos-rest-posts-embedder' ); ?></label>
 					</th>
 					<td>
 						<label>
 							<input type="checkbox" id="source_enabled" name="source_enabled" value="1"
 								   <?php checked( $source['enabled'], true ); ?>>
-							<?php esc_html_e( 'Enable this source', 'rest-posts-embedder' ); ?>
+							<?php esc_html_e( 'Enable this source', 'prowoos-rest-posts-embedder' ); ?>
 						</label>
-						<p class="description"><?php esc_html_e( 'Disabled sources cannot be used in shortcodes.', 'rest-posts-embedder' ); ?></p>
+						<p class="description"><?php esc_html_e( 'Disabled sources cannot be used in shortcodes.', 'prowoos-rest-posts-embedder' ); ?></p>
 					</td>
 				</tr>
 			</table>
 
 			<?php if ( ! $is_new ) : ?>
-				<p><strong><?php esc_html_e( 'Shortcode:', 'rest-posts-embedder' ); ?></strong>
+				<p><strong><?php esc_html_e( 'Shortcode:', 'prowoos-rest-posts-embedder' ); ?></strong>
 				   <code>[rest_posts_embedder source="<?php echo esc_attr( $source['id'] ); ?>"]</code></p>
 			<?php endif; ?>
 
 			<p class="submit">
 				<button type="submit" name="save_source" class="button button-primary">
-					<?php echo $is_new ? esc_html__( 'Add Source', 'rest-posts-embedder' ) : esc_html__( 'Update Source', 'rest-posts-embedder' ); ?>
+					<?php echo $is_new ? esc_html__( 'Add Source', 'prowoos-rest-posts-embedder' ) : esc_html__( 'Update Source', 'prowoos-rest-posts-embedder' ); ?>
 				</button>
 				<a href="?page=rest-posts-embedder-settings&tab=sources" class="button">
-					<?php esc_html_e( 'Cancel', 'rest-posts-embedder' ); ?>
+					<?php esc_html_e( 'Cancel', 'prowoos-rest-posts-embedder' ); ?>
 				</a>
 			</p>
 		</form>
@@ -658,8 +658,8 @@ function render_source_form( $source_id ) {
 function render_styling_settings() {
 	?>
 	<div class="wrap">
-		<h2><?php esc_html_e( 'Styling Settings', 'rest-posts-embedder' ); ?></h2>
-		<p><?php esc_html_e( 'Configure the display and appearance of embedded posts.', 'rest-posts-embedder' ); ?></p>
+		<h2><?php esc_html_e( 'Styling Settings', 'prowoos-rest-posts-embedder' ); ?></h2>
+		<p><?php esc_html_e( 'Configure the display and appearance of embedded posts.', 'prowoos-rest-posts-embedder' ); ?></p>
 
 		<form method="post" action="options.php">
 			<?php
@@ -669,7 +669,7 @@ function render_styling_settings() {
 			<table class="form-table">
 				<tr valign="top">
 					<th scope="row">
-						<label for="rest_posts_embedder_layout"><?php esc_html_e( 'Layout', 'rest-posts-embedder' ); ?></label>
+						<label for="rest_posts_embedder_layout"><?php esc_html_e( 'Layout', 'prowoos-rest-posts-embedder' ); ?></label>
 					</th>
 					<td>
 						<?php $default_layout = \RestPostsEmbedder\Shortcodes\get_default_layout(); ?>
@@ -682,7 +682,7 @@ function render_styling_settings() {
 							<?php
 							printf(
 								/* translators: %s: example shortcode attribute. */
-								esc_html__( 'How embedded posts are displayed. Each feed source can choose its own, and a shortcode can override both with %s.', 'rest-posts-embedder' ),
+								esc_html__( 'How embedded posts are displayed. Each feed source can choose its own, and a shortcode can override both with %s.', 'prowoos-rest-posts-embedder' ),
 								'<code>layout="classic"</code>'
 							);
 							?>
@@ -691,7 +691,7 @@ function render_styling_settings() {
 				</tr>
 				<tr valign="top">
 					<th scope="row">
-						<label for="rest_posts_embedder_count"><?php esc_html_e( 'Number of Posts', 'rest-posts-embedder' ); ?></label>
+						<label for="rest_posts_embedder_count"><?php esc_html_e( 'Number of Posts', 'prowoos-rest-posts-embedder' ); ?></label>
 					</th>
 					<td>
 						<input type="number"
@@ -706,7 +706,7 @@ function render_styling_settings() {
 							<?php
 							printf(
 								/* translators: 1: smallest number of posts, 2: largest number of posts. */
-								esc_html__( 'Default number of posts to display (%1$d-%2$d). Can be overridden in shortcode.', 'rest-posts-embedder' ),
+								esc_html__( 'Default number of posts to display (%1$d-%2$d). Can be overridden in shortcode.', 'prowoos-rest-posts-embedder' ),
 								(int) REST_POSTS_EMBEDDER_MIN_COUNT,
 								(int) REST_POSTS_EMBEDDER_MAX_COUNT
 							);
@@ -716,7 +716,7 @@ function render_styling_settings() {
 				</tr>
 				<tr valign="top">
 					<th scope="row">
-						<label for="rest_posts_embedder_excerpt_length"><?php esc_html_e( 'Default Excerpt Length', 'rest-posts-embedder' ); ?></label>
+						<label for="rest_posts_embedder_excerpt_length"><?php esc_html_e( 'Default Excerpt Length', 'prowoos-rest-posts-embedder' ); ?></label>
 					</th>
 					<td>
 						<input type="number"
@@ -727,12 +727,12 @@ function render_styling_settings() {
 							   max="<?php echo (int) REST_POSTS_EMBEDDER_MAX_EXCERPT_LENGTH; ?>"
 							   step="10"
 							   class="small-text"
-						/> <?php esc_html_e( 'characters', 'rest-posts-embedder' ); ?>
+						/> <?php esc_html_e( 'characters', 'prowoos-rest-posts-embedder' ); ?>
 						<p class="description">
 							<?php
 							printf(
 								/* translators: 1: largest excerpt length, 2: default excerpt length. */
-								esc_html__( 'Default maximum excerpt length, in characters (0-%1$d). Use 0 to show the full excerpt from the source. Default: %2$d. Each feed source can override this.', 'rest-posts-embedder' ),
+								esc_html__( 'Default maximum excerpt length, in characters (0-%1$d). Use 0 to show the full excerpt from the source. Default: %2$d. Each feed source can override this.', 'prowoos-rest-posts-embedder' ),
 								(int) REST_POSTS_EMBEDDER_MAX_EXCERPT_LENGTH,
 								(int) REST_POSTS_EMBEDDER_DEFAULT_EXCERPT_LENGTH
 							);
@@ -742,7 +742,7 @@ function render_styling_settings() {
 				</tr>
 				<tr valign="top">
 					<th scope="row">
-						<label for="rest_posts_embedder_columns_desktop"><?php esc_html_e( 'Number of Columns (Desktop)', 'rest-posts-embedder' ); ?></label>
+						<label for="rest_posts_embedder_columns_desktop"><?php esc_html_e( 'Number of Columns (Desktop)', 'prowoos-rest-posts-embedder' ); ?></label>
 					</th>
 					<td>
 						<input type="number"
@@ -754,13 +754,13 @@ function render_styling_settings() {
 							   class="small-text"
 						/>
 						<p class="description">
-							<?php esc_html_e( 'Number of columns to display on desktop (1-5). Default: 2', 'rest-posts-embedder' ); ?>
+							<?php esc_html_e( 'Number of columns to display on desktop (1-5). Default: 2', 'prowoos-rest-posts-embedder' ); ?>
 						</p>
 					</td>
 				</tr>
 				<tr valign="top">
 					<th scope="row">
-						<label for="rest_posts_embedder_columns_mobile"><?php esc_html_e( 'Number of Columns (Mobile)', 'rest-posts-embedder' ); ?></label>
+						<label for="rest_posts_embedder_columns_mobile"><?php esc_html_e( 'Number of Columns (Mobile)', 'prowoos-rest-posts-embedder' ); ?></label>
 					</th>
 					<td>
 						<input type="number"
@@ -772,35 +772,35 @@ function render_styling_settings() {
 							   class="small-text"
 						/>
 						<p class="description">
-							<?php esc_html_e( 'Number of columns to display on mobile devices (1-3). Default: 1', 'rest-posts-embedder' ); ?>
+							<?php esc_html_e( 'Number of columns to display on mobile devices (1-3). Default: 1', 'prowoos-rest-posts-embedder' ); ?>
 						</p>
 					</td>
 				</tr>
 				<tr valign="top">
 					<th scope="row">
-						<label><?php esc_html_e( 'Show Featured Images', 'rest-posts-embedder' ); ?></label>
+						<label><?php esc_html_e( 'Show Featured Images', 'prowoos-rest-posts-embedder' ); ?></label>
 					</th>
 					<td>
 						<label>
 							<input type="checkbox" id="rest_posts_embedder_show_images_desktop" name="rest_posts_embedder_show_images_desktop" value="1"
 								   <?php checked( get_option( 'rest_posts_embedder_show_images_desktop', 1 ), 1 ); ?>>
-							<?php esc_html_e( 'Show on Desktop', 'rest-posts-embedder' ); ?>
+							<?php esc_html_e( 'Show on Desktop', 'prowoos-rest-posts-embedder' ); ?>
 						</label>
 						<br>
 						<label>
 							<input type="checkbox" id="rest_posts_embedder_show_images_mobile" name="rest_posts_embedder_show_images_mobile" value="1"
 								   <?php checked( get_option( 'rest_posts_embedder_show_images_mobile', 1 ), 1 ); ?>>
-							<?php esc_html_e( 'Show on Mobile', 'rest-posts-embedder' ); ?>
+							<?php esc_html_e( 'Show on Mobile', 'prowoos-rest-posts-embedder' ); ?>
 						</label>
 						<p class="description">
-							<?php esc_html_e( 'Control whether featured images are displayed on different devices.', 'rest-posts-embedder' ); ?>
+							<?php esc_html_e( 'Control whether featured images are displayed on different devices.', 'prowoos-rest-posts-embedder' ); ?>
 						</p>
 					</td>
 				</tr>
 				<?php // self-hosted-build-only:start ?>
 				<tr valign="top">
 					<th scope="row">
-						<label for="rest_posts_embedder_custom_css"><?php esc_html_e( 'Custom CSS', 'rest-posts-embedder' ); ?></label>
+						<label for="rest_posts_embedder_custom_css"><?php esc_html_e( 'Custom CSS', 'prowoos-rest-posts-embedder' ); ?></label>
 					</th>
 					<td>
 						<textarea id="rest_posts_embedder_custom_css"
@@ -808,13 +808,13 @@ function render_styling_settings() {
 								  rows="10"
 								  class="large-text code"<?php disabled( ! current_user_can( 'edit_css' ) ); ?>><?php echo esc_textarea( get_option( 'rest_posts_embedder_custom_css', '' ) ); ?></textarea>
 						<?php if ( ! current_user_can( 'edit_css' ) ) : ?>
-							<p class="description"><strong><?php esc_html_e( 'Your account is not allowed to edit CSS on this site, so this field cannot be changed. The other settings can.', 'rest-posts-embedder' ); ?></strong></p>
+							<p class="description"><strong><?php esc_html_e( 'Your account is not allowed to edit CSS on this site, so this field cannot be changed. The other settings can.', 'prowoos-rest-posts-embedder' ); ?></strong></p>
 						<?php endif; ?>
 						<p class="description">
-							<?php esc_html_e( 'Add your custom CSS here. It will be applied to all embedded posts. Do not include <style> tags.', 'rest-posts-embedder' ); ?>
+							<?php esc_html_e( 'Add your custom CSS here. It will be applied to all embedded posts. Do not include <style> tags.', 'prowoos-rest-posts-embedder' ); ?>
 						</p>
 						<p class="description">
-							<strong><?php esc_html_e( 'Example:', 'rest-posts-embedder' ); ?></strong><br>
+							<strong><?php esc_html_e( 'Example:', 'prowoos-rest-posts-embedder' ); ?></strong><br>
 							<code>.embed-posts { border: 2px solid #000; }<br>
 							.embed-posts h3 { color: #ff0000; }</code>
 						</p>
@@ -822,7 +822,7 @@ function render_styling_settings() {
 				</tr>
 				<?php // self-hosted-build-only:end ?>
 			</table>
-			<?php submit_button( esc_html__( 'Save Styling Settings', 'rest-posts-embedder' ) ); ?>
+			<?php submit_button( esc_html__( 'Save Styling Settings', 'prowoos-rest-posts-embedder' ) ); ?>
 		</form>
 	</div>
 	<?php
@@ -837,21 +837,21 @@ function render_styling_settings() {
 function render_cache_management() {
 	?>
 	<div class="wrap">
-		<h2><?php esc_html_e( 'Cache Management', 'rest-posts-embedder' ); ?></h2>
+		<h2><?php esc_html_e( 'Cache Management', 'prowoos-rest-posts-embedder' ); ?></h2>
 
-		<h3><?php esc_html_e( 'Clear Cache', 'rest-posts-embedder' ); ?></h3>
-		<p><?php esc_html_e( 'Clear all cached REST API responses. This will force the plugin to fetch fresh data from the API on the next request.', 'rest-posts-embedder' ); ?></p>
+		<h3><?php esc_html_e( 'Clear Cache', 'prowoos-rest-posts-embedder' ); ?></h3>
+		<p><?php esc_html_e( 'Clear all cached REST API responses. This will force the plugin to fetch fresh data from the API on the next request.', 'prowoos-rest-posts-embedder' ); ?></p>
 		<form method="post" action="?page=rest-posts-embedder-settings&tab=cache">
 			<?php wp_nonce_field( 'rest_posts_embedder_clear_cache', 'clear_cache_nonce' ); ?>
 			<p class="submit">
-				<input type="submit" name="clear_cache" class="button button-secondary" value="<?php esc_attr_e( 'Clear All Cache Now', 'rest-posts-embedder' ); ?>">
+				<input type="submit" name="clear_cache" class="button button-secondary" value="<?php esc_attr_e( 'Clear All Cache Now', 'prowoos-rest-posts-embedder' ); ?>">
 			</p>
 		</form>
 
 		<hr>
 
-		<h3><?php esc_html_e( 'Cache Expiration Settings', 'rest-posts-embedder' ); ?></h3>
-		<p><?php esc_html_e( 'Configure how long cached data should be stored before automatically refreshing.', 'rest-posts-embedder' ); ?></p>
+		<h3><?php esc_html_e( 'Cache Expiration Settings', 'prowoos-rest-posts-embedder' ); ?></h3>
+		<p><?php esc_html_e( 'Configure how long cached data should be stored before automatically refreshing.', 'prowoos-rest-posts-embedder' ); ?></p>
 		<form method="post" action="options.php">
 			<?php
 			settings_fields( 'rest_posts_embedder_cache_group' );
@@ -860,26 +860,26 @@ function render_cache_management() {
 			<table class="form-table">
 				<tr valign="top">
 					<th scope="row">
-						<label for="rest_posts_embedder_cache_expiration"><?php esc_html_e( 'Cache Expiration', 'rest-posts-embedder' ); ?></label>
+						<label for="rest_posts_embedder_cache_expiration"><?php esc_html_e( 'Cache Expiration', 'prowoos-rest-posts-embedder' ); ?></label>
 					</th>
 					<td>
 						<?php $cache_expiration = get_option( 'rest_posts_embedder_cache_expiration', 'hour' ); ?>
 						<select id="rest_posts_embedder_cache_expiration" name="rest_posts_embedder_cache_expiration" class="regular-text">
-							<option value="hour" <?php selected( $cache_expiration, 'hour' ); ?>><?php esc_html_e( '1 Hour', 'rest-posts-embedder' ); ?></option>
-							<option value="3hours" <?php selected( $cache_expiration, '3hours' ); ?>><?php esc_html_e( '3 Hours', 'rest-posts-embedder' ); ?></option>
-							<option value="6hours" <?php selected( $cache_expiration, '6hours' ); ?>><?php esc_html_e( '6 Hours', 'rest-posts-embedder' ); ?></option>
-							<option value="12hours" <?php selected( $cache_expiration, '12hours' ); ?>><?php esc_html_e( '12 Hours', 'rest-posts-embedder' ); ?></option>
-							<option value="day" <?php selected( $cache_expiration, 'day' ); ?>><?php esc_html_e( '24 Hours (1 Day)', 'rest-posts-embedder' ); ?></option>
-							<option value="custom" <?php selected( $cache_expiration, 'custom' ); ?>><?php esc_html_e( 'Custom', 'rest-posts-embedder' ); ?></option>
+							<option value="hour" <?php selected( $cache_expiration, 'hour' ); ?>><?php esc_html_e( '1 Hour', 'prowoos-rest-posts-embedder' ); ?></option>
+							<option value="3hours" <?php selected( $cache_expiration, '3hours' ); ?>><?php esc_html_e( '3 Hours', 'prowoos-rest-posts-embedder' ); ?></option>
+							<option value="6hours" <?php selected( $cache_expiration, '6hours' ); ?>><?php esc_html_e( '6 Hours', 'prowoos-rest-posts-embedder' ); ?></option>
+							<option value="12hours" <?php selected( $cache_expiration, '12hours' ); ?>><?php esc_html_e( '12 Hours', 'prowoos-rest-posts-embedder' ); ?></option>
+							<option value="day" <?php selected( $cache_expiration, 'day' ); ?>><?php esc_html_e( '24 Hours (1 Day)', 'prowoos-rest-posts-embedder' ); ?></option>
+							<option value="custom" <?php selected( $cache_expiration, 'custom' ); ?>><?php esc_html_e( 'Custom', 'prowoos-rest-posts-embedder' ); ?></option>
 						</select>
 						<p class="description">
-							<?php esc_html_e( 'How often the cache should expire and fetch fresh data from the REST API.', 'rest-posts-embedder' ); ?>
+							<?php esc_html_e( 'How often the cache should expire and fetch fresh data from the REST API.', 'prowoos-rest-posts-embedder' ); ?>
 						</p>
 					</td>
 				</tr>
 				<tr valign="top" id="custom_cache_hours_row" style="display: <?php echo ( 'custom' === $cache_expiration ) ? 'table-row' : 'none'; ?>;">
 					<th scope="row">
-						<label for="rest_posts_embedder_cache_custom_hours"><?php esc_html_e( 'Custom Hours', 'rest-posts-embedder' ); ?></label>
+						<label for="rest_posts_embedder_cache_custom_hours"><?php esc_html_e( 'Custom Hours', 'prowoos-rest-posts-embedder' ); ?></label>
 					</th>
 					<td>
 						<input type="number"
@@ -889,15 +889,15 @@ function render_cache_management() {
 							   min="1"
 							   max="168"
 							   class="small-text"
-						/> <?php esc_html_e( 'hours', 'rest-posts-embedder' ); ?>
+						/> <?php esc_html_e( 'hours', 'prowoos-rest-posts-embedder' ); ?>
 						<p class="description">
-							<?php esc_html_e( 'Enter a custom number of hours (1-168). Max: 1 week.', 'rest-posts-embedder' ); ?>
+							<?php esc_html_e( 'Enter a custom number of hours (1-168). Max: 1 week.', 'prowoos-rest-posts-embedder' ); ?>
 						</p>
 					</td>
 				</tr>
 			</table>
 
-			<?php submit_button( esc_html__( 'Save Cache Settings', 'rest-posts-embedder' ) ); ?>
+			<?php submit_button( esc_html__( 'Save Cache Settings', 'prowoos-rest-posts-embedder' ) ); ?>
 		</form>
 	</div>
 	<?php
@@ -1064,7 +1064,7 @@ function sanitize_posts_count( $value ) {
 			'invalid_count',
 			sprintf(
 				/* translators: 1: smallest number of posts, 2: largest number of posts. */
-				__( 'Error: Number of posts must be between %1$d and %2$d. Value has been reset to default.', 'rest-posts-embedder' ),
+				__( 'Error: Number of posts must be between %1$d and %2$d. Value has been reset to default.', 'prowoos-rest-posts-embedder' ),
 				REST_POSTS_EMBEDDER_MIN_COUNT,
 				REST_POSTS_EMBEDDER_MAX_COUNT
 			),

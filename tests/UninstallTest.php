@@ -103,15 +103,15 @@ class UninstallTest extends WP_UnitTestCase {
 
     public function test_uninstall_keeps_the_shared_data_while_the_other_edition_is_installed() {
         // The wordpress.org edition, installed next to this one.
-        $folder = WP_PLUGIN_DIR . '/rest-posts-embedder';
+        $folder = WP_PLUGIN_DIR . '/prowoos-rest-posts-embedder';
         $this->assertFileDoesNotExist($folder);
         mkdir($folder);
-        file_put_contents($folder . '/rest-posts-embedder.php', "<?php\n");
+        file_put_contents($folder . '/prowoos-rest-posts-embedder.php', "<?php\n");
         try {
             $this->store_everything();
             $this->uninstall();
         } finally {
-            unlink($folder . '/rest-posts-embedder.php');
+            unlink($folder . '/prowoos-rest-posts-embedder.php');
             rmdir($folder);
         }
 

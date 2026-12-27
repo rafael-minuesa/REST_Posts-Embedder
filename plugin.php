@@ -4,7 +4,7 @@
  * make up the admin screens, the shortcodes and the block. Loaded by the main
  * plugin file once it knows no other copy of the plugin is running.
  *
- * @package rest-posts-embedder
+ * @package prowoos-rest-posts-embedder
  */
 
 namespace RestPostsEmbedder;
@@ -113,7 +113,7 @@ migrate_legacy_options();
  * @return void
  */
 function rest_posts_embedder_load_textdomain() {
-	load_plugin_textdomain( 'rest-posts-embedder', false, dirname( plugin_basename( REST_POSTS_EMBEDDER_FILE ) ) . '/languages' );
+	load_plugin_textdomain( 'prowoos-rest-posts-embedder', false, dirname( plugin_basename( REST_POSTS_EMBEDDER_FILE ) ) . '/languages' );
 }
 add_action( 'plugins_loaded', 'RestPostsEmbedder\\rest_posts_embedder_load_textdomain' );
 // self-hosted-build-only:end
@@ -137,7 +137,7 @@ function default_sources() {
 		return array(
 			'default' => array(
 				'id'             => 'default',
-				'name'           => __( 'Default Source', 'rest-posts-embedder' ),
+				'name'           => __( 'Default Source', 'prowoos-rest-posts-embedder' ),
 				'endpoint'       => $old_endpoint,
 				'count'          => get_option( 'rest_posts_embedder_count', REST_POSTS_EMBEDDER_DEFAULT_COUNT ),
 				'excerpt_length' => REST_POSTS_EMBEDDER_DEFAULT_EXCERPT_LENGTH,
@@ -176,7 +176,7 @@ function add_demo_feed() {
 		}
 		$sources[ $source_id ] = array(
 			'id'             => $source_id,
-			'name'           => __( 'ProWoos Demo Feed', 'rest-posts-embedder' ),
+			'name'           => __( 'ProWoos Demo Feed', 'prowoos-rest-posts-embedder' ),
 			'endpoint'       => REST_POSTS_EMBEDDER_DEFAULT_ENDPOINT,
 			'count'          => REST_POSTS_EMBEDDER_DEFAULT_COUNT,
 			'excerpt_length' => REST_POSTS_EMBEDDER_DEFAULT_EXCERPT_LENGTH,
@@ -327,7 +327,7 @@ register_deactivation_hook( REST_POSTS_EMBEDDER_FILE, 'RestPostsEmbedder\\rest_p
  * @return array Modified plugin action links.
  */
 function rest_posts_embedder_settings_link( $links ) {
-	$settings_link = '<a href="' . esc_url( admin_url( 'options-general.php?page=rest-posts-embedder-settings' ) ) . '">' . esc_html__( 'Settings', 'rest-posts-embedder' ) . '</a>';
+	$settings_link = '<a href="' . esc_url( admin_url( 'options-general.php?page=rest-posts-embedder-settings' ) ) . '">' . esc_html__( 'Settings', 'prowoos-rest-posts-embedder' ) . '</a>';
 	array_unshift( $links, $settings_link );
 	return $links;
 }

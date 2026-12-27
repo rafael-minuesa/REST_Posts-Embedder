@@ -6,20 +6,20 @@
 #                            → /tmp/restpostsembedder-X.Y.Z.zip
 #   ./build-zip.sh --wporg   wordpress.org build, without the update checker
 #                            and without the ProWoos demo feed
-#                            → /tmp/rest-posts-embedder-X.Y.Z-wporg.zip
+#                            → /tmp/prowoos-rest-posts-embedder-X.Y.Z-wporg.zip
 #
 # The self-hosted zip keeps restpostsembedder/restpostsembedder.php, the folder
 # and main file of the sites that update from prowoos.com: a different name
 # would deactivate the plugin there. The wordpress.org zip uses the
-# wordpress.org slug, rest-posts-embedder/rest-posts-embedder.php. The text
-# domain is rest-posts-embedder in both. Neither has development files.
+# wordpress.org slug, prowoos-rest-posts-embedder/prowoos-rest-posts-embedder.php. The text
+# domain is prowoos-rest-posts-embedder in both. Neither has development files.
 # OUT_DIR=/some/dir changes where the zip is written.
 #
 set -euo pipefail
 
 PLUGIN_DIR="$(cd "$(dirname "$0")" && pwd)"
 PLUGIN_SLUG="restpostsembedder"
-WPORG_SLUG="rest-posts-embedder"
+WPORG_SLUG="prowoos-rest-posts-embedder"
 OUT_DIR="${OUT_DIR:-/tmp}"
 
 FLAVOR="selfhosted"

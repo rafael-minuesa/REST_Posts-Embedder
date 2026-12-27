@@ -1,8 +1,8 @@
-# Spanish (Spain) translation for REST Posts Embedder.
+# Spanish (Spain) translation for ProWoos REST Posts Embedder.
 msgid ""
 msgstr ""
-"Project-Id-Version: REST Posts Embedder 3.11.3\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/rest-posts-embedder\n"
+"Project-Id-Version: ProWoos REST Posts Embedder 3.11.3\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/prowoos-rest-posts-embedder\n"
 "POT-Creation-Date: 2026-11-30T10:41:47+00:00\n"
 "PO-Revision-Date: 2026-09-15 00:00+0000\n"
 "Last-Translator: Rafael Minuesa\n"
@@ -164,8 +164,8 @@ msgstr "Ajustes"
 #. translators: 1: folder of the copy that is running, 2: folder of the second copy.
 #: restpostsembedder.php:40
 #, php-format
-msgid "REST Posts Embedder is installed twice, in the folders %1$s and %2$s. Only one copy can run, and %1$s is the one running. Deactivate and delete the copy you do not want. Your feed sources and settings are kept as long as one copy stays installed."
-msgstr "REST Posts Embedder está instalado dos veces, en las carpetas %1$s y %2$s. Solo puede funcionar una copia, y la que está funcionando es %1$s. Desactiva y elimina la copia que no quieras. Tus fuentes y ajustes se conservan mientras quede una copia instalada."
+msgid "ProWoos REST Posts Embedder is installed twice, in the folders %1$s and %2$s. Only one copy can run, and %1$s is the one running. Deactivate and delete the copy you do not want. Your feed sources and settings are kept as long as one copy stays installed."
+msgstr "ProWoos REST Posts Embedder está instalado dos veces, en las carpetas %1$s y %2$s. Solo puede funcionar una copia, y la que está funcionando es %1$s. Desactiva y elimina la copia que no quieras. Tus fuentes y ajustes se conservan mientras quede una copia instalada."
 
 #: shortcodes/functions.php:216 shortcodes/functions.php:248
 msgid "Settings → REST Posts Embedder"
