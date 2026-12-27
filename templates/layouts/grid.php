@@ -6,7 +6,7 @@
  * above the title. Styles are in assets/css/custom.css under
  * .embed-posts-card.
  *
- * @package rest-posts-embedder
+ * @package prowoos-rest-posts-embedder
  * @since 3.10.0
  *
  * @var array $card Card data, see RestPostsEmbedder\Shortcodes\prepare_card().
@@ -32,6 +32,6 @@ $rest_posts_embedder_new_tab = '' !== $card['link_target'];
 <?php if ( '' !== $card['excerpt'] ) : ?>
         <div class="embed-posts-card-excerpt"><?php echo wp_kses_post( $card['excerpt'] ); ?></div>
 <?php endif; ?>
-        <a href="<?php echo esc_url( $card['link'] ); ?>"<?php if ( $rest_posts_embedder_new_tab ) : ?> target="_blank" rel="noopener noreferrer"<?php endif; ?> class="embed-posts-card-readmore"><?php esc_html_e( 'Read More', 'rest-posts-embedder' ); ?> <span aria-hidden="true">&rarr;</span></a>
+        <a href="<?php echo esc_url( $card['link'] ); ?>"<?php if ( $rest_posts_embedder_new_tab ) : ?> target="_blank" rel="noopener noreferrer"<?php endif; ?> class="embed-posts-card-readmore"><?php esc_html_e( 'Read More', 'prowoos-rest-posts-embedder' ); ?> <span aria-hidden="true">&rarr;</span></a>
     </div>
 </article>

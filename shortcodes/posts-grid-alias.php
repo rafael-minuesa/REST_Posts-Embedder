@@ -6,7 +6,7 @@
  * a "This site" feed in the Grid layout with the same settings. While ProWoos
  * Posts Grid itself is active, it keeps its shortcode.
  *
- * @package rest-posts-embedder
+ * @package prowoos-rest-posts-embedder
  * @since 3.10.0
  */
 

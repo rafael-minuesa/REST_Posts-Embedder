@@ -22,7 +22,7 @@
  *     "homepage":     "https://github.com/rafael-minuesa/REST_Posts-Embedder"
  *   }
  *
- * @package rest-posts-embedder
+ * @package prowoos-rest-posts-embedder
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -162,7 +162,7 @@ class REST_Posts_Embedder_Update_Checker {
 		}
 
 		return (object) array(
-			'name'          => 'REST Posts Embedder',
+			'name'          => 'ProWoos REST Posts Embedder',
 			'slug'          => self::SLUG,
 			'version'       => $remote['version'],
 			'author'        => '<a href="https://github.com/rafael-minuesa">Rafael Minuesa</a>',

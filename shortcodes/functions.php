@@ -2,7 +2,7 @@
 /**
  * Shortcode functions for REST Posts Embedder.
  *
- * @package rest-posts-embedder
+ * @package prowoos-rest-posts-embedder
  * @since 1.0.0
  */
 
@@ -213,19 +213,19 @@ function render_demo_notice() {
 	}
 
 	$settings_link = '<a href="' . esc_url( admin_url( 'options-general.php?page=rest-posts-embedder-settings' ) ) . '">'
-		. esc_html__( 'Settings → REST Posts Embedder', 'rest-posts-embedder' )
+		. esc_html__( 'Settings → REST Posts Embedder', 'prowoos-rest-posts-embedder' )
 		. '</a>';
 
 	return '<div class="embed-posts-admin-notice" role="note">'
-		. '<p><strong>' . esc_html__( 'Demo feed.', 'rest-posts-embedder' ) . '</strong> '
-		. esc_html__( 'These sample posts come from ProWoos and are shown for demonstration only.', 'rest-posts-embedder' )
+		. '<p><strong>' . esc_html__( 'Demo feed.', 'prowoos-rest-posts-embedder' ) . '</strong> '
+		. esc_html__( 'These sample posts come from ProWoos and are shown for demonstration only.', 'prowoos-rest-posts-embedder' )
 		. '</p>'
 		. '<p>' . sprintf(
 			/* translators: %s: link to the plugin settings page. */
-			esc_html__( 'To show your own posts, add a feed source in %s and use the shortcode shown for it.', 'rest-posts-embedder' ),
+			esc_html__( 'To show your own posts, add a feed source in %s and use the shortcode shown for it.', 'prowoos-rest-posts-embedder' ),
 			$settings_link
 		) . '</p>'
-		. '<p class="embed-posts-admin-notice-meta">' . esc_html__( 'Only administrators see this notice.', 'rest-posts-embedder' ) . '</p>'
+		. '<p class="embed-posts-admin-notice-meta">' . esc_html__( 'Only administrators see this notice.', 'prowoos-rest-posts-embedder' ) . '</p>'
 		. '</div>';
 }
 // self-hosted-build-only:end
@@ -245,18 +245,18 @@ function render_no_source_notice() {
 	}
 
 	$settings_link = '<a href="' . esc_url( admin_url( 'options-general.php?page=rest-posts-embedder-settings' ) ) . '">'
-		. esc_html__( 'Settings → REST Posts Embedder', 'rest-posts-embedder' )
+		. esc_html__( 'Settings → REST Posts Embedder', 'prowoos-rest-posts-embedder' )
 		. '</a>';
 
 	return '<div class="embed-posts-admin-notice" role="note">'
-		. '<p><strong>' . esc_html__( 'No feed source yet.', 'rest-posts-embedder' ) . '</strong> '
+		. '<p><strong>' . esc_html__( 'No feed source yet.', 'prowoos-rest-posts-embedder' ) . '</strong> '
 		. sprintf(
 			/* translators: %s: link to the plugin settings page. */
-			esc_html__( 'Add a feed source in %s and use the shortcode shown for it.', 'rest-posts-embedder' ),
+			esc_html__( 'Add a feed source in %s and use the shortcode shown for it.', 'prowoos-rest-posts-embedder' ),
 			$settings_link
 		)
 		. '</p>'
-		. '<p class="embed-posts-admin-notice-meta">' . esc_html__( 'Only administrators see this notice.', 'rest-posts-embedder' ) . '</p>'
+		. '<p class="embed-posts-admin-notice-meta">' . esc_html__( 'Only administrators see this notice.', 'prowoos-rest-posts-embedder' ) . '</p>'
 		. '</div>';
 }
 
@@ -322,7 +322,7 @@ function rest_posts_embedder( $atts = array() ) {
 			if ( ! $source['enabled'] ) {
 				return '<p>' . sprintf(
 					/* translators: %s: name of the feed source. */
-					esc_html__( 'The requested feed source "%s" is currently disabled.', 'rest-posts-embedder' ),
+					esc_html__( 'The requested feed source "%s" is currently disabled.', 'prowoos-rest-posts-embedder' ),
 					esc_html( $source['name'] )
 				) . '</p>';
 			}
@@ -342,7 +342,7 @@ function rest_posts_embedder( $atts = array() ) {
 		} else {
 			return '<p>' . sprintf(
 				/* translators: %s: ID of the feed source. */
-				esc_html__( 'Feed source "%s" not found. Please check your source ID in the plugin settings.', 'rest-posts-embedder' ),
+				esc_html__( 'Feed source "%s" not found. Please check your source ID in the plugin settings.', 'prowoos-rest-posts-embedder' ),
 				esc_html( sanitize_key( $atts['source'] ) )
 			) . '</p>';
 		}
@@ -425,7 +425,7 @@ function rest_posts_embedder( $atts = array() ) {
 
 	// Check if endpoint is valid
 	if ( empty( $endpoint ) ) {
-		return '<p>' . esc_html__( 'Invalid endpoint URL.', 'rest-posts-embedder' ) . '</p>';
+		return '<p>' . esc_html__( 'Invalid endpoint URL.', 'prowoos-rest-posts-embedder' ) . '</p>';
 	}
 
 	// Notice for administrators, prepended to every return below and never
@@ -462,7 +462,7 @@ function rest_posts_embedder( $atts = array() ) {
 	// wp_safe_remote_get() applies the same check to the request and to every
 	// redirect; doing it here as well gives the visitor a clear message.
 	if ( ! wp_http_validate_url( $endpoint ) ) {
-		return $admin_notice . '<p>' . esc_html__( 'Invalid endpoint URL.', 'rest-posts-embedder' ) . '</p>';
+		return $admin_notice . '<p>' . esc_html__( 'Invalid endpoint URL.', 'prowoos-rest-posts-embedder' ) . '</p>';
 	}
 
 	// Fetch the first page.
@@ -475,7 +475,7 @@ function rest_posts_embedder( $atts = array() ) {
 
 	$remote_posts = $fetch['posts'];
 	if ( empty( $remote_posts ) || ! is_array( $remote_posts ) ) {
-		return $admin_notice . '<p>' . esc_html__( 'No posts found.', 'rest-posts-embedder' ) . '</p>';
+		return $admin_notice . '<p>' . esc_html__( 'No posts found.', 'prowoos-rest-posts-embedder' ) . '</p>';
 	}
 
 	// Render the grid.
@@ -617,7 +617,7 @@ function fetch_posts_page( $endpoint, $count, $page ) {
 		log_fetch_failure( 'REST Posts Embedder Error: ' . $error_message . ' | Endpoint: ' . redact_url( $endpoint ) );
 		$result['error'] = sprintf(
 			/* translators: %s: error message. */
-			esc_html__( 'Unable to fetch posts. Error: %s. Please check your endpoint URL in the plugin settings.', 'rest-posts-embedder' ),
+			esc_html__( 'Unable to fetch posts. Error: %s. Please check your endpoint URL in the plugin settings.', 'prowoos-rest-posts-embedder' ),
 			esc_html( $error_message )
 		);
 		return $result;
@@ -634,7 +634,7 @@ function fetch_posts_page( $endpoint, $count, $page ) {
 		}
 		$result['error'] = sprintf(
 			/* translators: %d: HTTP status code. */
-			esc_html__( 'Unable to fetch posts. Server returned HTTP error %d. Please verify the endpoint URL is correct.', 'rest-posts-embedder' ),
+			esc_html__( 'Unable to fetch posts. Server returned HTTP error %d. Please verify the endpoint URL is correct.', 'prowoos-rest-posts-embedder' ),
 			(int) $response_code
 		);
 		return $result;
@@ -644,7 +644,7 @@ function fetch_posts_page( $endpoint, $count, $page ) {
 
 	if ( json_last_error() !== JSON_ERROR_NONE ) {
 		log_fetch_failure( 'REST Posts Embedder JSON Error: ' . json_last_error_msg() );
-		$result['error'] = esc_html__( 'Unable to parse response from API. Invalid JSON received.', 'rest-posts-embedder' );
+		$result['error'] = esc_html__( 'Unable to parse response from API. Invalid JSON received.', 'prowoos-rest-posts-embedder' );
 		return $result;
 	}
 
@@ -991,11 +991,11 @@ function render_single_post( $remote_post, $excerpt_length, $layout = DEFAULT_LA
 function prepare_card( $remote_post, $excerpt_length, $excerpt_words = 0 ) {
 	// Safely extract post data
 	$title = feed_string( isset( $remote_post->title->rendered ) ? $remote_post->title->rendered : '' );
-	$title = '' !== $title ? esc_html( $title ) : esc_html__( 'Untitled', 'rest-posts-embedder' );
+	$title = '' !== $title ? esc_html( $title ) : esc_html__( 'Untitled', 'prowoos-rest-posts-embedder' );
 	$link  = esc_url( feed_string( isset( $remote_post->link ) ? $remote_post->link : '' ) );
 	// Translatable date format so locales can drop the English ordinal/"of".
 	// English: "8th of June 2026"; Spanish (es_ES catalog): "8 de junio 2026".
-	$date_format = _x( 'jS \of F Y', 'embedded post date format', 'rest-posts-embedder' );
+	$date_format = _x( 'jS \of F Y', 'embedded post date format', 'prowoos-rest-posts-embedder' );
 	// Use the GMT field: "modified" is in the remote site's own timezone, which
 	// this site does not know. wp_date() then formats once, in this site's
 	// timezone. Without a valid date the byline shows the author alone.
@@ -1064,7 +1064,7 @@ function prepare_card( $remote_post, $excerpt_length, $excerpt_words = 0 ) {
 	$thumb_sizes     = '(max-width: 768px) 100vw, ' . round( 100 / $columns_desktop ) . 'vw';
 
 	// Author information
-	$author_name     = esc_html__( 'Unknown Author', 'rest-posts-embedder' );
+	$author_name     = esc_html__( 'Unknown Author', 'prowoos-rest-posts-embedder' );
 	$author_name_url = '';
 	if (
 		! empty( $remote_post->author )
@@ -1093,10 +1093,10 @@ function prepare_card( $remote_post, $excerpt_length, $excerpt_words = 0 ) {
 
 	if ( '' !== $fordate ) {
 		/* translators: 1: date the post was last modified, 2: author name. */
-		$byline = sprintf( esc_html__( '%1$s, by %2$s', 'rest-posts-embedder' ), esc_html( $fordate ), $author_html );
+		$byline = sprintf( esc_html__( '%1$s, by %2$s', 'prowoos-rest-posts-embedder' ), esc_html( $fordate ), $author_html );
 	} else {
 		/* translators: %s: author name. */
-		$byline = sprintf( esc_html__( 'by %s', 'rest-posts-embedder' ), $author_html );
+		$byline = sprintf( esc_html__( 'by %s', 'prowoos-rest-posts-embedder' ), $author_html );
 	}
 
 	return array(
@@ -1115,7 +1115,7 @@ function prepare_card( $remote_post, $excerpt_length, $excerpt_words = 0 ) {
 		'image_sizes'  => esc_attr( $thumb_sizes ),
 		'image_alt'    => esc_attr( $title ),
 		'excerpt'      => $excerpt,
-		'read_more'    => esc_html__( 'Read more...', 'rest-posts-embedder' ),
+		'read_more'    => esc_html__( 'Read more...', 'prowoos-rest-posts-embedder' ),
 		'post'         => $remote_post,
 	);
 }
@@ -1185,7 +1185,7 @@ function render_load_more_button( $endpoint, $count, $excerpt_length, $total_pag
  * @return string
  */
 function load_more_button_html( $token, $total_pages, $locale ) {
-	$label = __( 'Load More', 'rest-posts-embedder' );
+	$label = __( 'Load More', 'prowoos-rest-posts-embedder' );
 
 	return '<div class="embed-posts-load-more-wrap">'
 		. '<button type="button" class="embed-posts-load-more"'
@@ -1261,7 +1261,7 @@ function rest_posts_embedder_load_more() {
 	if ( ! preg_match( '/^[a-f0-9]{32}$/', $token ) || $page < 2 ) {
 		wp_send_json_error(
 			array(
-				'message' => __( 'Invalid request.', 'rest-posts-embedder' ),
+				'message' => __( 'Invalid request.', 'prowoos-rest-posts-embedder' ),
 			)
 		);
 	}
@@ -1294,7 +1294,7 @@ function rest_posts_embedder_load_more() {
 	if ( $expired ) {
 		wp_send_json_error(
 			array(
-				'message' => __( 'This feed has expired. Please refresh the page.', 'rest-posts-embedder' ),
+				'message' => __( 'This feed has expired. Please refresh the page.', 'prowoos-rest-posts-embedder' ),
 				'expired' => true,
 			)
 		);
@@ -1323,7 +1323,7 @@ function rest_posts_embedder_load_more() {
 		// page, so a request can never set it.
 		$page_bound = learn_page_bound( $endpoint, $count );
 		if ( false === $page_bound ) {
-			wp_send_json_error( array( 'message' => __( 'Could not load more posts. Please try again.', 'rest-posts-embedder' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Could not load more posts. Please try again.', 'prowoos-rest-posts-embedder' ) ) );
 		}
 	}
 	if ( $page > (int) $page_bound ) {
@@ -1461,8 +1461,8 @@ function display_posts_enqueue_styles() {
 		'restPostsEmbedderLoadMore',
 		array(
 			'ajaxUrl'     => admin_url( 'admin-ajax.php' ),
-			'loadingText' => __( 'Loading…', 'rest-posts-embedder' ),
-			'errorText'   => __( 'Could not load more posts. Please try again.', 'rest-posts-embedder' ),
+			'loadingText' => __( 'Loading…', 'prowoos-rest-posts-embedder' ),
+			'errorText'   => __( 'Could not load more posts. Please try again.', 'prowoos-rest-posts-embedder' ),
 		)
 	);
 

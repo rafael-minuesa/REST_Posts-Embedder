@@ -5,7 +5,7 @@
  * Deleting the plugin deletes its feed sources and settings too. To keep them
  * across a reinstall, deactivate the plugin and replace its folder instead.
  *
- * @package rest-posts-embedder
+ * @package prowoos-rest-posts-embedder
  */
 
 // If uninstall is not called from WordPress, exit
@@ -14,13 +14,13 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 }
 
 // A site can hold a second copy of this plugin in another folder: the plugin
-// directory uses rest-posts-embedder, and zips from the plugin's repository
+// directory uses prowoos-rest-posts-embedder, and zips from the plugin's repository
 // use restpostsembedder. Both copies use the same feed sources and settings.
 // While the other copy is still installed, deleting this one must leave that
 // data alone.
-$rest_posts_embedder_other_edition = ( 0 === strpos( (string) WP_UNINSTALL_PLUGIN, 'rest-posts-embedder/' ) )
+$rest_posts_embedder_other_edition = ( 0 === strpos( (string) WP_UNINSTALL_PLUGIN, 'prowoos-rest-posts-embedder/' ) )
 	? 'restpostsembedder/restpostsembedder.php'
-	: 'rest-posts-embedder/rest-posts-embedder.php';
+	: 'prowoos-rest-posts-embedder/prowoos-rest-posts-embedder.php';
 $rest_posts_embedder_keep_shared   = file_exists( WP_PLUGIN_DIR . '/' . $rest_posts_embedder_other_edition );
 
 // self-hosted-build-only:start

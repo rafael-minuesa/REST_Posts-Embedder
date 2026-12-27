@@ -2,46 +2,49 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: REST Posts Embedder 3.12.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/rest-posts-embedder\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-02T11:11:13+00:00\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
-"X-Domain: rest-posts-embedder\n"
+"POT-Creation-Date: 2026-12-27T11:09:18+00:00\n"
+"Project-Id-Version: ProWoos REST Posts Embedder 3.12.1\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/prowoos-rest-posts-embedder\n"
+"X-Domain: prowoos-rest-posts-embedder\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#: restpostsembedder.php
-#: admin/functions.php:24
-msgid "REST Posts Embedder"
+#: restpostsembedder.php:3
+msgid "ProWoos REST Posts Embedder"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: restpostsembedder.php
+#: restpostsembedder.php:5
 msgid "https://github.com/rafael-minuesa/REST_Posts-Embedder"
 msgstr ""
 
 #. Description of the plugin
-#: restpostsembedder.php
+#: restpostsembedder.php:4
 msgid "Embed posts from a specified REST API endpoint with enhanced features."
 msgstr ""
 
 #. Author of the plugin
-#: restpostsembedder.php
+#: restpostsembedder.php:6
 msgid "Rafael Minuesa"
 msgstr ""
 
 #. Author URI of the plugin
-#: restpostsembedder.php
+#: restpostsembedder.php:7
 msgid "https://www.linkedin.com/in/rafaelminuesa/"
 msgstr ""
 
 #: admin/functions.php:23
 msgid "REST Posts Embedder Settings"
+msgstr ""
+
+#: admin/functions.php:24
+msgid "REST Posts Embedder"
 msgstr ""
 
 #: admin/functions.php:104
@@ -226,7 +229,6 @@ msgstr ""
 msgid "Demo"
 msgstr ""
 
-#. translators: %d: excerpt length in characters.
 #: admin/functions.php:458
 #, php-format
 msgid "%d chars"
@@ -519,7 +521,7 @@ msgstr ""
 #. translators: 1: folder of the copy that is running, 2: folder of the second copy.
 #: restpostsembedder.php:40
 #, php-format
-msgid "REST Posts Embedder is installed twice, in the folders %1$s and %2$s. Only one copy can run, and %1$s is the one running. Deactivate and delete the copy you do not want. Your feed sources and settings are kept as long as one copy stays installed."
+msgid "ProWoos REST Posts Embedder is installed twice, in the folders %1$s and %2$s. Only one copy can run, and %1$s is the one running. Deactivate and delete the copy you do not want. Your feed sources and settings are kept as long as one copy stays installed."
 msgstr ""
 
 #: shortcodes/functions.php:216

@@ -1,20 +1,20 @@
 <?php
 /**
- * Plugin Name: REST Posts Embedder
+ * Plugin Name: ProWoos REST Posts Embedder
  * Description: Embed posts from a specified REST API endpoint with enhanced features.
  * Plugin URI:  https://github.com/rafael-minuesa/REST_Posts-Embedder
  * Author:      Rafael Minuesa
  * Author URI:  https://www.linkedin.com/in/rafaelminuesa/
- * Version:     3.12.0
+ * Version:     3.12.1
  * Requires at least: 5.3
  * Requires PHP: 7.4
  * Update URI:  https://prowoos.com/wp-content/uploads/rpe-updates/restpostsembedder.json
- * Text Domain: rest-posts-embedder
+ * Text Domain: prowoos-rest-posts-embedder
  * Domain Path: /languages
  * License:     GPL v2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  *
- * @package rest-posts-embedder
+ * @package prowoos-rest-posts-embedder
  */
 
 // Define the namespace
@@ -37,7 +37,7 @@ if ( defined( 'REST_POSTS_EMBEDDER_FILE' ) ) {
 		$rest_posts_embedder_conflict = static function () {
 			return sprintf(
 				/* translators: 1: folder of the copy that is running, 2: folder of the second copy. */
-				__( 'REST Posts Embedder is installed twice, in the folders %1$s and %2$s. Only one copy can run, and %1$s is the one running. Deactivate and delete the copy you do not want. Your feed sources and settings are kept as long as one copy stays installed.', 'rest-posts-embedder' ),
+				__( 'ProWoos REST Posts Embedder is installed twice, in the folders %1$s and %2$s. Only one copy can run, and %1$s is the one running. Deactivate and delete the copy you do not want. Your feed sources and settings are kept as long as one copy stays installed.', 'prowoos-rest-posts-embedder' ),
 				basename( dirname( plugin_basename( REST_POSTS_EMBEDDER_FILE ) ) ),
 				basename( dirname( plugin_basename( __FILE__ ) ) )
 			);
@@ -64,7 +64,7 @@ define( 'REST_POSTS_EMBEDDER_FILE', __FILE__ );
 
 // Define plugin constants
 if ( ! defined( 'REST_POSTS_EMBEDDER_VERSION' ) ) {
-	define( 'REST_POSTS_EMBEDDER_VERSION', '3.12.0' );
+	define( 'REST_POSTS_EMBEDDER_VERSION', '3.12.1' );
 }
 
 require __DIR__ . '/plugin.php';

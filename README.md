@@ -1,7 +1,7 @@
 
 ![repository-open-graph](https://github.com/user-attachments/assets/016efde7-a836-4f32-8c25-d60bc7d4c3fe)
 
-# REST_Posts-Embedder
+# ProWoos REST Posts Embedder
 Show posts from any WordPress site on your own site, using the WordPress REST API and a shortcode.
 
 Requires WordPress 5.3+ and PHP 7.4+. Tested up to WordPress 7.2.
@@ -70,7 +70,7 @@ The card layout is chosen on the Styling tab for the whole site, per feed source
 
 ## Two editions
 
-The plugin is built in two editions from the same code. This repository's releases are the self-hosted edition, in the folder `restpostsembedder`, which updates from prowoos.com and includes the optional ProWoos demo feed. `./build-zip.sh --wporg` builds the wordpress.org edition, in the folder `rest-posts-embedder`, which has neither.
+The plugin is built in two editions from the same code. This repository's releases are the self-hosted edition, in the folder `restpostsembedder`, which updates from prowoos.com and includes the optional ProWoos demo feed. `./build-zip.sh --wporg` builds the wordpress.org edition, in the folder `prowoos-rest-posts-embedder`, which has neither.
 
 Both editions use the same feed sources and settings, and only one can run on a site. If both are installed, the second one refuses to be activated and shows a notice. Deleting one of them on the Plugins screen keeps the feed sources and settings as long as the other is still installed.
 

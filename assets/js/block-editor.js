@@ -27,7 +27,7 @@
     var useBlockProps = blockEditor.useBlockProps;
 
     function sourceOptions() {
-        var options = [{ value: data.localSource, label: __('This site', 'rest-posts-embedder') }];
+        var options = [{ value: data.localSource, label: __('This site', 'prowoos-rest-posts-embedder') }];
         data.sources.forEach(function (source) {
             if (source.id !== data.localSource) {
                 options.push({ value: source.id, label: source.name });
@@ -55,42 +55,42 @@
         var attributes = props.attributes;
         var setAttributes = props.setAttributes;
         var categories = useCategories();
-        var categoryOptions = [{ value: '', label: __('All categories', 'rest-posts-embedder') }].concat(
+        var categoryOptions = [{ value: '', label: __('All categories', 'prowoos-rest-posts-embedder') }].concat(
             categories.map(function (term) {
                 return { value: term.slug, label: term.name };
             })
         );
 
-        return el(PanelBody, { title: __('Posts from this site', 'rest-posts-embedder'), initialOpen: true },
+        return el(PanelBody, { title: __('Posts from this site', 'prowoos-rest-posts-embedder'), initialOpen: true },
             el(SelectControl, {
-                label: __('Category', 'rest-posts-embedder'),
+                label: __('Category', 'prowoos-rest-posts-embedder'),
                 value: attributes.category,
                 options: categoryOptions,
                 onChange: function (value) { setAttributes({ category: value }); }
             }),
             el(SelectControl, {
-                label: __('Order by', 'rest-posts-embedder'),
+                label: __('Order by', 'prowoos-rest-posts-embedder'),
                 value: attributes.orderby,
                 options: [
-                    { value: 'date', label: __('Publication date', 'rest-posts-embedder') },
-                    { value: 'modified', label: __('Last modified', 'rest-posts-embedder') },
-                    { value: 'title', label: __('Title', 'rest-posts-embedder') },
-                    { value: 'comment_count', label: __('Number of comments', 'rest-posts-embedder') }
+                    { value: 'date', label: __('Publication date', 'prowoos-rest-posts-embedder') },
+                    { value: 'modified', label: __('Last modified', 'prowoos-rest-posts-embedder') },
+                    { value: 'title', label: __('Title', 'prowoos-rest-posts-embedder') },
+                    { value: 'comment_count', label: __('Number of comments', 'prowoos-rest-posts-embedder') }
                 ],
                 onChange: function (value) { setAttributes({ orderby: value }); }
             }),
             el(SelectControl, {
-                label: __('Order', 'rest-posts-embedder'),
+                label: __('Order', 'prowoos-rest-posts-embedder'),
                 value: attributes.order,
                 options: [
-                    { value: 'DESC', label: __('Descending', 'rest-posts-embedder') },
-                    { value: 'ASC', label: __('Ascending', 'rest-posts-embedder') }
+                    { value: 'DESC', label: __('Descending', 'prowoos-rest-posts-embedder') },
+                    { value: 'ASC', label: __('Ascending', 'prowoos-rest-posts-embedder') }
                 ],
                 onChange: function (value) { setAttributes({ order: value }); }
             }),
             el(RangeControl, {
-                label: __('Skip posts', 'rest-posts-embedder'),
-                help: __('Number of posts to leave out at the start.', 'rest-posts-embedder'),
+                label: __('Skip posts', 'prowoos-rest-posts-embedder'),
+                help: __('Number of posts to leave out at the start.', 'prowoos-rest-posts-embedder'),
                 value: attributes.offset,
                 min: 0,
                 max: data.maxOffset,
@@ -105,23 +105,23 @@
         var isLocal = attributes.source === data.localSource;
         var wrapperProps = useBlockProps ? useBlockProps() : { className: props.className };
 
-        var sourcePanel = el(PanelBody, { title: __('Feed', 'rest-posts-embedder'), initialOpen: true },
+        var sourcePanel = el(PanelBody, { title: __('Feed', 'prowoos-rest-posts-embedder'), initialOpen: true },
             el(SelectControl, {
-                label: __('Source', 'rest-posts-embedder'),
+                label: __('Source', 'prowoos-rest-posts-embedder'),
                 value: attributes.source,
                 options: sourceOptions(),
                 help: isLocal
-                    ? __('Posts published on this site.', 'rest-posts-embedder')
-                    : __('A feed source set up in the plugin settings. Its number of posts is set there.', 'rest-posts-embedder'),
+                    ? __('Posts published on this site.', 'prowoos-rest-posts-embedder')
+                    : __('A feed source set up in the plugin settings. Its number of posts is set there.', 'prowoos-rest-posts-embedder'),
                 onChange: function (value) { setAttributes({ source: value }); }
             }),
             // In a block of its own, so it keeps a gap to the control below.
             data.settingsUrl ? el('p', { style: { marginTop: 0, marginBottom: '16px' } },
-                el(ExternalLink, { href: data.settingsUrl }, __('Manage feed sources', 'rest-posts-embedder'))
+                el(ExternalLink, { href: data.settingsUrl }, __('Manage feed sources', 'prowoos-rest-posts-embedder'))
             ) : null,
             isLocal ? el(RangeControl, {
-                label: __('Number of posts', 'rest-posts-embedder'),
-                help: __('Per batch. "Load More" shows the next batch.', 'rest-posts-embedder'),
+                label: __('Number of posts', 'prowoos-rest-posts-embedder'),
+                help: __('Per batch. "Load More" shows the next batch.', 'prowoos-rest-posts-embedder'),
                 value: attributes.count,
                 min: 1,
                 max: data.maxCount,
@@ -130,16 +130,16 @@
             }) : null
         );
 
-        var displayPanel = el(PanelBody, { title: __('Display', 'rest-posts-embedder'), initialOpen: true },
+        var displayPanel = el(PanelBody, { title: __('Display', 'prowoos-rest-posts-embedder'), initialOpen: true },
             el(SelectControl, {
-                label: __('Layout', 'rest-posts-embedder'),
+                label: __('Layout', 'prowoos-rest-posts-embedder'),
                 value: attributes.layout,
                 options: layoutOptions(),
                 onChange: function (value) { setAttributes({ layout: value }); }
             }),
             el(RangeControl, {
-                label: __('Columns', 'rest-posts-embedder'),
-                help: __('Empty uses the plugin\'s Styling setting.', 'rest-posts-embedder'),
+                label: __('Columns', 'prowoos-rest-posts-embedder'),
+                help: __('Empty uses the plugin\'s Styling setting.', 'prowoos-rest-posts-embedder'),
                 value: attributes.columns,
                 min: 1,
                 max: data.maxColumns,
@@ -147,7 +147,7 @@
                 onChange: function (value) { setAttributes({ columns: value }); }
             }),
             el(RangeControl, {
-                label: __('Columns on tablets', 'rest-posts-embedder'),
+                label: __('Columns on tablets', 'prowoos-rest-posts-embedder'),
                 value: attributes.columnsTablet,
                 min: 1,
                 max: data.maxColumns,
@@ -155,19 +155,19 @@
                 onChange: function (value) { setAttributes({ columnsTablet: value }); }
             }),
             el(SelectControl, {
-                label: __('Excerpt length in', 'rest-posts-embedder'),
+                label: __('Excerpt length in', 'prowoos-rest-posts-embedder'),
                 value: attributes.excerptUnit,
                 options: [
-                    { value: 'words', label: __('Words', 'rest-posts-embedder') },
-                    { value: 'characters', label: __('Characters', 'rest-posts-embedder') }
+                    { value: 'words', label: __('Words', 'prowoos-rest-posts-embedder') },
+                    { value: 'characters', label: __('Characters', 'prowoos-rest-posts-embedder') }
                 ],
                 onChange: function (value) { setAttributes({ excerptUnit: value }); }
             }),
             el(RangeControl, {
-                label: __('Excerpt length', 'rest-posts-embedder'),
+                label: __('Excerpt length', 'prowoos-rest-posts-embedder'),
                 help: attributes.excerptUnit === 'characters'
-                    ? __('0 shows the whole excerpt. Empty uses the plugin setting.', 'rest-posts-embedder')
-                    : __('Empty uses the plugin setting.', 'rest-posts-embedder'),
+                    ? __('0 shows the whole excerpt. Empty uses the plugin setting.', 'prowoos-rest-posts-embedder')
+                    : __('Empty uses the plugin setting.', 'prowoos-rest-posts-embedder'),
                 value: attributes.excerptLength,
                 min: attributes.excerptUnit === 'characters' ? 0 : 1,
                 max: attributes.excerptUnit === 'characters' ? 2000 : 200,
@@ -175,7 +175,7 @@
                 onChange: function (value) { setAttributes({ excerptLength: value }); }
             }),
             el(ToggleControl, {
-                label: __('Show "Load More" button', 'rest-posts-embedder'),
+                label: __('Show "Load More" button', 'prowoos-rest-posts-embedder'),
                 checked: attributes.loadMore !== false,
                 onChange: function (value) { setAttributes({ loadMore: value }); }
             })
@@ -191,11 +191,11 @@
 
     wp.blocks.registerBlockType(data.name, {
         apiVersion: 3,
-        title: __('Posts Grid', 'rest-posts-embedder'),
-        description: __('Posts from this site or from another WordPress site, as cards in a grid.', 'rest-posts-embedder'),
+        title: __('Posts Grid', 'prowoos-rest-posts-embedder'),
+        description: __('Posts from this site or from another WordPress site, as cards in a grid.', 'prowoos-rest-posts-embedder'),
         category: 'widgets',
         icon: 'grid-view',
-        keywords: [__('posts', 'rest-posts-embedder'), __('blog', 'rest-posts-embedder'), __('embed', 'rest-posts-embedder'), 'rest'],
+        keywords: [__('posts', 'prowoos-rest-posts-embedder'), __('blog', 'prowoos-rest-posts-embedder'), __('embed', 'prowoos-rest-posts-embedder'), 'rest'],
         supports: { align: ['wide', 'full'], html: false },
         edit: edit,
         save: function () {
