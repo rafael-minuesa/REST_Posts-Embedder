@@ -175,7 +175,8 @@ class LocalFeedTest extends WP_Ajax_UnitTestCase {
         wp_update_post(array('ID' => $this->posts[1], 'post_title' => 'Tips <script>alert(1)</script> & tricks'));
         $html = do_shortcode('[rest_posts_embedder source="this-site" count="1"]');
         $this->assertStringNotContainsString('<script>', $html);
-        $this->assertStringContainsString('Tips alert(1) &amp; tricks', $html);
+        // WordPress 7.2 drops the script's contents too; earlier versions keep them as text.
+        $this->assertMatchesRegularExpression('#<h3>Tips (alert\(1\))? &amp; tricks</h3>#', $html);
     }
 
     public function test_featured_image_with_srcset() {
