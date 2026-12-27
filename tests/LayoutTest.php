@@ -85,16 +85,21 @@ class LayoutTest extends WP_Ajax_UnitTestCase {
         return $response;
     }
 
+    /** wp_kses_post() writes a link's rel before its target since WordPress 7.2, and after it before. */
+    private function link_attributes_in_one_order($html) {
+        return str_replace('rel="noopener noreferrer" target="_blank"', 'target="_blank" rel="noopener noreferrer"', $html);
+    }
+
     public function test_classic_markup_is_unchanged_from_3_9_0() {
         // Captured from 3.9.0; the container gained only its layout class.
         $this->assertSame(
             file_get_contents(__DIR__ . '/fixtures/classic-feed.html'),
-            do_shortcode('[rest_posts_embedder]')
+            $this->link_attributes_in_one_order(do_shortcode('[rest_posts_embedder]'))
         );
         $posts = json_decode(file_get_contents(__DIR__ . '/fixtures/feed.json'));
         $this->assertSame(
             file_get_contents(__DIR__ . '/fixtures/classic-articles-unlimited.html'),
-            render_articles($posts, 0)
+            $this->link_attributes_in_one_order(render_articles($posts, 0))
         );
     }
 
