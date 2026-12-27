@@ -4,11 +4,21 @@
 # ProWoos REST Posts Embedder
 Show posts from any WordPress site on your own site, using the WordPress REST API and a shortcode.
 
+[![Version on wordpress.org](https://img.shields.io/wordpress/plugin/v/prowoos-rest-posts-embedder)](https://wordpress.org/plugins/prowoos-rest-posts-embedder/)
+
+**Available on wordpress.org: https://wordpress.org/plugins/prowoos-rest-posts-embedder/**
+
 Requires WordPress 5.3+ and PHP 7.4+. Tested up to WordPress 7.2.
+
+## Installation
+
+In your WordPress admin, go to **Plugins → Add New Plugin**, search for "ProWoos REST Posts Embedder", then install and activate it. Updates come from wordpress.org.
+
+The zips on this repository's [Releases](https://github.com/rafael-minuesa/REST_Posts-Embedder/releases) page are a separate self-hosted edition with a few extras. See [Two editions](#two-editions) for the differences and for how to move a site from one to the other.
 
 ## Demo feed
 
-The plugin shows nothing and contacts no other site until you add a feed source. To see how embedded posts look first, click "Add the demo feed" on the Feed Sources tab. It adds a feed of English posts from [ProWoos](https://prowoos.com/), for demonstration only. On pages that show it, administrators see a notice above the posts explaining how to replace it. Visitors never see that notice. Delete the demo source when you no longer need it.
+The plugin shows nothing and contacts no other site until you add a feed source. In the self-hosted edition, to see how embedded posts look first, click "Add the demo feed" on the Feed Sources tab. It adds a feed of English posts from [ProWoos](https://prowoos.com/), for demonstration only. On pages that show it, administrators see a notice above the posts explaining how to replace it. Visitors never see that notice. Delete the demo source when you no longer need it.
 
 ## Show your own posts
 
@@ -66,17 +76,20 @@ The card layout is chosen on the Styling tab for the whole site, per feed source
 
 - **Load More button** at the bottom of each feed (localized "Cargar más"), loading the next page of posts via AJAX.
 - **Per-feed excerpt length** (characters), set per source or via a global default on the Styling tab.
-- Responsive grid, featured-image `srcset`, per-page caching, self-hosted auto-updates and Spanish (es_ES) translation.
+- Responsive grid, featured-image `srcset`, per-page caching and automatic updates. The self-hosted edition includes a Spanish (es_ES) translation; the wordpress.org edition takes translations from translate.wordpress.org.
 
 ## Two editions
 
-The plugin is built in two editions from the same code. This repository's releases are the self-hosted edition, in the folder `restpostsembedder`, which updates from prowoos.com and includes the optional ProWoos demo feed. `./build-zip.sh --wporg` builds the wordpress.org edition, in the folder `prowoos-rest-posts-embedder`, which has neither.
+The plugin is built in two editions from the same code:
 
-Both editions use the same feed sources and settings, and only one can run on a site. If both are installed, the second one refuses to be activated and shows a notice. Deleting one of them on the Plugins screen keeps the feed sources and settings as long as the other is still installed.
+- **The [wordpress.org edition](https://wordpress.org/plugins/prowoos-rest-posts-embedder/)**, in the folder `prowoos-rest-posts-embedder`, updates from wordpress.org. This is the one to use on a new site. `./build-zip.sh --wporg` builds it.
+- **The self-hosted edition**, this repository's releases, in the folder `restpostsembedder`, updates from prowoos.com. It also has the optional ProWoos demo feed, a Custom CSS field and the older shortcode names. `./build-zip.sh` builds it.
+
+Both editions use the same feed sources and settings, and only one can run on a site. If both are installed, the second one refuses to be activated and shows a notice. From version 3.12.1, deleting one of them on the Plugins screen keeps the feed sources and settings as long as the other is still installed.
 
 To move a site from the self-hosted edition to the wordpress.org edition:
 
-1. Update the self-hosted edition to 3.11.1 or later and open any page of the site once. Versions before 3.11.0 stored their styling and cache settings under other names, and only the self-hosted edition copies them to the names both editions read. On a multisite network, open a page of each site that uses the plugin.
+1. Update the self-hosted edition to 3.12.1 or later and open any page of the site once. This matters: older versions do not recognize the wordpress.org edition, and deleting one in step 4 would delete your feed sources and settings. Versions before 3.11.0 also stored their styling and cache settings under other names, and only the self-hosted edition copies them to the names both editions read. On a multisite network, open a page of each site that uses the plugin.
 2. Deactivate the self-hosted edition. Do not delete it yet.
 3. Install and activate the wordpress.org edition.
 4. Delete the self-hosted edition. The feed sources and settings stay.
